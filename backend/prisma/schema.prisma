@@ -1,0 +1,11 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Domain models will be added starting in V1.2 (Authentication) and V1.3 (Academy engine).
+// Keeping the V1.0 baseline schema clean with no placeholder tables.

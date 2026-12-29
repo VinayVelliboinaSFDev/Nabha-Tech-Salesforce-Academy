@@ -1,0 +1,29 @@
+{
+  "name": "nabha-tech-salesforce-academy",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Nabha Tech – Salesforce Academy learning platform (modular monolith)",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace=backend",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "build": "npm run build --workspace=backend && npm run build --workspace=frontend",
+    "build:backend": "npm run build --workspace=backend",
+    "build:frontend": "npm run build --workspace=frontend",
+    "lint": "npm run lint --workspace=backend && npm run lint --workspace=frontend",
+    "typecheck": "npm run typecheck --workspace=backend && npm run typecheck --workspace=frontend",
+    "test": "npm run test --workspace=backend && npm run test --workspace=frontend",
+    "test:e2e": "npm run test:e2e --workspace=backend",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f postgres",
+    "prisma:generate": "npm run prisma:generate --workspace=backend",
+    "prisma:status": "npm run prisma:status --workspace=backend"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
