@@ -1,7 +1,9 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { App } from './App';
+import { ThemeProvider } from './app/ThemeContext';
+import { AppRoutes } from './App';
 
 const okPayload = {
   status: 'ok' as const,
@@ -13,11 +15,24 @@ const okPayload = {
   database: { status: 'up' as const, latencyMs: 3 },
 };
 
-describe('App', () => {
+function renderAt(initialEntry = '/') {
+  return render(
+    <ThemeProvider>
+      <MemoryRouter initialEntries={[initialEntry]}>
+        <AppRoutes />
+      </MemoryRouter>
+    </ThemeProvider>,
+  );
+}
+
+describe('V1.1 UI and Design System', () => {
   const fetchMock = vi.fn();
 
   beforeEach(() => {
     vi.stubGlobal('fetch', fetchMock);
+    window.localStorage.clear();
+    document.documentElement.dataset.theme = 'light';
+    document.documentElement.classList.remove('dark');
   });
 
   afterEach(() => {
@@ -25,17 +40,58 @@ describe('App', () => {
     fetchMock.mockReset();
   });
 
-  it('shows healthy status when API and database are up', async () => {
+  it('renders landing page with curriculum overview and navigation', () => {
+    renderAt('/');
+
+    expect(
+      screen.getByRole('heading', { name: /master salesforce architecture/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/10-module curriculum outline/i)).toBeInTheDocument();
+    expect(screen.getByText('Salesforce Fundamentals')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /open dashboard/i })).toBeInTheDocument();
+  });
+
+  it('toggles dark/light theme and persists preference in localStorage', async () => {
+    const user = userEvent.setup();
+    renderAt('/');
+
+    const toggle = screen.getByRole('button', { name: /switch to dark theme/i });
+    await user.click(toggle);
+
+    expect(document.documentElement.dataset.theme).toBe('dark');
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+    expect(window.localStorage.getItem('nabha-theme')).toBe('dark');
+
+    const lightToggle = screen.getByRole('button', {
+      name: /switch to light theme/i,
+    });
+    await user.click(lightToggle);
+
+    expect(document.documentElement.dataset.theme).toBe('light');
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
+    expect(window.localStorage.getItem('nabha-theme')).toBe('light');
+  });
+
+  it('filters roadmap milestones cleanly', async () => {
+    const user = userEvent.setup();
+    renderAt('/roadmap');
+
+    expect(screen.getByText('V1.0')).toBeInTheDocument();
+    expect(screen.getByText('V1.1')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /^completed$/i }));
+
+    expect(screen.getByText('V1.0')).toBeInTheDocument();
+    expect(screen.queryByText('V1.1')).not.toBeInTheDocument();
+  });
+
+  it('shows healthy status on /status when API and database are up', async () => {
     fetchMock.mockResolvedValue({
       status: 200,
       json: async () => okPayload,
     });
 
-    render(<App />);
-
-    expect(
-      screen.getByRole('heading', { name: /nabha tech – salesforce academy/i }),
-    ).toBeInTheDocument();
+    renderAt('/status');
 
     await waitFor(() => {
       expect(screen.getByText(/all systems operational/i)).toBeInTheDocument();
@@ -43,7 +99,7 @@ describe('App', () => {
     expect(screen.getByText(/connected \(3 ms\)/i)).toBeInTheDocument();
   });
 
-  it('shows degraded warning when backend returns 503', async () => {
+  it('shows degraded warning on /dashboard when backend returns 503', async () => {
     fetchMock.mockResolvedValue({
       status: 503,
       json: async () => ({
@@ -53,7 +109,7 @@ describe('App', () => {
       }),
     });
 
-    render(<App />);
+    renderAt('/dashboard');
 
     await waitFor(() => {
       expect(
@@ -61,6 +117,7 @@ describe('App', () => {
       ).toBeInTheDocument();
     });
     expect(screen.getByText(/down \(5 ms\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/no enrolled courses yet/i)).toBeInTheDocument();
   });
 
   it('shows error banner on network failure and allows retry', async () => {
@@ -72,7 +129,7 @@ describe('App', () => {
       });
 
     const user = userEvent.setup();
-    render(<App />);
+    renderAt('/status');
 
     await waitFor(() => {
       expect(screen.getByRole('alert')).toHaveTextContent(/backend unreachable/i);

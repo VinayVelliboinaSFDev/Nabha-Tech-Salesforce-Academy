@@ -1,10 +1,10 @@
 # Current Tasks
 
 ## Project status
-Current milestone: V1.0 — Foundation
-Status: Complete (verified locally; ready to begin V1.1 upon approval)
+Current milestone: V1.1 — UI and Design System
+Status: Complete (verified locally; ready for user review and V1.2 approval)
 
-## V1.0 checklist
+## V1.0 checklist (completed & tagged `v1.0.0`)
 - [x] Inspect repository and local prerequisites
 - [x] Establish frontend and backend workspaces (npm workspaces)
 - [x] Create React + TypeScript + Vite frontend (`frontend/`)
@@ -14,12 +14,21 @@ Status: Complete (verified locally; ready to begin V1.1 upon approval)
 - [x] Add `.env.example` and `.gitignore`
 - [x] Add backend health endpoint (`GET /api/v1/health`) and Swagger (`/api/docs`)
 - [x] Verify database connectivity (`status: "ok"`, `database.status: "up"`, HTTP 200)
-- [x] Verify frontend/backend startup (`http://localhost:5173`, `http://localhost:4000`)
+- [x] Verify frontend/backend startup and live browser health screen
 - [x] Add setup documentation (`README.md`)
 - [x] Run lint, typecheck, tests (unit + e2e), and production build
 
-## Notes / follow-ups for later milestones
-- Domain Prisma models and migrations begin in V1.2 (Authentication) and V1.3 (Academy engine).
-- `npm install` reported npm 11 `allowScripts` notices and 26 transitive audit advisories; review/tighten during V2.3 (or earlier if upgrading dev dependencies).
-- `eslint` was pinned to `^9.39.0` for compatibility with `eslint-plugin-react-hooks@5.2.0` (which emits a deprecation notice for ESLint 9).
-- Next milestone: V1.1 — UI and design system (do not start until explicitly requested).
+## V1.1 checklist
+- [x] Design tokens and typography (`frontend/src/styles/tokens.css`, Tailwind CSS v4, Inter + fallbacks)
+- [x] Dark/light theme provider with `localStorage` persistence and `prefers-color-scheme` fallback + anti-flash script
+- [x] Reusable accessible UI primitives (`Button`, `Badge`, `Card`, `Alert`, `EmptyState`, `Skeleton`, `ThemeToggle`, `BrandMark`)
+- [x] Responsive application shell and navigation (`AppShell` with skip link, desktop nav, keyboard-dismissable mobile drawer)
+- [x] Landing page (`/`), Dashboard shell (`/dashboard`), Roadmap filter view (`/roadmap`), and System Status (`/status`)
+- [x] Zero dead navigation controls; honest empty states and live health data
+- [x] Reduced-motion support and visible keyboard focus indicators
+- [x] Run typecheck, lint, unit tests, and production builds
+
+## Notes / follow-ups
+- Next milestone: V1.2 — Authentication (do not start until explicitly requested).
+- Domain Prisma models and migrations begin in V1.2/V1.3.
+- `npm audit` advisories from V1.0 dependencies remain tracked for V2.3 review.

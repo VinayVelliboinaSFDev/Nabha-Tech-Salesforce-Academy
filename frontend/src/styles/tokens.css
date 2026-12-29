@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  /* Original Nabha Tech brand palette */
+  --color-nabha-navy: #102b4e;
+  --color-nabha-blue: #1689e8;
+  --color-nabha-blue-hover: #0f72c6;
+  --color-nabha-cyan: #38bdf8;
+  --color-nabha-green: #16a34a;
+  --color-nabha-amber: #d97706;
+  --color-nabha-slate: #334155;
+  --color-nabha-light-bg: #f1f5f9;
+
+  /* Semantic surface tokens mapped to CSS variables */
+  --color-bg: var(--surface-bg);
+  --color-surface: var(--surface-card);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-border: var(--border-default);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--text-primary);
+  --color-fg-secondary: var(--text-secondary);
+  --color-fg-muted: var(--text-muted);
+  --color-accent: var(--accent-primary);
+  --color-accent-hover: var(--accent-primary-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-focus: var(--focus-ring);
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Radii & Shadows */
+  --radius-card: 0.875rem;
+  --radius-control: 0.5rem;
+  --shadow-card: var(--elevation-card);
+  --shadow-elevated: var(--elevation-elevated);
+}
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --surface-bg: #f1f5f9;
+  --surface-card: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-subtle: #e2e8f0;
+  --border-default: #cbd5e1;
+  --border-strong: #94a3b8;
+  --text-primary: #102b4e;
+  --text-secondary: #334155;
+  --text-muted: #526277;
+  --accent-primary: #1689e8;
+  --accent-primary-hover: #0f72c6;
+  --accent-soft: #e0f2fe;
+  --focus-ring: #0284c7;
+  --status-ok-bg: #ecfdf5;
+  --status-ok-border: #86efac;
+  --status-ok-text: #166534;
+  --status-warn-bg: #fffbeb;
+  --status-warn-border: #fcd34d;
+  --status-warn-text: #92400e;
+  --status-err-bg: #fef2f2;
+  --status-err-border: #fca5a5;
+  --status-err-text: #991b1b;
+  --elevation-card: 0 1px 3px rgba(16, 43, 78, 0.06), 0 4px 12px rgba(16, 43, 78, 0.04);
+  --elevation-elevated: 0 10px 28px rgba(16, 43, 78, 0.12);
+}
+
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-bg: #0b1628;
+  --surface-card: #10203a;
+  --surface-elevated: #162a4a;
+  --surface-subtle: #1b3154;
+  --border-default: #264066;
+  --border-strong: #3a5a88;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-primary: #38bdf8;
+  --accent-primary-hover: #7dd3fc;
+  --accent-soft: #103252;
+  --focus-ring: #38bdf8;
+  --status-ok-bg: #052e16;
+  --status-ok-border: #166534;
+  --status-ok-text: #86efac;
+  --status-warn-bg: #451a03;
+  --status-warn-border: #b45309;
+  --status-warn-text: #fcd34d;
+  --status-err-bg: #450a0a;
+  --status-err-border: #b91c1c;
+  --status-err-text: #fca5a5;
+  --elevation-card: 0 1px 3px rgba(2, 6, 23, 0.45), 0 6px 18px rgba(2, 6, 23, 0.35);
+  --elevation-elevated: 0 12px 32px rgba(2, 6, 23, 0.55);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--surface-bg);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--surface-bg);
+    color: var(--text-primary);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-nabha-navy);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 0 0 0.5rem 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+.status-banner-ok {
+  background-color: var(--status-ok-bg);
+  border: 1px solid var(--status-ok-border);
+  color: var(--status-ok-text);
+}
+
+.status-banner-warn {
+  background-color: var(--status-warn-bg);
+  border: 1px solid var(--status-warn-border);
+  color: var(--status-warn-text);
+}
+
+.status-banner-error {
+  background-color: var(--status-err-bg);
+  border: 1px solid var(--status-err-border);
+  color: var(--status-err-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

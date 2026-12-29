@@ -1,0 +1,42 @@
+export type MilestoneStatus = 'completed' | 'current' | 'planned';
+
+export interface MilestoneItem {
+  version: string;
+  title: string;
+  summary: string;
+  status: MilestoneStatus;
+}
+
+export const CURRICULUM_MODULES: ReadonlyArray<{
+  number: string;
+  title: string;
+  focus: string;
+}> = [
+  { number: '01', title: 'Salesforce Fundamentals', focus: 'Orgs, objects, fields, relationships, and data model basics' },
+  { number: '02', title: 'Apex Development', focus: 'Triggers, order of execution, bulkification, and governor limits' },
+  { number: '03', title: 'Async Apex', focus: 'Batch, Queueable, Future, and Scheduled Apex patterns' },
+  { number: '04', title: 'Lightning Web Components', focus: 'Component lifecycle, reactivity, and parent/child messaging' },
+  { number: '05', title: 'Salesforce Flows & Automation', focus: 'Record-triggered flows, fault paths, and orchestration' },
+  { number: '06', title: 'Salesforce Security', focus: 'CRUD/FLS, sharing rules, OWD, and record-level access' },
+  { number: '07', title: 'Salesforce Integrations', focus: 'REST APIs, OAuth flows, Platform Events, and CDC' },
+  { number: '08', title: 'Data Management & LDV', focus: 'High-volume migrations, indexing, skinniness, and archiving' },
+  { number: '09', title: 'Salesforce Architecture', focus: 'Trigger frameworks, transaction boundaries, and multi-org design' },
+  { number: '10', title: 'DevOps & Advanced Salesforce', focus: 'Source-driven deployment, testing discipline, and release quality' },
+];
+
+export const DELIVERY_MILESTONES: ReadonlyArray<MilestoneItem> = [
+  { version: 'V1.0', title: 'Foundation', summary: 'React, NestJS, PostgreSQL, Prisma, Docker, health API, and CI checks', status: 'completed' },
+  { version: 'V1.1', title: 'UI & Design System', summary: 'Design tokens, dark/light themes, reusable UI primitives, responsive shell', status: 'current' },
+  { version: 'V1.2', title: 'Authentication & RBAC', summary: 'Registration, login, Argon2id hashing, token lifecycle, role guards', status: 'planned' },
+  { version: 'V1.3', title: 'Academy Engine', summary: 'Courses, modules, lessons, student progress, bookmarks, and notes', status: 'planned' },
+  { version: 'V1.4', title: 'Animated Diagram Engine', summary: 'Reusable interactive React Flow/SVG architecture step renderer', status: 'planned' },
+  { version: 'V1.5', title: 'Curriculum Content', summary: 'Structured lessons with verified Salesforce behavior and exercises', status: 'planned' },
+  { version: 'V1.6', title: 'Real-World Projects', summary: '30 end-to-end Salesforce implementation walkthroughs', status: 'planned' },
+  { version: 'V1.7', title: 'Apex Playground', summary: 'Monaco editor with an explicitly scoped, safe Apex simulator', status: 'planned' },
+  { version: 'V1.8', title: 'Salesforce Org Integration', summary: 'Opt-in OAuth connection with encrypted tokens and approved ops', status: 'planned' },
+  { version: 'V1.9', title: 'Interview Preparation', summary: 'Categorized question bank and structured mock interviews', status: 'planned' },
+  { version: 'V2.0', title: 'Challenges & Analytics', summary: 'Server-graded quizzes, coding challenges, and learning insights', status: 'planned' },
+  { version: 'V2.1', title: 'Admin CMS', summary: 'Content editor, diagram versioning, review and publish workflow', status: 'planned' },
+  { version: 'V2.2', title: 'AI Learning Assistant', summary: 'Context-aware lesson explanations with privacy and quota controls', status: 'planned' },
+  { version: 'V2.3', title: 'Production Readiness', summary: 'Security review, load testing, accessibility audit, and deployment', status: 'planned' },
+];
