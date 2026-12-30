@@ -1,8 +1,8 @@
 # Current Tasks
 
 ## Project status
-Current milestone: V1.6 — Real-World Projects (Batch 1 complete: 4 / 30 complete blueprints)
-Status: Catalogue, detail walkthrough views, local step checklists, schema tests, and 4 complete scenarios verified locally.
+Current milestone: V1.7 — Apex Playground
+Status: Complete (verified locally; ready for review)
 
 ## Completed milestones
 - [x] V1.0 — Foundation (`v1.0.0`)
@@ -11,15 +11,15 @@ Status: Catalogue, detail walkthrough views, local step checklists, schema tests
 - [x] V1.3 — Academy Engine (`v1.3.0`)
 - [x] V1.4 — Interactive 2D/3D Simulation Engine (`v1.4.0`)
 - [x] V1.5 — Curriculum Batches 1–2 (`v1.5.0-batch2`, **9 / 120** honest count)
+- [x] V1.6 — Real-World Projects Batch 1 (`v1.6.0-batch1`, **4 / 30** honest count)
 
-## V1.6 checklist
-- [x] Project scenario Zod schema (`frontend/src/projects/schema.ts`) enforcing all mandatory blueprint sections
-- [x] 4 complete zero-placeholder project scenarios (`automatic-case-assignment`, `duplicate-account-prevention`, `scheduled-inactive-account-cleanup`, `integration-error-logging-retry`)
-- [x] Project catalogue (`/projects`) with difficulty filters and honest `4 / 30` progress badge
-- [x] Project detail page (`/projects/:slug`) with business req, current pain, architecture, checkable steps (persisted locally), code, tests, limits, failure handling, security, deployment notes, interview prompts, and simulation links
-- [x] Navigation link in `AppShell` and schema validation test (`projects.test.ts`)
-- [ ] Author remaining 26 project scenarios in reviewed batches (ongoing)
+## V1.7 checklist
+- [x] Pure, safe, deliberately scoped Apex simulator (`frontend/src/playground/simulator.ts`) — zero `eval`, zero `Function`, zero host execution
+- [x] Supported subset: primitives, `List<String>`, `System.debug`, bounded `for` loops, mock SOQL (`Account`/`Contact`/`Case`), mock DML (`insert`/`update`/`delete`), governor-limit counters & `LimitException`
+- [x] Hard caps on source length, loop iterations, and statement count; explicit rejection of unsupported/dangerous syntax
+- [x] Monaco Editor workspace (`/playground`) with sample files, Run/Reset, Output & Error panels, Governor Counter monitor, Mock Org Records table, and prominent **"SIMULATED OUTPUT — NOT LIVE SALESFORCE"** notice
+- [x] Simulator & security unit tests (`frontend/src/playground/simulator.test.ts`)
+- [x] Verify `typecheck`, `lint`, `test`, and production `build`
 
 ## Notes / follow-ups
-- Next milestone: V1.7 — Apex Playground (do not start until explicitly requested).
-- Project checklist progress currently persists in browser `localStorage` (clearly labeled in UI); backend persistence can be added when expanding project tracking.
+- Next milestone: V1.8 — Salesforce Developer Org integration (do not start until explicitly requested).

@@ -2,15 +2,17 @@
 
 All notable project changes are recorded here.
 
-## [1.6.0-batch1] - 2026-12-30 (V1.6 Real-World Projects — Batch 1)
+## [1.7.0] - 2026-12-30 (V1.7 Apex Playground)
 ### Added
-- Project blueprint Zod schema (`frontend/src/projects/schema.ts`) and 4 complete scenarios (`frontend/src/projects/data.ts`): Automatic Case Assignment & Escalation, Duplicate Account Prevention Engine, Scheduled Inactive Account Cleanup, and Integration Error Logging & Resilient Retry Framework.
-- `/projects` (`ProjectsPage`) catalogue with difficulty filter and honest `4 / 30` badge.
-- `/projects/:slug` (`ProjectDetailPage`) with all required walkthrough sections, copyable code, simulation links, and locally persisted step checklist.
-- Schema tests (`frontend/src/projects/projects.test.ts`) and `Projects` link in `AppShell`.
+- Safe, deliberately scoped Apex simulator (`frontend/src/playground/simulator.ts`) supporting primitives, `List<String>`, `System.debug`, bounded `for` loops, mock SOQL/DML on `Account`/`Contact`/`Case`, and simulated governor-limit counters (`SOQL`, `DML`, `Statements`, `Heap`).
+- Zero host code execution (`eval`, `Function`, `require`, `process`, `HttpRequest`, async Apex, and `while` loops explicitly rejected).
+- Monaco Editor Playground page (`/playground`) with starter sample files (`BulkSOQLDemo.apex`, `GovernorLimitDemo.apex`, `DebugVariables.apex`), Run/Reset controls, output & error panels, Governor Counters, Mock Org Records table, and prominent simulated-output labeling.
+- Unit & security tests (`frontend/src/playground/simulator.test.ts`) and `Playground` nav link in `AppShell`.
+
+## [1.6.0-batch1] - 2026-12-30 (V1.6 Real-World Projects — Batch 1)
+- Tagged `v1.6.0-batch1` and pushed to `origin/main` (`86f0847`).
 
 ## [1.5.0-batch2] - 2026-12-30 (V1.5 Salesforce Curriculum — Batches 1–2)
-- Added 10 module outlines (120 planned slots), authoring schema, and 9 authored quality-reviewed lessons across Modules 1–7.
 - Tagged `v1.5.0-batch2` and pushed to `origin/main` (`067e17f`).
 
 ## [1.4.0] - 2026-12-30 (V1.4 Interactive 2D/3D Simulation Engine)

@@ -12,6 +12,7 @@ import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { LandingPage } from './pages/LandingPage';
 import { LessonViewerPage } from './pages/LessonViewerPage';
 import { LoginPage } from './pages/LoginPage';
+import { PlaygroundPage } from './pages/PlaygroundPage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { RegisterPage } from './pages/RegisterPage';
@@ -31,6 +32,7 @@ export function AppRoutes() {
         <Route path="/simulations" element={<DiagramsPage />} />
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+        <Route path="/playground" element={<PlaygroundPage />} />
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/roadmap" element={<RoadmapPage />} />
         <Route path="/status" element={<StatusPage />} />
