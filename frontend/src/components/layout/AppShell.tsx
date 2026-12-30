@@ -4,6 +4,7 @@ import {
   Activity,
   BookOpen,
   Briefcase,
+  Cloud,
   Code2,
   Compass,
   GitBranch,
@@ -24,6 +25,7 @@ const NAV_ITEMS = [
   { to: '/projects', label: 'Projects', icon: Briefcase, end: false },
   { to: '/diagrams', label: 'Simulations', icon: GitBranch, end: false },
   { to: '/playground', label: 'Playground', icon: Code2, end: false },
+  { to: '/integrations/salesforce', label: 'Org', icon: Cloud, end: false },
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, end: false },
   { to: '/roadmap', label: 'Roadmap', icon: Map, end: false },
   { to: '/status', label: 'Status', icon: Activity, end: false },
@@ -247,7 +249,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <strong className="font-semibold text-fg">
               Nabha Tech – Salesforce Academy
             </strong>{' '}
-            · V1.2 Authentication &amp; RBAC
+            · V1.8 Salesforce Developer Org Integration
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <NavLink

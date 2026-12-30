@@ -18,6 +18,7 @@ import { ProjectsPage } from './pages/ProjectsPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { RoadmapPage } from './pages/RoadmapPage';
+import { SalesforceIntegrationPage } from './pages/SalesforceIntegrationPage';
 import { StatusPage } from './pages/StatusPage';
 
 export function AppRoutes() {
@@ -33,6 +34,10 @@ export function AppRoutes() {
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/projects/:slug" element={<ProjectDetailPage />} />
         <Route path="/playground" element={<PlaygroundPage />} />
+        <Route
+          path="/integrations/salesforce"
+          element={<SalesforceIntegrationPage />}
+        />
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/roadmap" element={<RoadmapPage />} />
         <Route path="/status" element={<StatusPage />} />

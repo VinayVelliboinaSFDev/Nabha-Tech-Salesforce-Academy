@@ -39,6 +39,18 @@ enum ProgressStatus {
   COMPLETED
 }
 
+enum SalesforceConnectionStatus {
+  CONNECTED
+  REVOKED
+  ERROR
+}
+
+enum SalesforceAuditStatus {
+  SUCCESS
+  FAILURE
+  DENIED
+}
+
 model User {
   id                  String               @id @default(uuid()) @db.Uuid
   email               String               @unique
@@ -53,6 +65,9 @@ model User {
   lessonProgress      LessonProgress[]
   bookmarks           Bookmark[]
   lessonNotes         LessonNote[]
+  salesforceOAuthStates SalesforceOAuthState[]
+  salesforceConnection  SalesforceConnection?
+  salesforceAuditLogs   SalesforceAuditLog[]
 
   @@index([role])
   @@map("users")
@@ -224,4 +239,67 @@ model LessonNote {
   @@unique([userId, lessonId])
   @@index([userId])
   @@map("lesson_notes")
+}
+
+model SalesforceOAuthState {
+  id                  String    @id @default(uuid()) @db.Uuid
+  stateHash           String    @unique @map("state_hash")
+  userId              String    @map("user_id") @db.Uuid
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  encryptedVerifier   String    @map("encrypted_verifier")
+  redirectUri         String    @map("redirect_uri")
+  scopes              String
+  expiresAt           DateTime  @map("expires_at") @db.Timestamptz(3)
+  consumedAt          DateTime? @map("consumed_at") @db.Timestamptz(3)
+  createdAt           DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("salesforce_oauth_states")
+}
+
+model SalesforceConnection {
+  id                    String                     @id @default(uuid()) @db.Uuid
+  userId                String                     @unique @map("user_id") @db.Uuid
+  user                  User                       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  orgId                 String                     @map("org_id")
+  sfUserId              String                     @map("sf_user_id")
+  sfUsername            String                     @map("sf_username")
+  displayName           String                     @map("display_name")
+  instanceUrl           String                     @map("instance_url")
+  loginUrl              String                     @map("login_url")
+  scopes                String
+  encryptedAccessToken  String?                    @map("encrypted_access_token")
+  encryptedRefreshToken String?                    @map("encrypted_refresh_token")
+  status                SalesforceConnectionStatus @default(CONNECTED)
+  connectedAt           DateTime                   @default(now()) @map("connected_at") @db.Timestamptz(3)
+  lastUsedAt            DateTime?                  @map("last_used_at") @db.Timestamptz(3)
+  revokedAt             DateTime?                  @map("revoked_at") @db.Timestamptz(3)
+  lastError             String?                    @map("last_error")
+  updatedAt             DateTime                   @updatedAt @map("updated_at") @db.Timestamptz(3)
+  auditLogs             SalesforceAuditLog[]
+
+  @@index([orgId])
+  @@index([status])
+  @@map("salesforce_connections")
+}
+
+model SalesforceAuditLog {
+  id           String                @id @default(uuid()) @db.Uuid
+  userId       String                @map("user_id") @db.Uuid
+  user         User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  connectionId String?               @map("connection_id") @db.Uuid
+  connection   SalesforceConnection? @relation(fields: [connectionId], references: [id], onDelete: SetNull)
+  action       String
+  status       SalesforceAuditStatus
+  target       String?
+  durationMs   Int?                  @map("duration_ms")
+  errorMessage String?               @map("error_message")
+  metadata     Json?
+  createdAt    DateTime              @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([userId, createdAt])
+  @@index([connectionId])
+  @@index([action])
+  @@map("salesforce_audit_logs")
 }

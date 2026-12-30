@@ -2,6 +2,15 @@
 
 All notable project changes are recorded here.
 
+## [1.8.0] - 2026-12-30 (V1.8 Salesforce Developer Org Integration)
+### Added
+- Prisma models & migration (`20261230130500_salesforce_integration`) for `SalesforceOAuthState`, `SalesforceConnection`, and `SalesforceAuditLog`.
+- Backend module (`backend/src/modules/salesforce/`) implementing OAuth 2.0 Web Server Flow with PKCE (`S256`), single-use hashed `state` validation, redirect URI enforcement, AES-256-GCM server-side token encryption, least-privilege scope allowlist, SSRF host validation, `AbortController` timeouts, rate limiting, automatic token refresh, remote revocation on disconnect, and audit logging.
+- Approved read-only REST operations only (`limits`, `sobjects`, `describe`, and restricted `SELECT`-only SOQL `query`). Tokens are never returned to the browser.
+- Frontend `/integrations/salesforce` page with Live Org vs. Simulated Playground banner, explicit Apex REST limitation disclaimer, read-only Org Explorer, audit trail viewer, and `Org` nav link in `AppShell`.
+- Connected App / External Client App setup guide (`docs/salesforce-oauth-setup.md`) with official Salesforce documentation links.
+- Mocked unit tests for crypto, validators, service, and frontend page.
+
 ## [1.7.0] - 2026-12-30 (V1.7 Apex Playground)
 ### Added
 - Safe, deliberately scoped Apex simulator (`frontend/src/playground/simulator.ts`) supporting primitives, `List<String>`, `System.debug`, bounded `for` loops, mock SOQL/DML on `Account`/`Contact`/`Case`, and simulated governor-limit counters (`SOQL`, `DML`, `Statements`, `Heap`).

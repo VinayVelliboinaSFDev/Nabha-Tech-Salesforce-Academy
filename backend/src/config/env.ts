@@ -24,6 +24,20 @@ const envSchema = z.object({
   REFRESH_TOKEN_TTL_DAYS: z.coerce.number().int().min(1).max(90).default(7),
   PASSWORD_RESET_TTL_MINUTES: z.coerce.number().int().min(5).max(120).default(30),
   AUTH_COOKIE_NAME: z.string().min(1).default('nabha_refresh_token'),
+  // Optional Salesforce Developer Org OAuth integration (V1.8)
+  SF_CLIENT_ID: z.string().optional(),
+  SF_CLIENT_SECRET: z.string().optional(),
+  SF_REDIRECT_URI: z.string().url().optional(),
+  SF_LOGIN_URL: z.string().url().default('https://login.salesforce.com'),
+  SF_API_VERSION: z
+    .string()
+    .regex(/^\d+\.\d+$/, 'SF_API_VERSION must look like 62.0')
+    .default('62.0'),
+  SF_SCOPES: z.string().default('api refresh_token openid'),
+  SF_TOKEN_ENCRYPTION_KEY: z.string().optional(),
+  SF_OAUTH_STATE_TTL_MINUTES: z.coerce.number().int().min(2).max(30).default(10),
+  SF_HTTP_TIMEOUT_MS: z.coerce.number().int().min(1000).max(30000).default(10000),
+  FRONTEND_URL: z.string().url().default('http://localhost:5173'),
 });
 
 export type AppEnv = z.infer<typeof envSchema>;

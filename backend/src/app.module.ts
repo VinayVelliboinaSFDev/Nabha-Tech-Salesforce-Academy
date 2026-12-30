@@ -7,6 +7,7 @@ import { AuthModule } from './modules/auth/auth.module';
 import { HealthModule } from './modules/health/health.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { ProgressModule } from './modules/progress/progress.module';
+import { SalesforceModule } from './modules/salesforce/salesforce.module';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { ProgressModule } from './modules/progress/progress.module';
     AdminModule,
     AcademyModule,
     ProgressModule,
+    SalesforceModule,
   ],
   providers: [
     {
