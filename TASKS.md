@@ -1,7 +1,7 @@
 # Current Tasks
 
 ## Project status
-Current milestone: V2.1 — Admin and Content Management (CMS)
+Current milestone: V2.2 — AI Learning Assistant
 Status: Complete (verified locally; ready for review)
 
 ## Completed milestones
@@ -16,17 +16,19 @@ Status: Complete (verified locally; ready for review)
 - [x] V1.8 — Salesforce Developer Org Integration (`v1.8.0`)
 - [x] V1.9 — Interview Preparation Batch 1 (`v1.9.0-batch1`, **50 / 300+** honest count)
 - [x] V2.0 — Challenges & Learning Analytics (`v2.0.0`)
+- [x] V2.1 — Admin CMS (`v2.1.0`)
 
-## V2.1 checklist
-- [x] Prisma models & migration (`CmsContentItem`, `CmsContentVersion`, `AdminAuditLog`, `CmsContentType`, `CmsWorkflowStatus`)
-- [x] Server-side RBAC enforcement (`JwtAuthGuard`, `RolesGuard`, `@Roles(Role.ADMIN)`) across every admin CMS & audit endpoint
-- [x] Draft → In Review → Published → Archived workflow with explicit transition validation (`AdminCmsService`)
-- [x] Immutable content version history & non-destructive rollback (creates a new `DRAFT` version restoring the selected snapshot)
-- [x] Supports all 7 content types: `COURSE`, `MODULE`, `LESSON`, `PROJECT`, `QUESTION`, `QUIZ`, `DIAGRAM`
-- [x] Admin audit logging for creates, updates, transitions, and rollbacks
-- [x] Upgraded frontend `/admin` CMS dashboard (Overview | CMS Content | Audit Logs) with create form, filters, preview, workflow actions, and rollback controls
-- [x] Unit tests for workflow transitions, rollback, version history, audit logs, and RBAC metadata (`admin.cms.service.spec.ts`, `AdminPage.test.tsx`)
+## V2.2 checklist
+- [x] Prisma model & migration (`AiUsageLog`) storing aggregate usage/cost observability without persisting raw prompts or code
+- [x] Provider-abstracted `AiAssistantService` (`grounded-local` default + optional `openai-compatible` with `AbortController` timeouts)
+- [x] Grounded retrieval over approved academy content (Interview Q&A + Quizzes)
+- [x] Safe prompt builder with delimiter isolation & PII/secret scrubbing (emails, Bearer tokens, Org IDs, API keys)
+- [x] Explicit no-fake-execution enforcement in system prompt & response contract
+- [x] Per-user daily quota (`429`) & `@Throttle` rate limiting
+- [x] Frontend `/assistant` workspace wired inside the `More ▾` dropdown
+- [x] Configuration & data handling docs (`docs/ai-assistant-config.md`)
+- [x] Backend & frontend unit tests (`ai.service.spec.ts`, `AssistantPage.test.tsx`)
 
 ## Notes / follow-ups
-- Next milestone: V2.2 — AI learning assistant (do not start until explicitly requested).
+- Next milestone: V2.3 — Production readiness (do not start until explicitly requested).
 - Apply pending migrations locally when PostgreSQL is running: `set -a && source .env && set +a && cd backend && npx prisma migrate deploy`.

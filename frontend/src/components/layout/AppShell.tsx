@@ -3,6 +3,7 @@ import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   Activity,
   BookOpen,
+  Bot,
   Briefcase,
   ChevronDown,
   Cloud,
@@ -31,6 +32,7 @@ const PRIMARY_NAV_ITEMS = [
 ] as const;
 
 const MORE_NAV_ITEMS = [
+  { to: '/assistant', label: 'AI Tutor', icon: Bot, end: false },
   { to: '/challenges', label: 'Challenges', icon: Trophy, end: false },
   { to: '/interviews', label: 'Interviews', icon: MessageSquareText, end: false },
   { to: '/integrations/salesforce', label: 'Org Integration', icon: Cloud, end: false },
@@ -332,7 +334,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <strong className="font-semibold text-fg">
               Nabha Tech – Salesforce Academy
             </strong>{' '}
-            · V2.1 Admin CMS
+            · V2.2 AI Learning Assistant
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <NavLink

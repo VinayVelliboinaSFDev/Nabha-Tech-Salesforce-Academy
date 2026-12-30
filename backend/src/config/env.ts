@@ -38,6 +38,13 @@ const envSchema = z.object({
   SF_OAUTH_STATE_TTL_MINUTES: z.coerce.number().int().min(2).max(30).default(10),
   SF_HTTP_TIMEOUT_MS: z.coerce.number().int().min(1000).max(30000).default(10000),
   FRONTEND_URL: z.string().url().default('http://localhost:5173'),
+  // Optional AI Learning Assistant provider config (V2.2)
+  AI_PROVIDER: z.enum(['grounded-local', 'openai-compatible']).default('grounded-local'),
+  AI_API_KEY: z.string().optional(),
+  AI_BASE_URL: z.string().url().default('https://api.openai.com/v1'),
+  AI_MODEL: z.string().default('gpt-4o-mini'),
+  AI_DAILY_QUOTA: z.coerce.number().int().min(1).max(500).default(30),
+  AI_HTTP_TIMEOUT_MS: z.coerce.number().int().min(2000).max(30000).default(15000),
 });
 
 export type AppEnv = z.infer<typeof envSchema>;

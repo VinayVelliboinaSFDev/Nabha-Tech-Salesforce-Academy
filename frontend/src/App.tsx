@@ -5,6 +5,7 @@ import { AppShell } from './components/layout/AppShell';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { AcademyPage } from './pages/AcademyPage';
 import { AdminPage } from './pages/AdminPage';
+import { AssistantPage } from './pages/AssistantPage';
 import { ChallengesPage } from './pages/ChallengesPage';
 import { CourseDetailPage } from './pages/CourseDetailPage';
 import { DashboardPage } from './pages/DashboardPage';
@@ -36,6 +37,7 @@ export function AppRoutes() {
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/projects/:slug" element={<ProjectDetailPage />} />
         <Route path="/playground" element={<PlaygroundPage />} />
+        <Route path="/assistant" element={<AssistantPage />} />
         <Route path="/challenges" element={<ChallengesPage />} />
         <Route path="/interviews" element={<InterviewsPage />} />
         <Route

@@ -97,7 +97,7 @@ describe('V1.1 + V1.2 Frontend', () => {
 
     await user.click(screen.getByRole('button', { name: /^current$/i }));
 
-    expect(screen.getByText('V2.1')).toBeInTheDocument();
+    expect(screen.getByText('V2.2')).toBeInTheDocument();
     expect(screen.queryByText('V1.0')).not.toBeInTheDocument();
   });
 

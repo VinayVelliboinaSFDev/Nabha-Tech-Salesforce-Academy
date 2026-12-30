@@ -2,6 +2,14 @@
 
 All notable project changes are recorded here.
 
+## [2.2.0] - 2026-12-30 (V2.2 AI Learning Assistant)
+### Added
+- Prisma model & migration (`20261230134800_ai_assistant`) for `AiUsageLog` (token/cost observability without persisting raw user prompts or code).
+- Provider-abstracted backend module (`backend/src/modules/ai/`) supporting `grounded-local` (default, zero external calls) and optional `openai-compatible` providers with `AbortController` timeouts.
+- Safe prompt builder with PII/secret scrubbing, delimiter wrapping, and strict no-fake-execution policy.
+- Per-user daily quota (`AI_DAILY_QUOTA`), `@Throttle` rate limits, grounded source citations, and `GET /api/v1/ai/usage/me`.
+- Frontend `/assistant` page wired under `More ▾` dropdown, plus `docs/ai-assistant-config.md` and unit tests (`ai.service.spec.ts`, `AssistantPage.test.tsx`).
+
 ## [2.1.0] - 2026-12-30 (V2.1 Admin & Content Management CMS)
 ### Added
 - Prisma models & migration (`20261230134200_admin_cms`) for `CmsContentItem`, `CmsContentVersion`, and `AdminAuditLog` supporting `COURSE`, `MODULE`, `LESSON`, `PROJECT`, `QUESTION`, `QUIZ`, and `DIAGRAM`.

@@ -99,6 +99,7 @@ model User {
   cmsItemsReviewed      CmsContentItem[]       @relation("CmsReviewer")
   cmsVersionsCreated    CmsContentVersion[]
   adminAuditLogs        AdminAuditLog[]
+  aiUsageLogs           AiUsageLog[]
 
   @@index([role])
   @@map("users")
@@ -471,4 +472,25 @@ model AdminAuditLog {
   @@index([entityType, entityId])
   @@index([createdAt])
   @@map("admin_audit_logs")
+}
+
+model AiUsageLog {
+  id               String   @id @default(uuid()) @db.Uuid
+  userId           String   @map("user_id") @db.Uuid
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider         String
+  mode             String
+  lessonSlug       String?  @map("lesson_slug")
+  promptChars      Int      @map("prompt_chars")
+  responseChars    Int      @map("response_chars")
+  estimatedTokens  Int      @map("estimated_tokens")
+  estimatedCostUsd Float    @default(0) @map("estimated_cost_usd")
+  groundedSources  Int      @default(0) @map("grounded_sources")
+  durationMs       Int      @map("duration_ms")
+  status           String
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([userId, createdAt])
+  @@index([provider])
+  @@map("ai_usage_logs")
 }
