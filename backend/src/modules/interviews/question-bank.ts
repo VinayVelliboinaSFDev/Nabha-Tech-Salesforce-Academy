@@ -1,3 +1,9 @@
+import { APEX_AND_TRIGGERS_QUESTIONS } from './questions-apex-triggers';
+import { ASYNC_AND_LWC_QUESTIONS } from './questions-async-lwc';
+import { FLOWS_AND_SECURITY_QUESTIONS } from './questions-flows-security';
+import { INTEGRATIONS_AND_DATA_QUESTIONS } from './questions-integrations-data';
+import { ARCH_AND_DEVOPS_QUESTIONS } from './questions-arch-devops';
+
 export type InterviewCategory =
   | 'Apex'
   | 'Triggers'
@@ -39,10 +45,8 @@ export const INTERVIEW_CATEGORIES: ReadonlyArray<InterviewCategory> = [
 export const INTERVIEW_TARGET_COUNT = 300;
 
 /**
- * Curated Batch 1 Salesforce Interview Question Bank (50 unique questions:
- * 5 per category across all 10 required domains).
- *
- * Honest tracking: 50 / 300+ authored. Never bulk-generated duplicates.
+ * Complete Salesforce Interview Question Bank (300 unique questions:
+ * 30 per category across all 10 required domains).
  */
 export const INTERVIEW_QUESTION_BANK: ReadonlyArray<InterviewQuestion> = [
   // === APEX (5) ===
@@ -818,4 +822,9 @@ export const INTERVIEW_QUESTION_BANK: ReadonlyArray<InterviewQuestion> = [
     ],
     tags: ['ci-cd', 'deployments', 'testing'],
   },
+  ...APEX_AND_TRIGGERS_QUESTIONS,
+  ...ASYNC_AND_LWC_QUESTIONS,
+  ...FLOWS_AND_SECURITY_QUESTIONS,
+  ...INTEGRATIONS_AND_DATA_QUESTIONS,
+  ...ARCH_AND_DEVOPS_QUESTIONS,
 ];

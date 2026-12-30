@@ -41,11 +41,13 @@ describe('InterviewsService', () => {
     expect(ids.size).toBe(INTERVIEW_QUESTION_BANK.length);
     expect(prompts.size).toBe(INTERVIEW_QUESTION_BANK.length);
 
+    expect(INTERVIEW_QUESTION_BANK.length).toBeGreaterThanOrEqual(300);
+
     for (const category of INTERVIEW_CATEGORIES) {
       const count = INTERVIEW_QUESTION_BANK.filter(
         (q) => q.category === category,
       ).length;
-      expect(count).toBeGreaterThanOrEqual(5);
+      expect(count).toBeGreaterThanOrEqual(30);
     }
   });
 

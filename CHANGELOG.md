@@ -2,6 +2,12 @@
 
 All notable project changes are recorded here.
 
+## [2.5.0-content-complete] - 2026-12-30 (Interview Question Bank 300/300 — Master Curriculum 100% COMPLETE!)
+### Added
+- Authored **250 new unique Salesforce interview questions** across 5 modular files (`questions-apex-triggers.ts`, `questions-async-lwc.ts`, `questions-flows-security.ts`, `questions-integrations-data.ts`, `questions-arch-devops.ts`) and wired into `question-bank.ts` (**30 questions × 10 categories = 300 / 300+**).
+- Updated `interviews.service.spec.ts` to enforce `>= 300` total, `>= 30` per category, unique IDs, and zero duplicate prompts.
+- **MASTER CURRICULUM MILESTONE: 10 / 10 Modules, 120 / 120 Lessons, 30 / 30 Real-World Projects, and 300 / 300+ Interview Questions COMPLETE!**
+
 ## [2.4.16-projects-30] - 2026-12-30 (Real-World Projects Batches 3–5 — ALL 30 / 30 COMPLETE!)
 ### Added
 - Authored **Real-World Projects Batches 3, 4 & 5** (`projectsBatch3.ts`, `projectsBatch4.ts`, `projectsBatch5.ts`): remaining 20 production-grade Salesforce project blueprints covering LWC, Data Migration, Order-to-Cash, Lead Routing, CDC Contact Sync, Big Objects Archiving, Platform Events, Inventory Concurrency, Trigger Framework, Multi-Org, Service Console, Secure Files, Notifications, Approval Escalation, Account Hierarchy, Analytics Dashboard, External API Sync, Resilient Async, Security Audit, and Complete Enterprise Capstone.
