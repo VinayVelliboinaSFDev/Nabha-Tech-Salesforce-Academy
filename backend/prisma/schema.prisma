@@ -12,6 +12,33 @@ enum Role {
   ADMIN
 }
 
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum DifficultyLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum ContentBlockType {
+  OVERVIEW
+  TEXT
+  CODE
+  CALLOUT
+  KEY_POINTS
+  INTERVIEW_QA
+  EXERCISE
+}
+
+enum ProgressStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+}
+
 model User {
   id                  String               @id @default(uuid()) @db.Uuid
   email               String               @unique
@@ -23,6 +50,9 @@ model User {
   updatedAt           DateTime             @updatedAt @map("updated_at") @db.Timestamptz(3)
   refreshTokens       RefreshToken[]
   passwordResetTokens PasswordResetToken[]
+  lessonProgress      LessonProgress[]
+  bookmarks           Bookmark[]
+  lessonNotes         LessonNote[]
 
   @@index([role])
   @@map("users")
@@ -59,4 +89,139 @@ model PasswordResetToken {
   @@index([userId])
   @@index([expiresAt])
   @@map("password_reset_tokens")
+}
+
+model Course {
+  id             String          @id @default(uuid()) @db.Uuid
+  slug           String          @unique
+  title          String
+  summary        String
+  description    String
+  level          DifficultyLevel @default(BEGINNER)
+  estimatedHours Int             @default(1) @map("estimated_hours")
+  status         PublishStatus   @default(DRAFT)
+  isPublicSample Boolean         @default(false) @map("is_public_sample")
+  sortOrder      Int             @default(0) @map("sort_order")
+  createdAt      DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime        @updatedAt @map("updated_at") @db.Timestamptz(3)
+  modules        Module[]
+
+  @@index([status, sortOrder])
+  @@map("courses")
+}
+
+model Module {
+  id        String        @id @default(uuid()) @db.Uuid
+  courseId  String        @map("course_id") @db.Uuid
+  course    Course        @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  slug      String
+  title     String
+  summary   String
+  status    PublishStatus @default(DRAFT)
+  sortOrder Int           @default(0) @map("sort_order")
+  createdAt DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+  lessons   Lesson[]
+
+  @@unique([courseId, slug])
+  @@index([courseId, sortOrder])
+  @@map("modules")
+}
+
+model Lesson {
+  id               String           @id @default(uuid()) @db.Uuid
+  moduleId         String           @map("module_id") @db.Uuid
+  module           Module           @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  slug             String           @unique
+  title            String
+  summary          String
+  level            DifficultyLevel  @default(BEGINNER)
+  estimatedMinutes Int              @default(15) @map("estimated_minutes")
+  status           PublishStatus    @default(DRAFT)
+  isPublicSample   Boolean          @default(false) @map("is_public_sample")
+  sortOrder        Int              @default(0) @map("sort_order")
+  createdAt        DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime         @updatedAt @map("updated_at") @db.Timestamptz(3)
+  steps            LessonStep[]
+  contentBlocks    ContentBlock[]
+  progress         LessonProgress[]
+  bookmarks        Bookmark[]
+  notes            LessonNote[]
+
+  @@index([moduleId, sortOrder])
+  @@index([status, isPublicSample])
+  @@map("lessons")
+}
+
+model LessonStep {
+  id          String  @id @default(uuid()) @db.Uuid
+  lessonId    String  @map("lesson_id") @db.Uuid
+  lesson      Lesson  @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  stepNumber  Int     @map("step_number")
+  title       String
+  explanation String
+  highlight   String?
+
+  @@unique([lessonId, stepNumber])
+  @@index([lessonId, stepNumber])
+  @@map("lesson_steps")
+}
+
+model ContentBlock {
+  id           String           @id @default(uuid()) @db.Uuid
+  lessonId     String           @map("lesson_id") @db.Uuid
+  lesson       Lesson           @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  type         ContentBlockType
+  title        String
+  body         String
+  codeLanguage String?          @map("code_language")
+  sortOrder    Int              @default(0) @map("sort_order")
+  metadata     Json?
+
+  @@index([lessonId, sortOrder])
+  @@map("content_blocks")
+}
+
+model LessonProgress {
+  id          String         @id @default(uuid()) @db.Uuid
+  userId      String         @map("user_id") @db.Uuid
+  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lessonId    String         @map("lesson_id") @db.Uuid
+  lesson      Lesson         @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  status      ProgressStatus @default(IN_PROGRESS)
+  lastStep    Int            @default(1) @map("last_step")
+  completedAt DateTime?      @map("completed_at") @db.Timestamptz(3)
+  updatedAt   DateTime       @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([userId, lessonId])
+  @@index([userId, status])
+  @@map("lesson_progress")
+}
+
+model Bookmark {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lessonId  String   @map("lesson_id") @db.Uuid
+  lesson    Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@unique([userId, lessonId])
+  @@index([userId])
+  @@map("bookmarks")
+}
+
+model LessonNote {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lessonId  String   @map("lesson_id") @db.Uuid
+  lesson    Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  content   String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([userId, lessonId])
+  @@index([userId])
+  @@map("lesson_notes")
 }

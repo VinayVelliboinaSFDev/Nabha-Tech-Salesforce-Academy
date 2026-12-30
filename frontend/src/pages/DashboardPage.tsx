@@ -1,6 +1,9 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Bookmark, BookOpen, Code2, FileText, Lock } from 'lucide-react';
+import { Bookmark, BookOpen, CheckCircle2, FileText } from 'lucide-react';
+import { useAuth } from '../app/AuthContext';
 import { HealthStatusCard } from '../components/HealthStatusCard';
+import { academyApi, type StudentDashboardData } from '../services/academy';
 import {
   Badge,
   Button,
@@ -10,113 +13,222 @@ import {
   CardHeader,
   CardTitle,
   EmptyState,
+  Skeleton,
 } from '../components/ui';
 
-const UPCOMING_MODULES = [
-  {
-    version: 'V1.2',
-    icon: Lock,
-    title: 'Accounts & Authentication',
-    detail: 'Guest/Student/Admin roles with Argon2id and RBAC guards.',
-  },
-  {
-    version: 'V1.3',
-    icon: BookOpen,
-    title: 'Academy Courses & Progress',
-    detail: 'Course catalog, published samples, bookmarks, and lesson notes.',
-  },
-  {
-    version: 'V1.7',
-    icon: Code2,
-    title: 'Apex Playground',
-    detail: 'Monaco editor with a clearly scoped simulator and governor monitor.',
-  },
-] as const;
-
 export function DashboardPage() {
+  const { user, accessToken } = useAuth();
+  const [dashboard, setDashboard] = useState<StudentDashboardData | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (!accessToken) {
+      setDashboard(null);
+      return;
+    }
+    let active = true;
+    setLoading(true);
+    academyApi
+      .getMyDashboard(accessToken)
+      .then((res) => {
+        if (!active) return;
+        setDashboard(res);
+      })
+      .catch(() => {
+        if (!active) return;
+        setDashboard(null);
+      })
+      .finally(() => {
+        if (!active) return;
+        setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [accessToken]);
+
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="m-0 text-xs font-bold uppercase tracking-wider text-nabha-blue dark:text-nabha-cyan">
-            Dashboard Shell · V1.1
+            Dashboard · V1.3
           </p>
           <h1 className="m-0 mt-1 text-2xl font-bold tracking-tight text-fg sm:text-3xl">
-            Workspace Dashboard
+            {user ? `Welcome, ${user.fullName}` : 'Workspace Dashboard'}
           </h1>
           <p className="m-0 mt-1 text-sm text-fg-secondary">
-            Live backend connectivity is active. Student enrollments and saved
-            progress appear once V1.2–V1.3 are implemented.
+            {user
+              ? 'Your persisted lesson progress, bookmarks, and notes.'
+              : 'Browse public sample lessons in the Academy, or sign in to persist your progress.'}
           </p>
         </div>
-        <Link to="/roadmap" className="no-underline">
-          <Button variant="secondary" size="sm">
-            View milestone plan
+        <Link to="/academy" className="no-underline">
+          <Button size="sm">
+            <BookOpen className="h-4 w-4" aria-hidden="true" />
+            Open Academy
           </Button>
         </Link>
       </div>
 
-      <HealthStatusCard />
+      {user && loading && <Skeleton className="h-28 w-full" />}
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <EmptyState
-          icon={<BookOpen className="h-6 w-6" aria-hidden="true" />}
-          title="No enrolled courses yet"
-          description="Course models, public sample lessons, and student progress tracking will be added in V1.3 (Academy Engine)."
-          action={
-            <Link to="/roadmap" className="no-underline">
-              <Button variant="secondary" size="sm">
-                See V1.3 scope
-              </Button>
-            </Link>
-          }
-        />
-
-        <EmptyState
-          icon={<Bookmark className="h-6 w-6" aria-hidden="true" />}
-          title="No bookmarks or notes saved"
-          description="Once authentication (V1.2) and the academy engine (V1.3) land, your saved lessons and study notes will live here."
-          action={
-            <Link to="/status" className="no-underline">
-              <Button variant="secondary" size="sm">
-                Inspect system status
-              </Button>
-            </Link>
-          }
-        />
-      </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <FileText className="h-5 w-5 text-nabha-blue dark:text-nabha-cyan" aria-hidden="true" />
-            Next Planned Capabilities
-          </CardTitle>
-          <CardDescription>
-            Each milestone ships sequentially with tests and verified acceptance
-            criteria.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            {UPCOMING_MODULES.map(({ version, icon: Icon, title, detail }) => (
-              <div
-                key={version}
-                className="flex flex-col gap-2 rounded-[var(--radius-control)] border border-border bg-surface-subtle/30 p-4"
-              >
-                <div className="flex items-center justify-between">
-                  <Icon className="h-4 w-4 text-nabha-blue dark:text-nabha-cyan" aria-hidden="true" />
-                  <Badge variant="neutral">{version}</Badge>
-                </div>
-                <h3 className="m-0 text-sm font-semibold text-fg">{title}</h3>
-                <p className="m-0 text-xs leading-relaxed text-fg-secondary">
-                  {detail}
-                </p>
-              </div>
-            ))}
+      {user && dashboard && (
+        <>
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <Card>
+              <CardHeader className="border-b-0 pb-1">
+                <CardDescription>Completed</CardDescription>
+                <CardTitle className="text-3xl font-extrabold">
+                  {dashboard.summary.completedLessons}
+                </CardTitle>
+              </CardHeader>
+            </Card>
+            <Card>
+              <CardHeader className="border-b-0 pb-1">
+                <CardDescription>In Progress</CardDescription>
+                <CardTitle className="text-3xl font-extrabold">
+                  {dashboard.summary.inProgressLessons}
+                </CardTitle>
+              </CardHeader>
+            </Card>
+            <Card>
+              <CardHeader className="border-b-0 pb-1">
+                <CardDescription>Bookmarks</CardDescription>
+                <CardTitle className="text-3xl font-extrabold">
+                  {dashboard.summary.bookmarkCount}
+                </CardTitle>
+              </CardHeader>
+            </Card>
+            <Card>
+              <CardHeader className="border-b-0 pb-1">
+                <CardDescription>Study Notes</CardDescription>
+                <CardTitle className="text-3xl font-extrabold">
+                  {dashboard.summary.noteCount}
+                </CardTitle>
+              </CardHeader>
+            </Card>
           </div>
-        </CardContent>
-      </Card>
+
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {dashboard.progress.length === 0 ? (
+              <EmptyState
+                icon={<CheckCircle2 className="h-6 w-6" aria-hidden="true" />}
+                title="No lesson progress yet"
+                description="Open a lesson in the Academy and mark it complete to track your learning."
+                action={
+                  <Link to="/academy" className="no-underline">
+                    <Button variant="secondary" size="sm">
+                      Browse lessons
+                    </Button>
+                  </Link>
+                }
+              />
+            ) : (
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-base">
+                    <CheckCircle2 className="h-4 w-4 text-nabha-green" aria-hidden="true" />
+                    Recent Progress
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="divide-y divide-border p-0">
+                  {dashboard.progress.map((entry) => (
+                    <Link
+                      key={entry.lesson.id}
+                      to={`/academy/lessons/${entry.lesson.slug}`}
+                      className="flex items-center justify-between gap-3 px-5 py-3 no-underline hover:bg-surface-subtle/40"
+                    >
+                      <div>
+                        <p className="m-0 text-sm font-semibold text-fg">
+                          {entry.lesson.title}
+                        </p>
+                        <p className="m-0 text-xs text-fg-muted">
+                          {entry.lesson.module.course.title}
+                        </p>
+                      </div>
+                      <Badge
+                        variant={
+                          entry.status === 'COMPLETED' ? 'success' : 'info'
+                        }
+                      >
+                        {entry.status === 'COMPLETED' ? 'Completed' : 'In progress'}
+                      </Badge>
+                    </Link>
+                  ))}
+                </CardContent>
+              </Card>
+            )}
+
+            {dashboard.bookmarks.length === 0 ? (
+              <EmptyState
+                icon={<Bookmark className="h-6 w-6" aria-hidden="true" />}
+                title="No bookmarks saved yet"
+                description="Bookmark any lesson to jump back to it quickly from your dashboard."
+              />
+            ) : (
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-base">
+                    <Bookmark className="h-4 w-4 text-nabha-amber" aria-hidden="true" />
+                    Bookmarked Lessons
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="divide-y divide-border p-0">
+                  {dashboard.bookmarks.map((item) => (
+                    <Link
+                      key={item.lesson.id}
+                      to={`/academy/lessons/${item.lesson.slug}`}
+                      className="flex items-center justify-between gap-3 px-5 py-3 no-underline hover:bg-surface-subtle/40"
+                    >
+                      <div>
+                        <p className="m-0 text-sm font-semibold text-fg">
+                          {item.lesson.title}
+                        </p>
+                        <p className="m-0 text-xs text-fg-muted">
+                          {item.lesson.module.title}
+                        </p>
+                      </div>
+                      <span className="text-xs text-fg-muted">
+                        {item.lesson.estimatedMinutes} min
+                      </span>
+                    </Link>
+                  ))}
+                </CardContent>
+              </Card>
+            )}
+          </div>
+        </>
+      )}
+
+      {!user && (
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <EmptyState
+            icon={<BookOpen className="h-6 w-6" aria-hidden="true" />}
+            title="Start with public sample lessons"
+            description="No account required to explore our published public sample lessons."
+            action={
+              <Link to="/academy" className="no-underline">
+                <Button size="sm">Browse Academy</Button>
+              </Link>
+            }
+          />
+          <EmptyState
+            icon={<FileText className="h-6 w-6" aria-hidden="true" />}
+            title="Track progress & notes"
+            description="Create a student account to persist lesson completion, bookmarks, and study notes."
+            action={
+              <Link to="/register" className="no-underline">
+                <Button variant="secondary" size="sm">
+                  Create account
+                </Button>
+              </Link>
+            }
+          />
+        </div>
+      )}
+
+      <HealthStatusCard />
     </div>
   );
 }

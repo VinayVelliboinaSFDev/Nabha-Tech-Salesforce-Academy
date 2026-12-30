@@ -21,7 +21,8 @@
     "db:down": "docker compose down",
     "db:logs": "docker compose logs -f postgres",
     "prisma:generate": "npm run prisma:generate --workspace=backend",
-    "prisma:status": "npm run prisma:status --workspace=backend"
+    "prisma:status": "npm run prisma:status --workspace=backend",
+    "prisma:seed": "npm run prisma:seed --workspace=backend"
   },
   "engines": {
     "node": ">=20.0.0"

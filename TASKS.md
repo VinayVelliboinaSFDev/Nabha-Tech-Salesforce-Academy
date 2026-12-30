@@ -1,28 +1,25 @@
 # Current Tasks
 
 ## Project status
-Current milestone: V1.2 — Authentication
-Status: Complete (verified locally against PostgreSQL; ready for user review)
+Current milestone: V1.3 — Academy Engine
+Status: Complete (verified locally against PostgreSQL; ready for review)
 
-## V1.0 checklist (completed & tagged `v1.0.0`)
-- [x] Repository, npm workspaces, React/Vite frontend, NestJS backend, PostgreSQL Docker, Prisma, health API, docs, checks
+## Completed milestones
+- [x] V1.0 — Foundation (`v1.0.0`)
+- [x] V1.1 — UI & Design System (`v1.1.0`)
+- [x] V1.2 — Authentication & RBAC (`v1.2.0`)
 
-## V1.1 checklist (completed & tagged `v1.1.0`)
-- [x] Design tokens, dark/light themes, reusable accessible UI primitives, responsive shell, landing/dashboard/roadmap/status views
-
-## V1.2 checklist
-- [x] Prisma auth schema (`User`, `RefreshToken`, `PasswordResetToken`, `Role`) and migration `20261230061224_init_auth`
-- [x] Argon2id password hashing and strict `class-validator` DTOs (self-registration cannot assign `ADMIN`)
-- [x] Short-lived JWT access tokens (in memory on frontend) + hashed rotating `HttpOnly` refresh cookies with reuse detection
-- [x] Password recovery endpoints (`forgot-password`, `reset-password`) without leaking raw tokens
-- [x] Server-side RBAC guards (`JwtAuthGuard`, `RolesGuard`, `@Roles`) and `GET /api/v1/admin/overview`
-- [x] Rate limiting via `@nestjs/throttler` on global and sensitive auth routes
-- [x] Frontend `AuthContext`, `ProtectedRoute`, `/login`, `/register`, `/forgot-password`, `/reset-password`, and `/admin`
-- [x] Unit tests (`RolesGuard`) and PostgreSQL-backed e2e tests (`auth.e2e-spec.ts` proving student `403` on admin API)
-- [x] Security documentation (`docs/AUTH_SECURITY.md`)
+## V1.3 checklist
+- [x] Prisma models (`Course`, `Module`, `Lesson`, `LessonStep`, `ContentBlock`, `LessonProgress`, `Bookmark`, `LessonNote`) and migration `20261230062700_academy_engine`
+- [x] Idempotent seed script (`backend/prisma/seed.ts`): 1 course, 2 modules, 4 lessons (2 public samples, 1 student-only, 1 draft)
+- [x] `OptionalJwtAuthGuard` + `AcademyModule` (`GET /academy/courses` paginated, `GET /academy/courses/:slug`, `GET /academy/lessons/:slug`)
+- [x] `ProgressModule` (`GET /progress/me`, `PUT /progress/lessons/:lessonId`, bookmark & note CRUD — isolated per user)
+- [x] Protection of unpublished content (`DRAFT` returns `404` to guests and students) and student-only content (`401` to guests)
+- [x] Frontend `/academy`, `/academy/courses/:slug`, `/academy/lessons/:slug` (3-pane layout, copyable code blocks, study tools)
+- [x] Upgraded `/dashboard` to display real persisted progress & bookmarks for signed-in users
+- [x] Backend e2e tests (`academy.e2e-spec.ts` against real PostgreSQL) + frontend test for `/academy`
 - [x] Verify `typecheck`, `lint`, unit tests, e2e tests, and production builds
 
 ## Notes / follow-ups
-- Next milestone: V1.3 — Academy engine (do not start until explicitly requested).
-- Outbound email provider for password reset delivery is not yet configured in local development.
-- `AuthProvider` emits a minor React `act(...)` warning in `frontend/src/App.test.tsx` (tests pass; clean up if desired).
+- Next milestone: V1.4 — Animated diagram engine (do not start until explicitly requested).
+- Minor non-failing React `act(...)` warning in `frontend/src/App.test.tsx` remains optional cleanup.

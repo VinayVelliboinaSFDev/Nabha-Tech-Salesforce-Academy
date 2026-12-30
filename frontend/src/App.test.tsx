@@ -97,8 +97,54 @@ describe('V1.1 + V1.2 Frontend', () => {
 
     await user.click(screen.getByRole('button', { name: /^current$/i }));
 
-    expect(screen.getByText('V1.2')).toBeInTheDocument();
+    expect(screen.getByText('V1.3')).toBeInTheDocument();
     expect(screen.queryByText('V1.0')).not.toBeInTheDocument();
+  });
+
+  it('renders Academy course catalogue', async () => {
+    fetchMock.mockImplementation(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.endsWith('/auth/refresh')) {
+        return {
+          ok: false,
+          status: 401,
+          json: async () => ({ message: 'Refresh token is required' }),
+        };
+      }
+      if (url.includes('/academy/courses')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            items: [
+              {
+                id: 'c1',
+                slug: 'salesforce-fundamentals-apex-essentials',
+                title: 'Salesforce Fundamentals & Apex Essentials',
+                summary: 'Multi-tenant architecture and bulk-safe Apex triggers.',
+                level: 'BEGINNER',
+                estimatedHours: 4,
+                isPublicSample: true,
+                moduleCount: 2,
+                lessonCount: 3,
+                publicSampleLessonCount: 2,
+              },
+            ],
+            pagination: { page: 1, limit: 9, total: 1, totalPages: 1 },
+          }),
+        };
+      }
+      return { ok: true, status: 200, json: async () => okPayload };
+    });
+
+    renderAt('/academy');
+
+    await waitFor(() => {
+      expect(
+        screen.getByText(/salesforce fundamentals & apex essentials/i),
+      ).toBeInTheDocument();
+    });
+    expect(screen.getByText('Public Sample')).toBeInTheDocument();
   });
 
   it('redirects unauthenticated visitors from /admin to /login', async () => {

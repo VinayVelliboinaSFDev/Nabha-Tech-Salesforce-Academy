@@ -3,10 +3,13 @@ import { AuthProvider } from './app/AuthContext';
 import { ThemeProvider } from './app/ThemeContext';
 import { AppShell } from './components/layout/AppShell';
 import { ProtectedRoute } from './components/ProtectedRoute';
+import { AcademyPage } from './pages/AcademyPage';
 import { AdminPage } from './pages/AdminPage';
+import { CourseDetailPage } from './pages/CourseDetailPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { LandingPage } from './pages/LandingPage';
+import { LessonViewerPage } from './pages/LessonViewerPage';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { ResetPasswordPage } from './pages/ResetPasswordPage';
@@ -18,6 +21,9 @@ export function AppRoutes() {
     <AppShell>
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/academy" element={<AcademyPage />} />
+        <Route path="/academy/courses/:slug" element={<CourseDetailPage />} />
+        <Route path="/academy/lessons/:slug" element={<LessonViewerPage />} />
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/roadmap" element={<RoadmapPage />} />
         <Route path="/status" element={<StatusPage />} />
