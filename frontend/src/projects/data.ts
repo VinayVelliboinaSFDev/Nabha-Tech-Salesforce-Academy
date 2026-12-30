@@ -1,5 +1,8 @@
 import type { ProjectScenario } from './schema';
 import { PROJECTS_BATCH_2 } from './projectsBatch2';
+import { PROJECTS_BATCH_3 } from './projectsBatch3';
+import { PROJECTS_BATCH_4 } from './projectsBatch4';
+import { PROJECTS_BATCH_5 } from './projectsBatch5';
 
 export const REAL_WORLD_PROJECTS: ReadonlyArray<ProjectScenario> = [
   {
@@ -230,6 +233,9 @@ private class CaseAssignmentTest {
     ],
   },
   ...PROJECTS_BATCH_2,
+  ...PROJECTS_BATCH_3,
+  ...PROJECTS_BATCH_4,
+  ...PROJECTS_BATCH_5,
 ];
 
 export const PLANNED_PROJECT_COUNT = 30;
