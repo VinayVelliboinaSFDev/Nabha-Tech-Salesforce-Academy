@@ -2,6 +2,11 @@
 
 All notable project changes are recorded here.
 
+## [2.4.12-batch14] - 2026-12-30 (Curriculum Batch 14 — Module 6 Complete: 12/12)
+### Added
+- Authored **Curriculum Batch 14** (`backend/src/curriculum/lessons/batch14.ts`): final 5 Module 6 Security lessons (`crud-fls-enforcement-patterns`, `apex-sharing-execution-context`, `secure-soql-dml-injection`, `salesforce-oauth-external-client-apps`, `enterprise-security-architecture`) and wired into `backend/prisma/seed.ts`.
+- **6 / 10 Modules (Modules 1–6) are now 12 / 12 COMPLETE!** Honest authored total: **73 / 120 lessons (60.8%)**.
+
 ## [2.4.11-batch13] - 2026-12-30 (Curriculum Batch 13 — Module 6 Security Part 1: 7/12)
 ### Added
 - Authored **Curriculum Batch 13** (`backend/src/curriculum/lessons/batch13.ts`): 6 reviewed Module 6 Security lessons (`salesforce-security-model`, `profiles-permission-sets-groups`, `organization-wide-defaults-owd`, `role-hierarchy-access`, `sharing-rules-public-groups`, `manual-and-apex-managed-sharing`) and wired into `backend/prisma/seed.ts`.

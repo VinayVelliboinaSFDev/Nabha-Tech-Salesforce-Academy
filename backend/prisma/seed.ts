@@ -19,6 +19,7 @@ import { BATCH_10_LESSONS } from '../src/curriculum/lessons/batch10';
 import { BATCH_11_LESSONS } from '../src/curriculum/lessons/batch11';
 import { BATCH_12_LESSONS } from '../src/curriculum/lessons/batch12';
 import { BATCH_13_LESSONS } from '../src/curriculum/lessons/batch13';
+import { BATCH_14_LESSONS } from '../src/curriculum/lessons/batch14';
 
 dotenv.config({ path: path.resolve(process.cwd(), '..', '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
@@ -637,6 +638,7 @@ public with sharing class CaseTriggerHandler {
     ...BATCH_11_LESSONS,
     ...BATCH_12_LESSONS,
     ...BATCH_13_LESSONS,
+    ...BATCH_14_LESSONS,
   ];
 
   // Explicit ordered placement across Courses & Modules for a clean learning path.
@@ -708,6 +710,11 @@ public with sharing class CaseTriggerHandler {
     'sharing-rules-public-groups': { moduleId: moduleSecurity.id, sortOrder: 5 },
     'manual-and-apex-managed-sharing': { moduleId: moduleSecurity.id, sortOrder: 6 },
     'crud-fls-record-sharing-layers': { moduleId: moduleSecurity.id, sortOrder: 7 },
+    'crud-fls-enforcement-patterns': { moduleId: moduleSecurity.id, sortOrder: 8 },
+    'apex-sharing-execution-context': { moduleId: moduleSecurity.id, sortOrder: 9 },
+    'secure-soql-dml-injection': { moduleId: moduleSecurity.id, sortOrder: 10 },
+    'salesforce-oauth-external-client-apps': { moduleId: moduleSecurity.id, sortOrder: 11 },
+    'enterprise-security-architecture': { moduleId: moduleSecurity.id, sortOrder: 12 },
     'rest-oauth-integration-basics': { moduleId: moduleIntegrations.id, sortOrder: 1 },
   };
 
