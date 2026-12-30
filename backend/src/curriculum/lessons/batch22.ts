@@ -393,7 +393,7 @@ External Objects __x  | Schema only      | External | Live virtualized ERP looku
     whyNeeded:
       'Unbounded LLM chatbots hallucinate policies, leak sensitive fields, and cannot safely execute CRM workflows. Grounded, permission-respecting agents automate tier-1 support and sales prep while honoring Salesforce security.',
     businessUseCase:
-      'A Service Agentforce topic `"Order Status & Returns"` uses natural-language instructions plus two **Invocable Actions** (`GetOrderStatus` Flow and `CreateReturnCase` Apex) running under the authenticated user/agent security boundary, escalating exceptions above \$500 to a human agent.',
+      'A Service Agentforce topic `"Order Status & Returns"` uses natural-language instructions plus two **Invocable Actions** (`GetOrderStatus` Flow and `CreateReturnCase` Apex) running under the authenticated user/agent security boundary, escalating exceptions above $500 to a human agent.',
     executionSteps: [
       {
         stepNumber: 1,
