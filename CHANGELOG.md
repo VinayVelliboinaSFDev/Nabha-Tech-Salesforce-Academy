@@ -2,6 +2,11 @@
 
 All notable project changes are recorded here.
 
+## [2.4.2-batch4] - 2026-12-30 (Curriculum Batch 4 — Module 1 Complete: 12/12)
+### Added
+- Authored **Curriculum Batch 4** (`backend/src/curriculum/lessons/batch4.ts`): final 5 Module 1 lessons (`reports-dashboards-basics`, `profiles-permission-sets-intro`, `case-management-service-cloud`, `appexchange-managed-packages`, `declarative-vs-code-framework`).
+- **Module 1 (Salesforce Fundamentals) is now 12 / 12 COMPLETE!** Honest authored total: **19 / 120 lessons (15.8%)**.
+
 ## [2.4.1-curriculum-batch3] - 2026-12-30 (Curriculum Batch 3 + All 120 Outline Titles)
 ### Added
 - Replaced all placeholder outline titles in Modules 5–10 of `backend/src/curriculum/modules.outline.ts` with the official 120-lesson Master Curriculum titles (preserving all 9 previously authored lesson slugs).
