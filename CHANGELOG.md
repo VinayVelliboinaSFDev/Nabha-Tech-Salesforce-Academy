@@ -2,6 +2,11 @@
 
 All notable project changes are recorded here.
 
+## [2.4.9-batch11] - 2026-12-30 (Curriculum Batch 11 — Module 5 Flows Part 1: 7/12)
+### Added
+- Authored **Curriculum Batch 11** (`backend/src/curriculum/lessons/batch11.ts`): 6 reviewed Module 5 Flows lessons (`salesforce-automation-overview`, `screen-flows-guided-processes`, `scheduled-triggered-flows`, `autolaunched-flows-subflows`, `flow-elements-collection-processing`, `flow-invocable-apex-integration`) and wired into `backend/prisma/seed.ts`.
+- Honest authored total: **57 / 120 lessons (47.5%)**.
+
 ## [2.4.8-batch10] - 2026-12-30 (Curriculum Batch 10 — Module 4 Complete: 12/12)
 ### Added
 - Authored **Curriculum Batch 10** (`backend/src/curriculum/lessons/batch10.ts`): final 5 Module 4 LWC lessons (`lwc-datatable-inline-edit`, `lwc-reusable-components-slots`, `lwc-error-handling-toasts`, `lwc-jest-testing`, `lwc-performance-accessibility`) and wired into `backend/prisma/seed.ts`.

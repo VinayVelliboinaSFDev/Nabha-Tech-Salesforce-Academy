@@ -16,6 +16,7 @@ import { BATCH_7_LESSONS } from '../src/curriculum/lessons/batch7';
 import { BATCH_8_LESSONS } from '../src/curriculum/lessons/batch8';
 import { BATCH_9_LESSONS } from '../src/curriculum/lessons/batch9';
 import { BATCH_10_LESSONS } from '../src/curriculum/lessons/batch10';
+import { BATCH_11_LESSONS } from '../src/curriculum/lessons/batch11';
 
 dotenv.config({ path: path.resolve(process.cwd(), '..', '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
@@ -631,6 +632,7 @@ public with sharing class CaseTriggerHandler {
     ...BATCH_8_LESSONS,
     ...BATCH_9_LESSONS,
     ...BATCH_10_LESSONS,
+    ...BATCH_11_LESSONS,
   ];
 
   // Explicit ordered placement across Courses & Modules for a clean learning path.
@@ -683,7 +685,13 @@ public with sharing class CaseTriggerHandler {
     'lwc-error-handling-toasts': { moduleId: moduleLwc.id, sortOrder: 10 },
     'lwc-jest-testing': { moduleId: moduleLwc.id, sortOrder: 11 },
     'lwc-performance-accessibility': { moduleId: moduleLwc.id, sortOrder: 12 },
-    'record-triggered-flow-before-vs-after': { moduleId: moduleFlows.id, sortOrder: 1 },
+    'salesforce-automation-overview': { moduleId: moduleFlows.id, sortOrder: 1 },
+    'record-triggered-flow-before-vs-after': { moduleId: moduleFlows.id, sortOrder: 2 },
+    'screen-flows-guided-processes': { moduleId: moduleFlows.id, sortOrder: 3 },
+    'scheduled-triggered-flows': { moduleId: moduleFlows.id, sortOrder: 4 },
+    'autolaunched-flows-subflows': { moduleId: moduleFlows.id, sortOrder: 5 },
+    'flow-elements-collection-processing': { moduleId: moduleFlows.id, sortOrder: 6 },
+    'flow-invocable-apex-integration': { moduleId: moduleFlows.id, sortOrder: 7 },
     'crud-fls-record-sharing-layers': { moduleId: moduleSecurity.id, sortOrder: 1 },
     'rest-oauth-integration-basics': { moduleId: moduleIntegrations.id, sortOrder: 1 },
   };
