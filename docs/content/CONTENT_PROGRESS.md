@@ -9,7 +9,7 @@
 | Content Category | Master Target | Actually Authored | Remaining | Completion |
 |---|---|---|---|---|
 | **Curriculum Modules** | 10 | 10 outlined *(all 120 lesson titles named; zero placeholders)* | 0 outline gaps | Complete |
-| **Curriculum Lessons** | 120 | **24** *(Batches 1–5; Module 1 complete!)* | **96** | **20.0%** |
+| **Curriculum Lessons** | 120 | **30** *(Batches 1–6; Modules 1 & 2 complete!)* | **90** | **25.0%** |
 | **Real-World Projects** | 30 | **4** *(Batch 1 in `frontend/src/projects/data.ts`)* | **26** | **13.3%** |
 | **Interview Questions** | 300+ | **50** *(5 per category across all 10 domains)* | **250+** | **16.7%** |
 | **Standalone Quizzes** | — | **3** (`challenges.data.ts`) | Expand per batch | Active |
@@ -20,7 +20,7 @@
 | # | Module | Authored | Target | Status | Existing Authored Slugs |
 |---|---|---|---|---|---|
 | 01 | Salesforce Fundamentals | **12** | 12 | `COMPLETE` | All 12 Module 1 lessons authored & reviewed |
-| 02 | Apex Development | 6 | 12 | `IN_PROGRESS` | `apex-triggers-bulkification-basics`, `apex-collections-lists-sets-maps`, `soql-relationships-aggregates`, `sosl-full-text-search`, `dml-statements-vs-database-methods`, `order-of-execution-deep-dive` |
+| 02 | Apex Development | **12** | 12 | `COMPLETE` | All 12 Module 2 lessons authored & reviewed |
 | 03 | Async Apex | 2 | 12 | `IN_PROGRESS` | `batch-apex-isolated-transactions`, `queueable-apex-chaining` |
 | 04 | Lightning Web Components | 1 | 12 | `IN_PROGRESS` | `lwc-lifecycle-hooks` |
 | 05 | Salesforce Flows & Automation | 1 | 12 | `IN_PROGRESS` | `record-triggered-flow-before-vs-after` |
@@ -29,7 +29,7 @@
 | 08 | Data Management & LDV | 0 | 12 | `NOT_STARTED` | — |
 | 09 | Salesforce Architecture | 0 | 12 | `NOT_STARTED` | — |
 | 10 | DevOps & Advanced Salesforce | 0 | 12 | `NOT_STARTED` | — |
-| **Total** | **10 Modules** | **24** | **120** | **20.0%** | *(+1 `DRAFT` test lesson `draft-trigger-recursion-control`)* |
+| **Total** | **10 Modules** | **30** | **120** | **25.0%** | *(+1 `DRAFT` test lesson `draft-trigger-recursion-control`)* |
 
 ## Audit Findings (Quality & Gaps)
 1. **Placeholder outline titles in Modules 5–10:** `backend/src/curriculum/modules.outline.ts` currently uses generated placeholders (`flows-topic-2`, `security-topic-2`, `integrations-topic-2`, etc.). Next step should replace these with the exact 120-lesson titles from the Master Curriculum specification.

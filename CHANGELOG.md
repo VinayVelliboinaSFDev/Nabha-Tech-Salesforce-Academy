@@ -2,6 +2,11 @@
 
 All notable project changes are recorded here.
 
+## [2.4.4-batch6] - 2026-12-30 (Curriculum Batch 6 — Module 2 Complete: 12/12)
+### Added
+- Authored **Curriculum Batch 6** (`backend/src/curriculum/lessons/batch6.ts`): final 6 Module 2 Apex lessons (`trigger-recursion-control`, `exception-handling-custom-errors`, `apex-governor-limits-guide`, `apex-unit-testing-best-practices`, `dynamic-apex-schema-describe`, `apex-security-user-mode`) and wired into `backend/prisma/seed.ts`.
+- **Module 2 (Apex Development) is now 12 / 12 COMPLETE!** Honest authored total: **30 / 120 lessons (25.0%)**.
+
 ## [2.4.3-batch5] - 2026-12-30 (Curriculum Batch 5 — Module 2 Apex Part 1: 6/12)
 ### Added
 - Authored **Curriculum Batch 5** (`backend/src/curriculum/lessons/batch5.ts`): 5 reviewed Module 2 Apex lessons (`apex-collections-lists-sets-maps`, `soql-relationships-aggregates`, `sosl-full-text-search`, `dml-statements-vs-database-methods`, `order-of-execution-deep-dive`).

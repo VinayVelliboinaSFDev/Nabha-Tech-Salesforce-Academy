@@ -11,6 +11,7 @@ import { BATCH_2_LESSONS } from '../src/curriculum/lessons/batch2';
 import { BATCH_3_LESSONS } from '../src/curriculum/lessons/batch3';
 import { BATCH_4_LESSONS } from '../src/curriculum/lessons/batch4';
 import { BATCH_5_LESSONS } from '../src/curriculum/lessons/batch5';
+import { BATCH_6_LESSONS } from '../src/curriculum/lessons/batch6';
 
 dotenv.config({ path: path.resolve(process.cwd(), '..', '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
@@ -621,6 +622,7 @@ public with sharing class CaseTriggerHandler {
     ...BATCH_3_LESSONS,
     ...BATCH_4_LESSONS,
     ...BATCH_5_LESSONS,
+    ...BATCH_6_LESSONS,
   ];
 
   // Explicit ordered placement across Courses & Modules for a clean learning path.
@@ -642,6 +644,12 @@ public with sharing class CaseTriggerHandler {
     'sosl-full-text-search': { moduleId: module2.id, sortOrder: 3 },
     'dml-statements-vs-database-methods': { moduleId: module2.id, sortOrder: 4 },
     'order-of-execution-deep-dive': { moduleId: module2.id, sortOrder: 6 },
+    'trigger-recursion-control': { moduleId: module2.id, sortOrder: 7 },
+    'exception-handling-custom-errors': { moduleId: module2.id, sortOrder: 8 },
+    'apex-governor-limits-guide': { moduleId: module2.id, sortOrder: 9 },
+    'apex-unit-testing-best-practices': { moduleId: module2.id, sortOrder: 10 },
+    'dynamic-apex-schema-describe': { moduleId: module2.id, sortOrder: 11 },
+    'apex-security-user-mode': { moduleId: module2.id, sortOrder: 12 },
     'batch-apex-isolated-transactions': { moduleId: moduleAsyncApex.id, sortOrder: 1 },
     'queueable-apex-chaining': { moduleId: moduleAsyncApex.id, sortOrder: 2 },
     // Course 3 — UI, Automation, Security & Integrations
