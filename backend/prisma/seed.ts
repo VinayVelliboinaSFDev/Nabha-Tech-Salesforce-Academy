@@ -12,6 +12,7 @@ import { BATCH_3_LESSONS } from '../src/curriculum/lessons/batch3';
 import { BATCH_4_LESSONS } from '../src/curriculum/lessons/batch4';
 import { BATCH_5_LESSONS } from '../src/curriculum/lessons/batch5';
 import { BATCH_6_LESSONS } from '../src/curriculum/lessons/batch6';
+import { BATCH_7_LESSONS } from '../src/curriculum/lessons/batch7';
 
 dotenv.config({ path: path.resolve(process.cwd(), '..', '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
@@ -623,6 +624,7 @@ public with sharing class CaseTriggerHandler {
     ...BATCH_4_LESSONS,
     ...BATCH_5_LESSONS,
     ...BATCH_6_LESSONS,
+    ...BATCH_7_LESSONS,
   ];
 
   // Explicit ordered placement across Courses & Modules for a clean learning path.
@@ -650,8 +652,13 @@ public with sharing class CaseTriggerHandler {
     'apex-unit-testing-best-practices': { moduleId: module2.id, sortOrder: 10 },
     'dynamic-apex-schema-describe': { moduleId: module2.id, sortOrder: 11 },
     'apex-security-user-mode': { moduleId: module2.id, sortOrder: 12 },
-    'batch-apex-isolated-transactions': { moduleId: moduleAsyncApex.id, sortOrder: 1 },
-    'queueable-apex-chaining': { moduleId: moduleAsyncApex.id, sortOrder: 2 },
+    'batch-apex-isolated-transactions': { moduleId: moduleAsyncApex.id, sortOrder: 3 },
+    'queueable-apex-chaining': { moduleId: moduleAsyncApex.id, sortOrder: 4 },
+    'async-apex-comparison-matrix': { moduleId: moduleAsyncApex.id, sortOrder: 1 },
+    'future-methods-limitations': { moduleId: moduleAsyncApex.id, sortOrder: 2 },
+    'transaction-finalizers-retries': { moduleId: moduleAsyncApex.id, sortOrder: 5 },
+    'database-stateful-serialization': { moduleId: moduleAsyncApex.id, sortOrder: 6 },
+    'scheduled-apex-cron-expressions': { moduleId: moduleAsyncApex.id, sortOrder: 7 },
     // Course 3 — UI, Automation, Security & Integrations
     'lwc-lifecycle-hooks': { moduleId: moduleLwc.id, sortOrder: 1 },
     'record-triggered-flow-before-vs-after': { moduleId: moduleFlows.id, sortOrder: 1 },
