@@ -24,6 +24,10 @@ import { BATCH_15_LESSONS } from '../src/curriculum/lessons/batch15';
 import { BATCH_16_LESSONS } from '../src/curriculum/lessons/batch16';
 import { BATCH_17_LESSONS } from '../src/curriculum/lessons/batch17';
 import { BATCH_18_LESSONS } from '../src/curriculum/lessons/batch18';
+import { BATCH_19_LESSONS } from '../src/curriculum/lessons/batch19';
+import { BATCH_20_LESSONS } from '../src/curriculum/lessons/batch20';
+import { BATCH_21_LESSONS } from '../src/curriculum/lessons/batch21';
+import { BATCH_22_LESSONS } from '../src/curriculum/lessons/batch22';
 
 dotenv.config({ path: path.resolve(process.cwd(), '..', '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
@@ -295,6 +299,71 @@ async function seed() {
       summary: 'Data governance, Bulk API 2.0, indexing, selectivity, data skew, and archiving.',
       status: PublishStatus.PUBLISHED,
       sortOrder: 5,
+    },
+  });
+
+  const architectureCourse = await prisma.course.upsert({
+    where: { slug: 'enterprise-architecture-devops' },
+    update: {
+      title: 'Architecture & DevOps',
+      summary:
+        'Enterprise design patterns, trigger frameworks, multi-org strategy, SFDX CI/CD, observability, and Agentforce.',
+      description:
+        'Senior Salesforce engineering path covering scalable architecture, automated testing and delivery pipelines, and advanced platform capabilities.',
+      level: DifficultyLevel.ADVANCED,
+      estimatedHours: 8,
+      status: PublishStatus.PUBLISHED,
+      isPublicSample: false,
+      sortOrder: 4,
+    },
+    create: {
+      slug: 'enterprise-architecture-devops',
+      title: 'Architecture & DevOps',
+      summary:
+        'Enterprise design patterns, trigger frameworks, multi-org strategy, SFDX CI/CD, observability, and Agentforce.',
+      description:
+        'Senior Salesforce engineering path covering scalable architecture, automated testing and delivery pipelines, and advanced platform capabilities.',
+      level: DifficultyLevel.ADVANCED,
+      estimatedHours: 8,
+      status: PublishStatus.PUBLISHED,
+      isPublicSample: false,
+      sortOrder: 4,
+    },
+  });
+
+  const moduleArchitecture = await prisma.module.upsert({
+    where: { courseId_slug: { courseId: architectureCourse.id, slug: 'salesforce-architecture' } },
+    update: {
+      title: '1. Salesforce Architecture',
+      summary: 'Layered architecture, design patterns, transactions, multi-org strategy, and scalability.',
+      status: PublishStatus.PUBLISHED,
+      sortOrder: 1,
+    },
+    create: {
+      courseId: architectureCourse.id,
+      slug: 'salesforce-architecture',
+      title: '1. Salesforce Architecture',
+      summary: 'Layered architecture, design patterns, transactions, multi-org strategy, and scalability.',
+      status: PublishStatus.PUBLISHED,
+      sortOrder: 1,
+    },
+  });
+
+  const moduleDevOps = await prisma.module.upsert({
+    where: { courseId_slug: { courseId: architectureCourse.id, slug: 'devops-advanced-salesforce' } },
+    update: {
+      title: '2. DevOps & Advanced Salesforce',
+      summary: 'SFDX, Git, CI/CD, static analysis, release management, observability, and Agentforce.',
+      status: PublishStatus.PUBLISHED,
+      sortOrder: 2,
+    },
+    create: {
+      courseId: architectureCourse.id,
+      slug: 'devops-advanced-salesforce',
+      title: '2. DevOps & Advanced Salesforce',
+      summary: 'SFDX, Git, CI/CD, static analysis, release management, observability, and Agentforce.',
+      status: PublishStatus.PUBLISHED,
+      sortOrder: 2,
     },
   });
 
@@ -665,6 +734,10 @@ public with sharing class CaseTriggerHandler {
     ...BATCH_16_LESSONS,
     ...BATCH_17_LESSONS,
     ...BATCH_18_LESSONS,
+    ...BATCH_19_LESSONS,
+    ...BATCH_20_LESSONS,
+    ...BATCH_21_LESSONS,
+    ...BATCH_22_LESSONS,
   ];
 
   // Explicit ordered placement across Courses & Modules for a clean learning path.
@@ -765,6 +838,31 @@ public with sharing class CaseTriggerHandler {
     'data-archiving-retention-big-objects': { moduleId: moduleDataManagement.id, sortOrder: 10 },
     'salesforce-backup-recovery-dr': { moduleId: moduleDataManagement.id, sortOrder: 11 },
     'enterprise-data-architecture': { moduleId: moduleDataManagement.id, sortOrder: 12 },
+    // Course 4 — Architecture & DevOps (Modules 9 & 10: 24/24)
+    'salesforce-application-architecture': { moduleId: moduleArchitecture.id, sortOrder: 1 },
+    'apex-design-patterns': { moduleId: moduleArchitecture.id, sortOrder: 2 },
+    'trigger-framework-architecture': { moduleId: moduleArchitecture.id, sortOrder: 3 },
+    'separation-of-concerns-modularity': { moduleId: moduleArchitecture.id, sortOrder: 4 },
+    'governor-limits-architecture': { moduleId: moduleArchitecture.id, sortOrder: 5 },
+    'transaction-boundaries-savepoints': { moduleId: moduleArchitecture.id, sortOrder: 6 },
+    'multi-org-strategy-governance': { moduleId: moduleArchitecture.id, sortOrder: 7 },
+    'integration-architecture-patterns': { moduleId: moduleArchitecture.id, sortOrder: 8 },
+    'event-driven-architecture-cdc': { moduleId: moduleArchitecture.id, sortOrder: 9 },
+    'scalability-performance-caching': { moduleId: moduleArchitecture.id, sortOrder: 10 },
+    'technical-debt-refactoring': { moduleId: moduleArchitecture.id, sortOrder: 11 },
+    'end-to-end-solution-design': { moduleId: moduleArchitecture.id, sortOrder: 12 },
+    'salesforce-dx-source-driven': { moduleId: moduleDevOps.id, sortOrder: 1 },
+    'salesforce-cli-workflows': { moduleId: moduleDevOps.id, sortOrder: 2 },
+    'git-version-control-branching': { moduleId: moduleDevOps.id, sortOrder: 3 },
+    'metadata-api-package-xml': { moduleId: moduleDevOps.id, sortOrder: 4 },
+    'salesforce-ci-cd-pipelines': { moduleId: moduleDevOps.id, sortOrder: 5 },
+    'salesforce-testing-strategy': { moduleId: moduleDevOps.id, sortOrder: 6 },
+    'code-quality-pmd-analyzer': { moduleId: moduleDevOps.id, sortOrder: 7 },
+    'release-management-hotfixes': { moduleId: moduleDevOps.id, sortOrder: 8 },
+    'monitoring-debugging-event-logs': { moduleId: moduleDevOps.id, sortOrder: 9 },
+    'advanced-platform-features-cmdt': { moduleId: moduleDevOps.id, sortOrder: 10 },
+    'salesforce-ai-agentforce-basics': { moduleId: moduleDevOps.id, sortOrder: 11 },
+    'complete-enterprise-delivery-capstone': { moduleId: moduleDevOps.id, sortOrder: 12 },
   };
 
   for (let idx = 0; idx < ALL_CURRICULUM_LESSONS.length; idx++) {
@@ -893,7 +991,7 @@ public with sharing class CaseTriggerHandler {
   });
 
   console.log(
-    `Seed completed cleanly: 3 courses, 10 ordered modules, ${4 + ALL_CURRICULUM_LESSONS.length} lessons.`,
+    `Seed completed cleanly: 4 courses, 12 ordered modules, ${4 + ALL_CURRICULUM_LESSONS.length} lessons.`,
   );
 }
 

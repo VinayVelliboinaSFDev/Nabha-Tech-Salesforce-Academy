@@ -2,6 +2,13 @@
 
 All notable project changes are recorded here.
 
+## [2.4.14-curriculum-120] - 2026-12-30 (Curriculum Batches 19–22 — ALL 10 Modules / 120 Lessons COMPLETE!)
+### Added
+- Authored **Curriculum Batch 19 & Batch 20** (`backend/src/curriculum/lessons/batch19.ts`, `batch20.ts`): all 12 Module 9 Salesforce Architecture lessons (`salesforce-application-architecture`, `apex-design-patterns`, `trigger-framework-architecture`, `separation-of-concerns-modularity`, `governor-limits-architecture`, `transaction-boundaries-savepoints`, `multi-org-strategy-governance`, `integration-architecture-patterns`, `event-driven-architecture-cdc`, `scalability-performance-caching`, `technical-debt-refactoring`, `end-to-end-solution-design`).
+- Authored **Curriculum Batch 21 & Batch 22** (`backend/src/curriculum/lessons/batch21.ts`, `batch22.ts`): all 12 Module 10 DevOps & Advanced Salesforce lessons (`salesforce-dx-source-driven`, `salesforce-cli-workflows`, `git-version-control-branching`, `metadata-api-package-xml`, `salesforce-ci-cd-pipelines`, `salesforce-testing-strategy`, `code-quality-pmd-analyzer`, `release-management-hotfixes`, `monitoring-debugging-event-logs`, `advanced-platform-features-cmdt`, `salesforce-ai-agentforce-basics`, `complete-enterprise-delivery-capstone`).
+- Wired all 24 lessons into `backend/prisma/seed.ts` under new Course 4 (`Architecture & DevOps`: `1. Salesforce Architecture` + `2. DevOps & Advanced Salesforce` → **4 courses, 12 ordered modules, 120 published lessons + 1 draft test lesson**).
+- **MILESTONE: 10 / 10 Modules, 120 / 120 Curriculum Lessons (100.0%) COMPLETE & schema-validated!**
+
 ## [2.4.13-batch15-18] - 2026-12-30 (Curriculum Batches 15–18 — Modules 7 & 8 Complete: 96/120)
 ### Added
 - Authored **Curriculum Batch 15 & Batch 16** (`backend/src/curriculum/lessons/batch15.ts`, `batch16.ts`): final 11 Module 7 Integrations lessons (`integration-fundamentals-patterns`, `rest-api-fundamentals-http`, `salesforce-rest-composite-apis`, `soap-api-enterprise-partner-wsdl`, `apex-rest-services-resource`, `apex-http-callouts-timeouts`, `named-external-credentials`, `platform-events-event-driven`, `middleware-mulesoft-patterns`, `bulk-api-2-high-volume`, `integration-reliability-idempotency`).
