@@ -15,8 +15,9 @@ services:
     runtime: node
     plan: free
     buildCommand: npm ci && npm run prisma:generate --workspace=backend && npm run build --workspace=backend
-    preDeployCommand: cd backend && npx prisma migrate deploy
-    startCommand: npm run start --workspace=backend
+    # Running migrate deploy inside startCommand works on Render Free tier too
+    # (preDeployCommand requires a paid Render Web Service plan).
+    startCommand: cd backend && npx prisma migrate deploy && node dist/main.js
     healthCheckPath: /api/v1/health
     envVars:
       - key: NODE_ENV
