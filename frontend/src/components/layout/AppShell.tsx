@@ -15,6 +15,7 @@ import {
   Menu,
   MessageSquareText,
   Shield,
+  Trophy,
   X,
 } from 'lucide-react';
 import { useAuth } from '../../app/AuthContext';
@@ -30,6 +31,7 @@ const PRIMARY_NAV_ITEMS = [
 ] as const;
 
 const MORE_NAV_ITEMS = [
+  { to: '/challenges', label: 'Challenges', icon: Trophy, end: false },
   { to: '/interviews', label: 'Interviews', icon: MessageSquareText, end: false },
   { to: '/integrations/salesforce', label: 'Org Integration', icon: Cloud, end: false },
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, end: false },
@@ -330,7 +332,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <strong className="font-semibold text-fg">
               Nabha Tech – Salesforce Academy
             </strong>{' '}
-            · V1.9 Interview Preparation
+            · V2.0 Challenges &amp; Analytics
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <NavLink

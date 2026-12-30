@@ -2,6 +2,15 @@
 
 All notable project changes are recorded here.
 
+## [2.0.0] - 2026-12-30 (V2.0 Challenges & Learning Analytics)
+### Added
+- Prisma models & migration (`20261230133800_challenges_analytics`) for `QuizAttempt`, `CodingAttempt`, and `UserAchievement`.
+- Server-graded quizzes (3 Salesforce quizzes) and coding challenges (2 bulk-safe Apex challenges) with strict leakage prevention: `correctIndex`, `explanation`, and hidden test rules/expected outputs are never returned before submission.
+- Safe isolated static rule evaluator (`backend/src/modules/challenges/challenges.evaluator.ts`) with comment stripping and zero arbitrary host execution.
+- Rate-limited submission endpoints (`@Throttle`), automatic achievement unlocking, and real-activity-backed learning analytics (`GET /api/v1/challenges/analytics/me`).
+- Frontend `/challenges` page wired inside the `More ▾` navbar dropdown.
+- Leakage-prevention, grading, and UI unit tests (`challenges.service.spec.ts`, `ChallengesPage.test.tsx`).
+
 ## [1.9.0-batch1] - 2026-12-30 (V1.9 Interview Preparation — Batch 1)
 ### Added
 - Prisma models & migration (`20261230131500_interview_prep`) for `InterviewBookmark` and `MockInterviewSession`.

@@ -75,6 +75,9 @@ model User {
   salesforceAuditLogs   SalesforceAuditLog[]
   interviewBookmarks    InterviewBookmark[]
   mockInterviewSessions MockInterviewSession[]
+  quizAttempts          QuizAttempt[]
+  codingAttempts        CodingAttempt[]
+  achievements          UserAchievement[]
 
   @@index([role])
   @@map("users")
@@ -342,4 +345,51 @@ model MockInterviewSession {
   @@index([userId, startedAt])
   @@index([status])
   @@map("mock_interview_sessions")
+}
+
+model QuizAttempt {
+  id           String   @id @default(uuid()) @db.Uuid
+  userId       String   @map("user_id") @db.Uuid
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  quizSlug     String   @map("quiz_slug")
+  answers      Json
+  score        Int
+  maxScore     Int      @map("max_score")
+  scorePercent Int      @map("score_percent")
+  passed       Boolean
+  submittedAt  DateTime @default(now()) @map("submitted_at") @db.Timestamptz(3)
+
+  @@index([userId, submittedAt])
+  @@index([quizSlug])
+  @@map("quiz_attempts")
+}
+
+model CodingAttempt {
+  id            String   @id @default(uuid()) @db.Uuid
+  userId        String   @map("user_id") @db.Uuid
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  challengeSlug String   @map("challenge_slug")
+  sourceCode    String   @map("source_code")
+  passedCount   Int      @map("passed_count")
+  totalCount    Int      @map("total_count")
+  passedAll     Boolean  @map("passed_all")
+  results       Json
+  submittedAt   DateTime @default(now()) @map("submitted_at") @db.Timestamptz(3)
+
+  @@index([userId, submittedAt])
+  @@index([challengeSlug])
+  @@map("coding_attempts")
+}
+
+model UserAchievement {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String   @map("user_id") @db.Uuid
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  code       String
+  title      String
+  unlockedAt DateTime @default(now()) @map("unlocked_at") @db.Timestamptz(3)
+
+  @@unique([userId, code])
+  @@index([userId])
+  @@map("user_achievements")
 }

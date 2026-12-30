@@ -4,6 +4,7 @@ import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { AcademyModule } from './modules/academy/academy.module';
 import { AdminModule } from './modules/admin/admin.module';
 import { AuthModule } from './modules/auth/auth.module';
+import { ChallengesModule } from './modules/challenges/challenges.module';
 import { HealthModule } from './modules/health/health.module';
 import { InterviewsModule } from './modules/interviews/interviews.module';
 import { PrismaModule } from './prisma/prisma.module';
@@ -26,6 +27,7 @@ import { SalesforceModule } from './modules/salesforce/salesforce.module';
     ProgressModule,
     SalesforceModule,
     InterviewsModule,
+    ChallengesModule,
   ],
   providers: [
     {
