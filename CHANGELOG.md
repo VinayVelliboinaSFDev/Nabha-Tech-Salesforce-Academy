@@ -2,6 +2,12 @@
 
 All notable project changes are recorded here.
 
+## [2.4.1-curriculum-batch3] - 2026-12-30 (Curriculum Batch 3 + All 120 Outline Titles)
+### Added
+- Replaced all placeholder outline titles in Modules 5–10 of `backend/src/curriculum/modules.outline.ts` with the official 120-lesson Master Curriculum titles (preserving all 9 previously authored lesson slugs).
+- Authored **Curriculum Batch 3** (`backend/src/curriculum/lessons/batch3.ts`): 5 reviewed Module 1 lessons (`sandboxes-release-cycles`, `fields-formulas-rollups`, `salesforce-record-ids`, `validation-rules-duplicate-rules`, `page-layouts-lightning-pages`). Honest authored total: **14 / 120 lessons (11.7%)**.
+- Added content governance docs under `docs/content/`.
+
 ## [2.4.0] - 2026-12-30 (V2.4 Deployment Audit & Render Staging Prep)
 ### Added
 - Render staging audit and architecture docs under `docs/` (`DEPLOYMENT_AUDIT.md`, `PRODUCTION_ENVIRONMENT.md`, `DEPLOYMENT_ARCHITECTURE.md`, `DEPLOYMENT_CHECKLIST.md`, `V2.4_IMPLEMENTATION_PLAN.md`) plus root audit docs.
