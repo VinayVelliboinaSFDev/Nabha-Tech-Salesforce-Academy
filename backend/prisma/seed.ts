@@ -13,6 +13,7 @@ import { BATCH_4_LESSONS } from '../src/curriculum/lessons/batch4';
 import { BATCH_5_LESSONS } from '../src/curriculum/lessons/batch5';
 import { BATCH_6_LESSONS } from '../src/curriculum/lessons/batch6';
 import { BATCH_7_LESSONS } from '../src/curriculum/lessons/batch7';
+import { BATCH_8_LESSONS } from '../src/curriculum/lessons/batch8';
 
 dotenv.config({ path: path.resolve(process.cwd(), '..', '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
@@ -625,6 +626,7 @@ public with sharing class CaseTriggerHandler {
     ...BATCH_5_LESSONS,
     ...BATCH_6_LESSONS,
     ...BATCH_7_LESSONS,
+    ...BATCH_8_LESSONS,
   ];
 
   // Explicit ordered placement across Courses & Modules for a clean learning path.
@@ -659,6 +661,11 @@ public with sharing class CaseTriggerHandler {
     'transaction-finalizers-retries': { moduleId: moduleAsyncApex.id, sortOrder: 5 },
     'database-stateful-serialization': { moduleId: moduleAsyncApex.id, sortOrder: 6 },
     'scheduled-apex-cron-expressions': { moduleId: moduleAsyncApex.id, sortOrder: 7 },
+    'flex-queue-async-limits': { moduleId: moduleAsyncApex.id, sortOrder: 8 },
+    'callouts-from-async-apex': { moduleId: moduleAsyncApex.id, sortOrder: 9 },
+    'batch-error-logging-partial-success': { moduleId: moduleAsyncApex.id, sortOrder: 10 },
+    'testing-async-apex': { moduleId: moduleAsyncApex.id, sortOrder: 11 },
+    'async-design-anti-patterns': { moduleId: moduleAsyncApex.id, sortOrder: 12 },
     // Course 3 — UI, Automation, Security & Integrations
     'lwc-lifecycle-hooks': { moduleId: moduleLwc.id, sortOrder: 1 },
     'record-triggered-flow-before-vs-after': { moduleId: moduleFlows.id, sortOrder: 1 },

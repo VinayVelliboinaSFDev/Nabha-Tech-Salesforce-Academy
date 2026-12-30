@@ -2,6 +2,11 @@
 
 All notable project changes are recorded here.
 
+## [2.4.6-batch8] - 2026-12-30 (Curriculum Batch 8 — Module 3 Complete: 12/12)
+### Added
+- Authored **Curriculum Batch 8** (`backend/src/curriculum/lessons/batch8.ts`): final 5 Module 3 Async Apex lessons (`flex-queue-async-limits`, `callouts-from-async-apex`, `batch-error-logging-partial-success`, `testing-async-apex`, `async-design-anti-patterns`) and wired into `backend/prisma/seed.ts`.
+- **Module 3 (Async Apex) is now 12 / 12 COMPLETE!** Honest authored total: **40 / 120 lessons (33.3%)**.
+
 ## [2.4.5-batch7] - 2026-12-30 (Curriculum Batch 7 — Module 3 Async Apex Part 1: 7/12)
 ### Added
 - Authored **Curriculum Batch 7** (`backend/src/curriculum/lessons/batch7.ts`): 5 reviewed Module 3 Async Apex lessons (`async-apex-comparison-matrix`, `future-methods-limitations`, `transaction-finalizers-retries`, `database-stateful-serialization`, `scheduled-apex-cron-expressions`) and wired into `backend/prisma/seed.ts`.
