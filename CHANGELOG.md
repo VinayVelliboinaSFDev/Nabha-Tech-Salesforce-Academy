@@ -2,6 +2,14 @@
 
 All notable project changes are recorded here.
 
+## [2.1.0] - 2026-12-30 (V2.1 Admin & Content Management CMS)
+### Added
+- Prisma models & migration (`20261230134200_admin_cms`) for `CmsContentItem`, `CmsContentVersion`, and `AdminAuditLog` supporting `COURSE`, `MODULE`, `LESSON`, `PROJECT`, `QUESTION`, `QUIZ`, and `DIAGRAM`.
+- `AdminCmsService` and expanded `AdminController` strictly gated by `@Roles(Role.ADMIN)` (`JwtAuthGuard` + `RolesGuard`).
+- Draft → In Review → Published → Archived workflow state machine, immutable version history snapshots, non-destructive rollback, preview payload API, and paginated admin audit logs.
+- Upgraded frontend `/admin` CMS dashboard with Overview (including CMS counts), Content Manager, Preview & Version History, and Audit Logs tabs.
+- Tests for workflow validation, rollback, audit logs, RBAC metadata (`admin.cms.service.spec.ts`), and CMS UI (`AdminPage.test.tsx`).
+
 ## [2.0.0] - 2026-12-30 (V2.0 Challenges & Learning Analytics)
 ### Added
 - Prisma models & migration (`20261230133800_challenges_analytics`) for `QuizAttempt`, `CodingAttempt`, and `UserAchievement`.

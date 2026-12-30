@@ -56,6 +56,23 @@ enum InterviewSessionStatus {
   COMPLETED
 }
 
+enum CmsContentType {
+  COURSE
+  MODULE
+  LESSON
+  PROJECT
+  QUESTION
+  QUIZ
+  DIAGRAM
+}
+
+enum CmsWorkflowStatus {
+  DRAFT
+  IN_REVIEW
+  PUBLISHED
+  ARCHIVED
+}
+
 model User {
   id                  String               @id @default(uuid()) @db.Uuid
   email               String               @unique
@@ -78,6 +95,10 @@ model User {
   quizAttempts          QuizAttempt[]
   codingAttempts        CodingAttempt[]
   achievements          UserAchievement[]
+  cmsItemsAuthored      CmsContentItem[]       @relation("CmsAuthor")
+  cmsItemsReviewed      CmsContentItem[]       @relation("CmsReviewer")
+  cmsVersionsCreated    CmsContentVersion[]
+  adminAuditLogs        AdminAuditLog[]
 
   @@index([role])
   @@map("users")
@@ -392,4 +413,62 @@ model UserAchievement {
   @@unique([userId, code])
   @@index([userId])
   @@map("user_achievements")
+}
+
+model CmsContentItem {
+  id             String              @id @default(uuid()) @db.Uuid
+  type           CmsContentType
+  slug           String              @unique
+  title          String
+  summary        String
+  body           Json                @default("{}")
+  status         CmsWorkflowStatus   @default(DRAFT)
+  currentVersion Int                 @default(1) @map("current_version")
+  authorId       String              @map("author_id") @db.Uuid
+  author         User                @relation("CmsAuthor", fields: [authorId], references: [id], onDelete: Restrict)
+  reviewedById   String?             @map("reviewed_by_id") @db.Uuid
+  reviewedBy     User?               @relation("CmsReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  publishedAt    DateTime?           @map("published_at") @db.Timestamptz(3)
+  createdAt      DateTime            @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime            @updatedAt @map("updated_at") @db.Timestamptz(3)
+  versions       CmsContentVersion[]
+
+  @@index([type, status])
+  @@index([status])
+  @@map("cms_content_items")
+}
+
+model CmsContentVersion {
+  id          String            @id @default(uuid()) @db.Uuid
+  itemId      String            @map("item_id") @db.Uuid
+  item        CmsContentItem    @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  version     Int
+  title       String
+  summary     String
+  body        Json
+  status      CmsWorkflowStatus
+  changeNote  String?           @map("change_note")
+  createdById String            @map("created_by_id") @db.Uuid
+  createdBy   User              @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  createdAt   DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@unique([itemId, version])
+  @@index([itemId, version])
+  @@map("cms_content_versions")
+}
+
+model AdminAuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  actorId    String   @map("actor_id") @db.Uuid
+  actor      User     @relation(fields: [actorId], references: [id], onDelete: Restrict)
+  action     String
+  entityType String   @map("entity_type")
+  entityId   String?  @map("entity_id")
+  details    Json?
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([actorId, createdAt])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+  @@map("admin_audit_logs")
 }

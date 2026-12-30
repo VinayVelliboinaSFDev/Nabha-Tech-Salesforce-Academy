@@ -1,7 +1,7 @@
 # Current Tasks
 
 ## Project status
-Current milestone: V2.0 — Challenges and Learning Analytics
+Current milestone: V2.1 — Admin and Content Management (CMS)
 Status: Complete (verified locally; ready for review)
 
 ## Completed milestones
@@ -15,17 +15,18 @@ Status: Complete (verified locally; ready for review)
 - [x] V1.7 — Apex Playground (`v1.7.0`)
 - [x] V1.8 — Salesforce Developer Org Integration (`v1.8.0`)
 - [x] V1.9 — Interview Preparation Batch 1 (`v1.9.0-batch1`, **50 / 300+** honest count)
+- [x] V2.0 — Challenges & Learning Analytics (`v2.0.0`)
 
-## V2.0 checklist
-- [x] Prisma models & migration (`QuizAttempt`, `CodingAttempt`, `UserAchievement`)
-- [x] Server-side graded quizzes (`apex-governor-limits`, `salesforce-security-layers`, `async-apex-transactions`) — `correctIndex` & `explanation` strictly omitted before submission
-- [x] Coding challenges (`bulk-safe-account-contact-sync`, `partial-dml-error-handling`) with public & hidden test cases — hidden patterns/expected outputs strictly withheld before and after submission
-- [x] Safe isolated static evaluator (`challenges.evaluator.ts`) — comment-stripping, zero `eval`, zero host code execution
-- [x] Rate-limited submission endpoints (`@Throttle`), `JwtAuthGuard` enforcement, and achievement unlocking
-- [x] Real activity-derived learning analytics (`GET /api/v1/challenges/analytics/me`)
-- [x] Frontend `/challenges` page (Quizzes | Coding | Analytics tabs) wired under `More ▾` dropdown
-- [x] Tests for grading, comment-stripping, authorization, and leakage prevention (`challenges.service.spec.ts`, `ChallengesPage.test.tsx`)
+## V2.1 checklist
+- [x] Prisma models & migration (`CmsContentItem`, `CmsContentVersion`, `AdminAuditLog`, `CmsContentType`, `CmsWorkflowStatus`)
+- [x] Server-side RBAC enforcement (`JwtAuthGuard`, `RolesGuard`, `@Roles(Role.ADMIN)`) across every admin CMS & audit endpoint
+- [x] Draft → In Review → Published → Archived workflow with explicit transition validation (`AdminCmsService`)
+- [x] Immutable content version history & non-destructive rollback (creates a new `DRAFT` version restoring the selected snapshot)
+- [x] Supports all 7 content types: `COURSE`, `MODULE`, `LESSON`, `PROJECT`, `QUESTION`, `QUIZ`, `DIAGRAM`
+- [x] Admin audit logging for creates, updates, transitions, and rollbacks
+- [x] Upgraded frontend `/admin` CMS dashboard (Overview | CMS Content | Audit Logs) with create form, filters, preview, workflow actions, and rollback controls
+- [x] Unit tests for workflow transitions, rollback, version history, audit logs, and RBAC metadata (`admin.cms.service.spec.ts`, `AdminPage.test.tsx`)
 
 ## Notes / follow-ups
-- Next milestone: V2.1 — Admin CMS (do not start until explicitly requested).
+- Next milestone: V2.2 — AI learning assistant (do not start until explicitly requested).
 - Apply pending migrations locally when PostgreSQL is running: `set -a && source .env && set +a && cd backend && npx prisma migrate deploy`.
