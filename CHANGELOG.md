@@ -2,13 +2,16 @@
 
 All notable project changes are recorded here.
 
-## [1.5.0-batch1] - 2026-12-30 (V1.5 Salesforce Curriculum — Batch 1)
+## [1.6.0-batch1] - 2026-12-30 (V1.6 Real-World Projects — Batch 1)
 ### Added
-- Curriculum authoring & review schema (`backend/src/curriculum/curriculum.schema.ts`) enforcing the mandatory lesson structure and official Salesforce doc references.
-- All 10 module outlines totaling 120 unique planned lesson slots (`backend/src/curriculum/modules.outline.ts`).
-- Batch 1 quality-reviewed lessons (`backend/src/curriculum/lessons/batch1.ts`): Batch Apex isolated transactions, separated CRUD/FLS/Record-Level Sharing, and REST/OAuth 2.0 integrations — linked to V1.4 2D/3D simulations.
-- Updated `backend/prisma/seed.ts` to seed a second published course (`salesforce-architecture-core-path`) with Batch 1 lessons (idempotent).
-- Added content validation tests (`backend/src/curriculum/curriculum.spec.ts`) and honest progress tracker (`docs/CURRICULUM_PROGRESS.md`: **6 / 120** authored).
+- Project blueprint Zod schema (`frontend/src/projects/schema.ts`) and 4 complete scenarios (`frontend/src/projects/data.ts`): Automatic Case Assignment & Escalation, Duplicate Account Prevention Engine, Scheduled Inactive Account Cleanup, and Integration Error Logging & Resilient Retry Framework.
+- `/projects` (`ProjectsPage`) catalogue with difficulty filter and honest `4 / 30` badge.
+- `/projects/:slug` (`ProjectDetailPage`) with all required walkthrough sections, copyable code, simulation links, and locally persisted step checklist.
+- Schema tests (`frontend/src/projects/projects.test.ts`) and `Projects` link in `AppShell`.
+
+## [1.5.0-batch2] - 2026-12-30 (V1.5 Salesforce Curriculum — Batches 1–2)
+- Added 10 module outlines (120 planned slots), authoring schema, and 9 authored quality-reviewed lessons across Modules 1–7.
+- Tagged `v1.5.0-batch2` and pushed to `origin/main` (`067e17f`).
 
 ## [1.4.0] - 2026-12-30 (V1.4 Interactive 2D/3D Simulation Engine)
 - Tagged `v1.4.0` and pushed to `origin/main` (`826aab1`).
