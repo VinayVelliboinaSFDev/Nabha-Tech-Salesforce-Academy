@@ -5,6 +5,7 @@ import { AcademyModule } from './modules/academy/academy.module';
 import { AdminModule } from './modules/admin/admin.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { HealthModule } from './modules/health/health.module';
+import { InterviewsModule } from './modules/interviews/interviews.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { ProgressModule } from './modules/progress/progress.module';
 import { SalesforceModule } from './modules/salesforce/salesforce.module';
@@ -24,6 +25,7 @@ import { SalesforceModule } from './modules/salesforce/salesforce.module';
     AcademyModule,
     ProgressModule,
     SalesforceModule,
+    InterviewsModule,
   ],
   providers: [
     {

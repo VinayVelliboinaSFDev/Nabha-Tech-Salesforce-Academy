@@ -1,9 +1,10 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   Activity,
   BookOpen,
   Briefcase,
+  ChevronDown,
   Cloud,
   Code2,
   Compass,
@@ -12,6 +13,7 @@ import {
   LogOut,
   Map,
   Menu,
+  MessageSquareText,
   Shield,
   X,
 } from 'lucide-react';
@@ -19,38 +21,64 @@ import { useAuth } from '../../app/AuthContext';
 import { Badge, BrandMark, Button, ThemeToggle } from '../ui';
 import { cn } from '../../utils/cn';
 
-const NAV_ITEMS = [
+const PRIMARY_NAV_ITEMS = [
   { to: '/', label: 'Overview', icon: Compass, end: true },
   { to: '/academy', label: 'Academy', icon: BookOpen, end: false },
   { to: '/projects', label: 'Projects', icon: Briefcase, end: false },
   { to: '/diagrams', label: 'Simulations', icon: GitBranch, end: false },
   { to: '/playground', label: 'Playground', icon: Code2, end: false },
-  { to: '/integrations/salesforce', label: 'Org', icon: Cloud, end: false },
+] as const;
+
+const MORE_NAV_ITEMS = [
+  { to: '/interviews', label: 'Interviews', icon: MessageSquareText, end: false },
+  { to: '/integrations/salesforce', label: 'Org Integration', icon: Cloud, end: false },
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, end: false },
   { to: '/roadmap', label: 'Roadmap', icon: Map, end: false },
-  { to: '/status', label: 'Status', icon: Activity, end: false },
+  { to: '/status', label: 'System Status', icon: Activity, end: false },
 ] as const;
+
+const ALL_NAV_ITEMS = [...PRIMARY_NAV_ITEMS, ...MORE_NAV_ITEMS] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreRef = useRef<HTMLDivElement | null>(null);
   const location = useLocation();
   const navigate = useNavigate();
   const { user, logout } = useAuth();
 
+  const isMoreActive = MORE_NAV_ITEMS.some(({ to }) =>
+    location.pathname.startsWith(to),
+  );
+
   useEffect(() => {
     setMobileMenuOpen(false);
+    setMoreOpen(false);
   }, [location.pathname]);
 
   useEffect(() => {
-    if (!mobileMenuOpen) return;
+    if (!mobileMenuOpen && !moreOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMobileMenuOpen(false);
+        setMoreOpen(false);
+      }
+    };
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        moreRef.current &&
+        !moreRef.current.contains(event.target as Node)
+      ) {
+        setMoreOpen(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [mobileMenuOpen]);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [mobileMenuOpen, moreOpen]);
 
   const handleLogout = async () => {
     await logout();
@@ -64,17 +92,17 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
 
       <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:gap-3 lg:px-8">
           <NavLink
             to="/"
-            className="flex items-center gap-3 rounded-lg py-1 pr-2 text-left no-underline"
+            className="flex shrink-0 items-center gap-2.5 rounded-lg py-1 pr-2 text-left no-underline whitespace-nowrap"
           >
             <BrandMark />
-            <div className="leading-tight">
-              <span className="block text-sm font-bold tracking-tight text-fg sm:text-base">
+            <div className="leading-tight whitespace-nowrap">
+              <span className="block text-sm font-bold tracking-tight text-fg whitespace-nowrap sm:text-base">
                 Nabha Tech
               </span>
-              <span className="block text-xs font-medium text-fg-muted">
+              <span className="block text-xs font-medium text-fg-muted whitespace-nowrap">
                 Salesforce Academy
               </span>
             </div>
@@ -82,64 +110,117 @@ export function AppShell({ children }: { children: ReactNode }) {
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-1 md:flex"
+            className="hidden items-center gap-1 lg:flex"
           >
-            {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
+            {PRIMARY_NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
               <NavLink
                 key={to}
                 to={to}
                 end={end}
                 className={({ isActive }) =>
                   cn(
-                    'inline-flex items-center gap-2 rounded-[var(--radius-control)] px-3 py-2 text-sm font-medium transition-colors',
+                    'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] px-2.5 py-2 text-sm font-medium transition-colors',
                     isActive
                       ? 'bg-accent-soft text-nabha-navy dark:text-nabha-cyan'
                       : 'text-fg-secondary hover:bg-surface-subtle hover:text-fg',
                   )
                 }
               >
-                <Icon className="h-4 w-4" aria-hidden="true" />
+                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                 {label}
               </NavLink>
             ))}
-            {user?.role === 'ADMIN' && (
-              <NavLink
-                to="/admin"
-                className={({ isActive }) =>
-                  cn(
-                    'inline-flex items-center gap-2 rounded-[var(--radius-control)] px-3 py-2 text-sm font-medium transition-colors',
-                    isActive
-                      ? 'bg-accent-soft text-nabha-navy dark:text-nabha-cyan'
-                      : 'text-fg-secondary hover:bg-surface-subtle hover:text-fg',
-                  )
-                }
+
+            <div className="relative" ref={moreRef}>
+              <button
+                type="button"
+                aria-expanded={moreOpen}
+                aria-haspopup="menu"
+                onClick={() => setMoreOpen((open) => !open)}
+                className={cn(
+                  'inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-[var(--radius-control)] px-2.5 py-2 text-sm font-medium transition-colors',
+                  isMoreActive || moreOpen
+                    ? 'bg-accent-soft text-nabha-navy dark:text-nabha-cyan'
+                    : 'text-fg-secondary hover:bg-surface-subtle hover:text-fg',
+                )}
               >
-                <Shield className="h-4 w-4" aria-hidden="true" />
-                Admin
-              </NavLink>
-            )}
+                More
+                <ChevronDown
+                  className={cn(
+                    'h-4 w-4 shrink-0 transition-transform',
+                    moreOpen && 'rotate-180',
+                  )}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {moreOpen && (
+                <div
+                  role="menu"
+                  aria-label="More pages"
+                  className="absolute left-0 top-full z-50 mt-2 w-56 rounded-[var(--radius-card)] border border-border bg-surface p-1.5 shadow-lg"
+                >
+                  {MORE_NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
+                    <NavLink
+                      key={to}
+                      to={to}
+                      end={end}
+                      role="menuitem"
+                      className={({ isActive }) =>
+                        cn(
+                          'flex items-center gap-2.5 rounded-[var(--radius-control)] px-3 py-2 text-sm font-medium no-underline transition-colors',
+                          isActive
+                            ? 'bg-accent-soft text-nabha-navy dark:text-nabha-cyan'
+                            : 'text-fg-secondary hover:bg-surface-subtle hover:text-fg',
+                        )
+                      }
+                    >
+                      <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      {label}
+                    </NavLink>
+                  ))}
+                  {user?.role === 'ADMIN' && (
+                    <NavLink
+                      to="/admin"
+                      role="menuitem"
+                      className={({ isActive }) =>
+                        cn(
+                          'mt-1 flex items-center gap-2.5 rounded-[var(--radius-control)] border-t border-border px-3 py-2 pt-2.5 text-sm font-medium no-underline transition-colors',
+                          isActive
+                            ? 'bg-accent-soft text-nabha-navy dark:text-nabha-cyan'
+                            : 'text-fg-secondary hover:bg-surface-subtle hover:text-fg',
+                        )
+                      }
+                    >
+                      <Shield className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      Admin
+                    </NavLink>
+                  )}
+                </div>
+              )}
+            </div>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             {user ? (
-              <div className="hidden items-center gap-2 md:flex">
-                <Badge variant={user.role === 'ADMIN' ? 'info' : 'neutral'}>
+              <div className="hidden items-center gap-2 lg:flex">
+                <Badge variant={user.role === 'ADMIN' ? 'info' : 'neutral'} className="whitespace-nowrap">
                   {user.fullName}
                 </Badge>
-                <Button variant="ghost" size="sm" onClick={() => void handleLogout()}>
+                <Button variant="ghost" size="sm" onClick={() => void handleLogout()} className="whitespace-nowrap">
                   <LogOut className="h-4 w-4" aria-hidden="true" />
                   Sign out
                 </Button>
               </div>
             ) : (
-              <div className="hidden items-center gap-2 md:flex">
+              <div className="hidden items-center gap-1.5 lg:flex">
                 <NavLink to="/login" className="no-underline">
-                  <Button variant="ghost" size="sm">
+                  <Button variant="ghost" size="sm" className="whitespace-nowrap">
                     Sign in
                   </Button>
                 </NavLink>
                 <NavLink to="/register" className="no-underline">
-                  <Button size="sm">Register</Button>
+                  <Button size="sm" className="whitespace-nowrap">Register</Button>
                 </NavLink>
               </div>
             )}
@@ -147,7 +228,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Button
               variant="secondary"
               size="sm"
-              className="md:hidden"
+              className="lg:hidden"
               aria-label={
                 mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'
               }
@@ -168,10 +249,10 @@ export function AppShell({ children }: { children: ReactNode }) {
           <nav
             id="mobile-navigation"
             aria-label="Mobile navigation"
-            className="border-t border-border bg-surface px-4 py-3 md:hidden"
+            className="border-t border-border bg-surface px-4 py-3 lg:hidden"
           >
             <div className="flex flex-col gap-1">
-              {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
+              {ALL_NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
                 <NavLink
                   key={to}
                   to={to}
@@ -249,7 +330,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <strong className="font-semibold text-fg">
               Nabha Tech – Salesforce Academy
             </strong>{' '}
-            · V1.8 Salesforce Developer Org Integration
+            · V1.9 Interview Preparation
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <NavLink

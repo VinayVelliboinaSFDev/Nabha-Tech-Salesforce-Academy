@@ -2,6 +2,14 @@
 
 All notable project changes are recorded here.
 
+## [1.9.0-batch1] - 2026-12-30 (V1.9 Interview Preparation — Batch 1)
+### Added
+- Prisma models & migration (`20261230131500_interview_prep`) for `InterviewBookmark` and `MockInterviewSession`.
+- Curated Batch 1 question bank (`backend/src/modules/interviews/question-bank.ts`) with **50 unique, non-duplicate questions** (**50 / 300+** honest count) spanning Apex, Triggers, Async Apex, LWC, Flows, Security, Integrations, Data, Architecture, and DevOps. Each includes an accurate answer, practical project context, and rubric points.
+- Backend `interviews` module with category/difficulty/search/bookmark filtering, persisted bookmarks, and mock interview sessions with transparent server-side `0–3` self-assessment rubric scoring.
+- Frontend `/interviews` page with Question Bank & Mock Interview tabs and `Interviews` nav link in `AppShell`.
+- Unit tests (`interviews.service.spec.ts` and `InterviewsPage.test.tsx`).
+
 ## [1.8.0] - 2026-12-30 (V1.8 Salesforce Developer Org Integration)
 ### Added
 - Prisma models & migration (`20261230130500_salesforce_integration`) for `SalesforceOAuthState`, `SalesforceConnection`, and `SalesforceAuditLog`.

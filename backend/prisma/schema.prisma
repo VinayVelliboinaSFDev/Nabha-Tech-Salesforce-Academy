@@ -51,6 +51,11 @@ enum SalesforceAuditStatus {
   DENIED
 }
 
+enum InterviewSessionStatus {
+  IN_PROGRESS
+  COMPLETED
+}
+
 model User {
   id                  String               @id @default(uuid()) @db.Uuid
   email               String               @unique
@@ -68,6 +73,8 @@ model User {
   salesforceOAuthStates SalesforceOAuthState[]
   salesforceConnection  SalesforceConnection?
   salesforceAuditLogs   SalesforceAuditLog[]
+  interviewBookmarks    InterviewBookmark[]
+  mockInterviewSessions MockInterviewSession[]
 
   @@index([role])
   @@map("users")
@@ -302,4 +309,37 @@ model SalesforceAuditLog {
   @@index([connectionId])
   @@index([action])
   @@map("salesforce_audit_logs")
+}
+
+model InterviewBookmark {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String   @map("user_id") @db.Uuid
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  questionId String   @map("question_id")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@unique([userId, questionId])
+  @@index([userId])
+  @@map("interview_bookmarks")
+}
+
+model MockInterviewSession {
+  id               String                 @id @default(uuid()) @db.Uuid
+  userId           String                 @map("user_id") @db.Uuid
+  user             User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title            String
+  category         String?
+  difficulty       DifficultyLevel?
+  status           InterviewSessionStatus @default(IN_PROGRESS)
+  questionIds      String[]               @map("question_ids")
+  responses        Json                   @default("{}")
+  totalScore       Int?                   @map("total_score")
+  maxScore         Int                    @map("max_score")
+  scorePercent     Int?                   @map("score_percent")
+  startedAt        DateTime               @default(now()) @map("started_at") @db.Timestamptz(3)
+  completedAt      DateTime?              @map("completed_at") @db.Timestamptz(3)
+
+  @@index([userId, startedAt])
+  @@index([status])
+  @@map("mock_interview_sessions")
 }

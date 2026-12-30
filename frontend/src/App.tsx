@@ -9,6 +9,7 @@ import { CourseDetailPage } from './pages/CourseDetailPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { DiagramsPage } from './pages/DiagramsPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
+import { InterviewsPage } from './pages/InterviewsPage';
 import { LandingPage } from './pages/LandingPage';
 import { LessonViewerPage } from './pages/LessonViewerPage';
 import { LoginPage } from './pages/LoginPage';
@@ -34,6 +35,7 @@ export function AppRoutes() {
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/projects/:slug" element={<ProjectDetailPage />} />
         <Route path="/playground" element={<PlaygroundPage />} />
+        <Route path="/interviews" element={<InterviewsPage />} />
         <Route
           path="/integrations/salesforce"
           element={<SalesforceIntegrationPage />}
