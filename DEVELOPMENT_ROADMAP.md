@@ -10,7 +10,7 @@ Work sequentially. Do not start a later milestone until the current milestone's 
 | V1.1 | Design system | Branding, navigation, responsive shell, themes |
 | V1.2 | Authentication | Guest/student/admin, secure auth and RBAC |
 | V1.3 | Academy engine | Courses, modules, lessons, progress, bookmarks |
-| V1.4 | Animated diagram engine | Reusable interactive diagram renderer |
+| V1.4 | Interactive 2D Simulation & Animation Engine | Schema-driven 6-mode simulation runner, 3-panel stage, telemetry HUD, What-If & Failure-Path |
 | V1.5 | Curriculum | Structured Salesforce lesson content |
 | V1.6 | Real-world projects | Project catalogue and implementation walkthroughs |
 | V1.7 | Apex Playground | Monaco and explicitly limited simulator |
@@ -84,21 +84,23 @@ Acceptance:
 - Unpublished content is protected.
 - APIs validate and authorize requests.
 
-## V1.4 — Animated diagram engine
+## V1.4 — Interactive 2D Simulation & Animation Engine
 Tasks:
-- Define typed diagram schema.
-- Build reusable React Flow/SVG renderer.
-- Implement step timeline and animation state.
-- Add inspector and explanations.
-- Add reduced-motion and keyboard support.
-- Create demonstration diagrams for trigger execution, Batch Apex and Queueable Apex.
+- Define typed, versioned simulation schema (`SimulationScene`, `SimulationStep`, `TelemetrySnapshot`, `InteractiveParam`, `FailureBranch`).
+- Build reusable schema-driven 2D simulation runner using React 19 + TypeScript + Framer Motion + custom animated SVG/HTML5 Canvas (React Flow optional for node-based layout only).
+- Support the 6 simulation modes: Architecture & Live System, Sequence & Protocol Swimlanes, Execution Timeline & Transaction Scopes, State Machine Transitions, Data Model & Record Transformation, and Code-to-Runtime Sync.
+- Implement synchronized 3-panel layout (2D Stage | Beginner/Advanced Explanation | Monaco Code Editor).
+- Implement playback controls (Play/Pause/Replay/Prev/Next/0.5x–2x speed), keyboard shortcuts (`←`/`→`, `Space`, `R`), and `prefers-reduced-motion` support.
+- Build live Governor-Limit & Transaction Boundary Telemetry HUD (`SOQL`, `DML`, `CPU Time`, `Heap`, `Callouts`) with visual resets per Batch `execute()` chunk / Queueable job.
+- Add interactive "What-If" controls, Happy-Path vs. Failure-Path ("Break It") toggle, inspectable entity drawer, and Interview Mode prediction prompts.
+- Create verified Salesforce simulations covering Order of Execution, Batch Apex, Queueable Apex, and initial multi-mode showcase scenes.
 
 Acceptance:
-- Diagram data is separate from rendering code.
-- Controls work consistently.
-- Node/step explanations are accurate.
-- Mobile and reduced-motion behavior work.
-- Diagram tests cover step transitions and invalid definitions.
+- Simulation content is strictly decoupled from rendering code.
+- All 6 simulation modes are defined and supported by the modular runner contract.
+- Controls, keyboard shortcuts, and `prefers-reduced-motion` work consistently.
+- Telemetry accurately reflects Salesforce transaction boundaries and governor-limit resets (explicitly labeled as simulated).
+- Schema, reducer state-transition, telemetry, and UI tests pass.
 
 ## V1.5 — Curriculum
 Tasks:

@@ -7,6 +7,7 @@ import { AcademyPage } from './pages/AcademyPage';
 import { AdminPage } from './pages/AdminPage';
 import { CourseDetailPage } from './pages/CourseDetailPage';
 import { DashboardPage } from './pages/DashboardPage';
+import { DiagramsPage } from './pages/DiagramsPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { LandingPage } from './pages/LandingPage';
 import { LessonViewerPage } from './pages/LessonViewerPage';
@@ -24,6 +25,8 @@ export function AppRoutes() {
         <Route path="/academy" element={<AcademyPage />} />
         <Route path="/academy/courses/:slug" element={<CourseDetailPage />} />
         <Route path="/academy/lessons/:slug" element={<LessonViewerPage />} />
+        <Route path="/diagrams" element={<DiagramsPage />} />
+        <Route path="/simulations" element={<DiagramsPage />} />
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/roadmap" element={<RoadmapPage />} />
         <Route path="/status" element={<StatusPage />} />

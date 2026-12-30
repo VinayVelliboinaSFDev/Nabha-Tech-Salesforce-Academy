@@ -10,15 +10,20 @@ Build a production-minded, visual-first Salesforce learning web application. Tre
 4. Prefer small, reviewable changes. Keep frontend, backend, database, and integration responsibilities separated.
 5. Do not invent Salesforce platform behavior, APIs, limits, or execution order. Verify uncertain platform details against current official Salesforce documentation and record references in project docs.
 6. Do not present placeholders, static mockups, fake buttons, simulated integrations, or the Apex simulator as real Salesforce functionality.
-7. Clearly distinguish simulator behavior from real Salesforce execution.
+7. Clearly distinguish **simulated execution** (2D Simulation Engine / Apex simulator) from **live Salesforce Developer Org execution**.
 8. Validate all API input; enforce authorization on the server; never trust frontend role checks.
 9. Never expose passwords, refresh tokens, Salesforce OAuth tokens, secrets, hidden quiz answers, or hidden test expected outputs to the browser.
 10. Never execute arbitrary user-supplied code directly on the application host. Use a deliberately limited simulator or a separately isolated execution service.
-11. Add tests for important business logic and update documentation when architecture or behavior changes.
-12. Run relevant lint, typecheck, tests, migrations, and build checks after changes. Report commands and actual results; do not claim checks passed if they were not run.
-13. Keep `.env` files and credentials out of Git. Maintain `.env.example` with placeholders only.
-14. Preserve accessibility, responsive behavior, keyboard support, and reduced-motion preferences.
-15. Use meaningful loading, empty, success, and error states. No inert controls.
+11. Interactive 2D/3D simulations must represent *real* Salesforce execution semantics (never decorative filler):
+    - Always separate **CRUD**, **FLS**, and **Record-Level Sharing** in security simulations.
+    - Show separate transaction scopes and governor-limit resets for each Batch Apex `execute()` chunk and Queueable job.
+    - Keep simulation content schema-driven (`SimulationScene`, `SimulationStep`, `TelemetrySnapshot`, `InteractiveParam`, `FailureBranch`) and decoupled from rendering code.
+    - For 3D scenes (`Three.js + @react-three/fiber@9 + @react-three/drei@10`), use tangible, recognizable procedural low-poly objects, stylized actors, Salesforce-inspired icons, and crisp `<Html>` + `lucide-react` callouts instead of generic abstract cubes/boxes; prefer procedural geometry + `InstancedMesh` over large `.glb` downloads.
+12. Add tests for important business logic and update documentation when architecture or behavior changes.
+13. Run relevant lint, typecheck, tests, migrations, and build checks after changes. Report commands and actual results; do not claim checks passed if they were not run.
+14. Keep `.env` files and credentials out of Git. Maintain `.env.example` with placeholders only.
+15. Preserve accessibility, responsive behavior, keyboard support, and reduced-motion preferences.
+16. Use meaningful loading, empty, success, and error states. No inert controls.
 
 ## Required workflow for every milestone
 - Read the relevant context and milestone prompt.

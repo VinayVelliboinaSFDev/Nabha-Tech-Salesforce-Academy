@@ -29,7 +29,7 @@ Verify compatibility and current stable package versions at implementation time.
 4. Academy catalogue
 5. Course and module pages
 6. Lesson viewer
-7. Animated architecture explorer
+7. Interactive 2D Simulation & Animation Explorer
 8. Real-world Salesforce projects
 9. Apex playground
 10. Salesforce Developer Org integration
@@ -72,35 +72,42 @@ Every full lesson should include:
 13. Hands-on exercise
 14. Knowledge check with explanation
 
-## Animated learning is a core feature
-Build a reusable, data-driven diagram engine rather than one-off animations per lesson.
+## Interactive 2D Simulation & Animation Engine is a core feature
+Every concept in Nabha Tech must be taught through a reusable, schema-driven **Interactive 2D Simulation & Animation Engine** — not static or slightly animated flowcharts.
 
-Required capabilities:
-- Play, pause, restart, previous, next
-- Adjustable speed
-- Zoom, pan, fit-to-view
-- Clickable nodes and edges
-- Current execution step highlighting
-- Data-flow highlighting
-- Node/component inspector
-- Beginner and advanced explanations
-- Accessible keyboard controls and reduced-motion mode
+Core rendering layer: **React 19 + TypeScript + Framer Motion + custom animated SVG/HTML5 Canvas** for smooth 60fps 2D motion, traveling packets, morphing states, swimlanes, queue buildups, transaction boundary pulses, and animated code-to-runtime connections. **React Flow** may be used only as an optional layout helper for node-based views, not as the core animation layer.
 
-Diagram definitions should describe nodes, edges, ordered execution steps, visual states, explanations, data movement, and error paths. The same renderer should support many lesson diagrams.
+### The 6 Interactive 2D Simulation Modes
+All 6 modes are driven by one modular, schema-driven player so content scales to 120 lessons and 30 real-world scenarios without hand-coding every lesson:
+1. **Architecture & Live System View:** 2D animated nodes, packet flow, queues, cache hits/misses, and external API callouts.
+2. **Sequence & Protocol Swimlanes:** Animated lifelines for LWC ↔ Apex ↔ Database, OAuth handshakes, and REST callouts.
+3. **Execution Timeline & Transaction Scopes:** Animated step-by-step bars for Salesforce Order of Execution, Batch Apex `start()` → `execute()` → `finish()` chunks, and clear visual resets at each transaction boundary.
+4. **State Machine Transitions:** Interactive Case lifecycles, Approval Processes, and integration retry/backoff loops.
+5. **Data Model & Record Transformation:** Animated ERD/object relationships showing records transforming, locking, or splitting across tables.
+6. **Code-to-Runtime Sync:** Line-by-line Monaco Editor highlighting synchronized with live 2D visual execution and variable/memory state inspection.
 
-Required diagram subjects include:
+### Mandatory Interactive Learning Capabilities
+- **3 Synchronized Panels:** Interactive 2D Stage | Explanation Panel (Beginner / Advanced toggle) | Synchronized Monaco Code Editor.
+- **Full Playback & Accessibility:** Play, pause, replay, step forward/back, speed control (`0.5x`–`2x`), keyboard shortcuts (`←` / `→`, `Space`, `R`), and `prefers-reduced-motion` support.
+- **Live Telemetry & Governor-Limit HUD:** Real-time animated meters for SOQL (`x/100`), DML (`x/150`), CPU Time (`x/10000 ms`), Heap (`x/6 MB`), Callouts (`x/100`), and transaction boundaries (visually resetting per Batch `execute()` chunk or Queueable job).
+- **Interactive "What-If" Simulation Controls:** Sliders and toggles (e.g., batch scope size, record volume, `allOrNone = true/false`, `with sharing` vs `without sharing`, cache hit/miss) that dynamically alter the 2D animation and telemetry numbers.
+- **Happy-Path vs. Failure-Path Toggle ("Break It" Mode):** Simulate `LimitException`, partial DML failures, CRUD/FLS/Sharing denials, and callout timeouts.
+- **Inspectable Entities:** Clicking any moving packet, record chunk, or node opens an inspector drawer showing payload, record IDs, JSON, or SOQL/DML details.
+- **Interview Mode:** Option to hide explanations/code outcomes and prompt prediction questions before revealing the next animated step.
+
+### Required simulation subjects
 - Salesforce order of execution and trigger lifecycle
-- Batch, Queueable, Future, and Scheduled Apex
+- Batch, Queueable, Future, and Scheduled Apex (with separate transaction scopes and limit resets)
 - LWC lifecycle and parent/child communication
 - Record-triggered Flow
-- Salesforce security: object/field permissions versus record-level access
-- REST integration and OAuth
+- Salesforce security: strictly separate **CRUD**, **FLS**, and **Record-Level Sharing**
+- REST integration and OAuth 2.0 swimlanes
 - Platform Events and Change Data Capture
 - Data migration and large data volumes
 - Trigger frameworks and transaction boundaries
 - Multi-org integration
 
-Diagrams must reflect documented Salesforce behavior. Explicitly label simplified teaching models and edge cases.
+Simulations must reflect documented Salesforce behavior. Explicitly label simplified teaching models, edge cases, and simulated execution vs. live Salesforce Developer Org execution.
 
 ## Real-world project catalogue
 Create 30 substantial implementation scenarios. Candidate topics:

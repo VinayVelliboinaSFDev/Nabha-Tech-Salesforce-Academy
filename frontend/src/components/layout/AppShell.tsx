@@ -4,6 +4,7 @@ import {
   Activity,
   BookOpen,
   Compass,
+  GitBranch,
   LayoutDashboard,
   LogOut,
   Map,
@@ -18,6 +19,7 @@ import { cn } from '../../utils/cn';
 const NAV_ITEMS = [
   { to: '/', label: 'Overview', icon: Compass, end: true },
   { to: '/academy', label: 'Academy', icon: BookOpen, end: false },
+  { to: '/diagrams', label: 'Simulations', icon: GitBranch, end: false },
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, end: false },
   { to: '/roadmap', label: 'Roadmap', icon: Map, end: false },
   { to: '/status', label: 'Status', icon: Activity, end: false },

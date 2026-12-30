@@ -97,8 +97,25 @@ describe('V1.1 + V1.2 Frontend', () => {
 
     await user.click(screen.getByRole('button', { name: /^current$/i }));
 
-    expect(screen.getByText('V1.3')).toBeInTheDocument();
+    expect(screen.getByText('V1.4')).toBeInTheDocument();
     expect(screen.queryByText('V1.0')).not.toBeInTheDocument();
+  });
+
+  it('renders Interactive 2D Simulations explorer and switches scenes', async () => {
+    const user = userEvent.setup();
+    renderAt('/diagrams');
+
+    expect(
+      screen.getByRole('heading', { name: /interactive 2d simulations/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Simplified Teaching Model')).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole('tab', { name: /batch apex execution timeline/i }),
+    );
+    expect(
+      screen.getByRole('heading', { name: /batch apex execution timeline/i }),
+    ).toBeInTheDocument();
   });
 
   it('renders Academy course catalogue', async () => {

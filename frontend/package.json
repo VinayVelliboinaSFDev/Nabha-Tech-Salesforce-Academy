@@ -14,8 +14,13 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^7.1.0",
+    "@monaco-editor/react": "^4.7.0",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "@tailwindcss/vite": "^4.3.5",
+    "@xyflow/react": "^13.1.0",
     "clsx": "^2.1.1",
+    "framer-motion": "^15.0.3",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -23,6 +28,7 @@
     "react-router-dom": "^7.18.8",
     "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.5",
+    "three": "^0.188.0",
     "zod": "^3.25.76"
   },
   "devDependencies": {
@@ -32,6 +38,7 @@
     "@testing-library/user-event": "^14.6.1",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.188.0",
     "@vitejs/plugin-react": "^6.0.1",
     "eslint": "^9.39.0",
     "eslint-plugin-react-hooks": "^5.2.0",
