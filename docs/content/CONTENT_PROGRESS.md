@@ -9,7 +9,7 @@
 | Content Category | Master Target | Actually Authored | Remaining | Completion |
 |---|---|---|---|---|
 | **Curriculum Modules** | 10 | 10 outlined *(all 120 lesson titles named; zero placeholders)* | 0 outline gaps | Complete |
-| **Curriculum Lessons** | 120 | **73** *(Batches 1–14; Modules 1–6 complete!)* | **47** | **60.8%** |
+| **Curriculum Lessons** | 120 | **96** *(Batches 1–18; Modules 1–8 complete!)* | **24** | **80.0%** |
 | **Real-World Projects** | 30 | **4** *(Batch 1 in `frontend/src/projects/data.ts`)* | **26** | **13.3%** |
 | **Interview Questions** | 300+ | **50** *(5 per category across all 10 domains)* | **250+** | **16.7%** |
 | **Standalone Quizzes** | — | **3** (`challenges.data.ts`) | Expand per batch | Active |
@@ -25,11 +25,11 @@
 | 04 | Lightning Web Components | **12** | 12 | `COMPLETE` | All 12 Module 4 lessons authored & reviewed |
 | 05 | Salesforce Flows & Automation | **12** | 12 | `COMPLETE` | All 12 Module 5 lessons authored & reviewed |
 | 06 | Salesforce Security | **12** | 12 | `COMPLETE` | All 12 Module 6 lessons authored & reviewed |
-| 07 | Salesforce Integrations | 1 | 12 | `IN_PROGRESS` | `rest-oauth-integration-basics` |
-| 08 | Data Management & LDV | 0 | 12 | `NOT_STARTED` | — |
+| 07 | Salesforce Integrations | **12** | 12 | `COMPLETE` | All 12 Module 7 lessons authored & reviewed |
+| 08 | Data Management & LDV | **12** | 12 | `COMPLETE` | All 12 Module 8 lessons authored & reviewed |
 | 09 | Salesforce Architecture | 0 | 12 | `NOT_STARTED` | — |
 | 10 | DevOps & Advanced Salesforce | 0 | 12 | `NOT_STARTED` | — |
-| **Total** | **10 Modules** | **73** | **120** | **60.8%** | *(+1 `DRAFT` test lesson `draft-trigger-recursion-control`)* |
+| **Total** | **10 Modules** | **96** | **120** | **80.0%** | *(+1 `DRAFT` test lesson `draft-trigger-recursion-control`)* |
 
 ## Audit Findings (Quality & Gaps)
 1. **Placeholder outline titles in Modules 5–10:** `backend/src/curriculum/modules.outline.ts` currently uses generated placeholders (`flows-topic-2`, `security-topic-2`, `integrations-topic-2`, etc.). Next step should replace these with the exact 120-lesson titles from the Master Curriculum specification.

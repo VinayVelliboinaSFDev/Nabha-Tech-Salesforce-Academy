@@ -20,6 +20,10 @@ import { BATCH_11_LESSONS } from '../src/curriculum/lessons/batch11';
 import { BATCH_12_LESSONS } from '../src/curriculum/lessons/batch12';
 import { BATCH_13_LESSONS } from '../src/curriculum/lessons/batch13';
 import { BATCH_14_LESSONS } from '../src/curriculum/lessons/batch14';
+import { BATCH_15_LESSONS } from '../src/curriculum/lessons/batch15';
+import { BATCH_16_LESSONS } from '../src/curriculum/lessons/batch16';
+import { BATCH_17_LESSONS } from '../src/curriculum/lessons/batch17';
+import { BATCH_18_LESSONS } from '../src/curriculum/lessons/batch18';
 
 dotenv.config({ path: path.resolve(process.cwd(), '..', '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
@@ -273,6 +277,24 @@ async function seed() {
       summary: 'REST APIs, OAuth 2.0 flows, and secure callout architecture.',
       status: PublishStatus.PUBLISHED,
       sortOrder: 4,
+    },
+  });
+
+  const moduleDataManagement = await prisma.module.upsert({
+    where: { courseId_slug: { courseId: platformCourse.id, slug: 'data-management-ldv' } },
+    update: {
+      title: '5. Data Management & Large Data Volumes',
+      summary: 'Data governance, Bulk API 2.0, indexing, selectivity, data skew, and archiving.',
+      status: PublishStatus.PUBLISHED,
+      sortOrder: 5,
+    },
+    create: {
+      courseId: platformCourse.id,
+      slug: 'data-management-ldv',
+      title: '5. Data Management & Large Data Volumes',
+      summary: 'Data governance, Bulk API 2.0, indexing, selectivity, data skew, and archiving.',
+      status: PublishStatus.PUBLISHED,
+      sortOrder: 5,
     },
   });
 
@@ -639,6 +661,10 @@ public with sharing class CaseTriggerHandler {
     ...BATCH_12_LESSONS,
     ...BATCH_13_LESSONS,
     ...BATCH_14_LESSONS,
+    ...BATCH_15_LESSONS,
+    ...BATCH_16_LESSONS,
+    ...BATCH_17_LESSONS,
+    ...BATCH_18_LESSONS,
   ];
 
   // Explicit ordered placement across Courses & Modules for a clean learning path.
@@ -716,6 +742,29 @@ public with sharing class CaseTriggerHandler {
     'salesforce-oauth-external-client-apps': { moduleId: moduleSecurity.id, sortOrder: 11 },
     'enterprise-security-architecture': { moduleId: moduleSecurity.id, sortOrder: 12 },
     'rest-oauth-integration-basics': { moduleId: moduleIntegrations.id, sortOrder: 1 },
+    'integration-fundamentals-patterns': { moduleId: moduleIntegrations.id, sortOrder: 2 },
+    'rest-api-fundamentals-http': { moduleId: moduleIntegrations.id, sortOrder: 3 },
+    'salesforce-rest-composite-apis': { moduleId: moduleIntegrations.id, sortOrder: 4 },
+    'soap-api-enterprise-partner-wsdl': { moduleId: moduleIntegrations.id, sortOrder: 5 },
+    'apex-rest-services-resource': { moduleId: moduleIntegrations.id, sortOrder: 6 },
+    'apex-http-callouts-timeouts': { moduleId: moduleIntegrations.id, sortOrder: 7 },
+    'named-external-credentials': { moduleId: moduleIntegrations.id, sortOrder: 8 },
+    'platform-events-event-driven': { moduleId: moduleIntegrations.id, sortOrder: 9 },
+    'middleware-mulesoft-patterns': { moduleId: moduleIntegrations.id, sortOrder: 10 },
+    'bulk-api-2-high-volume': { moduleId: moduleIntegrations.id, sortOrder: 11 },
+    'integration-reliability-idempotency': { moduleId: moduleIntegrations.id, sortOrder: 12 },
+    'salesforce-data-management-basics': { moduleId: moduleDataManagement.id, sortOrder: 1 },
+    'data-loader-import-wizard': { moduleId: moduleDataManagement.id, sortOrder: 2 },
+    'data-migration-architecture': { moduleId: moduleDataManagement.id, sortOrder: 3 },
+    'external-ids-upsert-keys': { moduleId: moduleDataManagement.id, sortOrder: 4 },
+    'soql-query-optimisation-selectivity': { moduleId: moduleDataManagement.id, sortOrder: 5 },
+    'large-data-volume-ldv-architecture': { moduleId: moduleDataManagement.id, sortOrder: 6 },
+    'salesforce-indexing-query-plans': { moduleId: moduleDataManagement.id, sortOrder: 7 },
+    'record-locking-concurrency': { moduleId: moduleDataManagement.id, sortOrder: 8 },
+    'data-skew-prevention': { moduleId: moduleDataManagement.id, sortOrder: 9 },
+    'data-archiving-retention-big-objects': { moduleId: moduleDataManagement.id, sortOrder: 10 },
+    'salesforce-backup-recovery-dr': { moduleId: moduleDataManagement.id, sortOrder: 11 },
+    'enterprise-data-architecture': { moduleId: moduleDataManagement.id, sortOrder: 12 },
   };
 
   for (let idx = 0; idx < ALL_CURRICULUM_LESSONS.length; idx++) {
@@ -844,7 +893,7 @@ public with sharing class CaseTriggerHandler {
   });
 
   console.log(
-    `Seed completed cleanly: 3 courses, 9 ordered modules, ${4 + ALL_CURRICULUM_LESSONS.length} lessons.`,
+    `Seed completed cleanly: 3 courses, 10 ordered modules, ${4 + ALL_CURRICULUM_LESSONS.length} lessons.`,
   );
 }
 

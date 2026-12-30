@@ -2,6 +2,13 @@
 
 All notable project changes are recorded here.
 
+## [2.4.13-batch15-18] - 2026-12-30 (Curriculum Batches 15–18 — Modules 7 & 8 Complete: 96/120)
+### Added
+- Authored **Curriculum Batch 15 & Batch 16** (`backend/src/curriculum/lessons/batch15.ts`, `batch16.ts`): final 11 Module 7 Integrations lessons (`integration-fundamentals-patterns`, `rest-api-fundamentals-http`, `salesforce-rest-composite-apis`, `soap-api-enterprise-partner-wsdl`, `apex-rest-services-resource`, `apex-http-callouts-timeouts`, `named-external-credentials`, `platform-events-event-driven`, `middleware-mulesoft-patterns`, `bulk-api-2-high-volume`, `integration-reliability-idempotency`).
+- Authored **Curriculum Batch 17 & Batch 18** (`backend/src/curriculum/lessons/batch17.ts`, `batch18.ts`): all 12 Module 8 Data Management & LDV lessons (`salesforce-data-management-basics`, `data-loader-import-wizard`, `data-migration-architecture`, `external-ids-upsert-keys`, `soql-query-optimisation-selectivity`, `large-data-volume-ldv-architecture`, `salesforce-indexing-query-plans`, `record-locking-concurrency`, `data-skew-prevention`, `data-archiving-retention-big-objects`, `salesforce-backup-recovery-dr`, `enterprise-data-architecture`).
+- Wired all 23 new lessons into `backend/prisma/seed.ts` (added `5. Data Management & Large Data Volumes` module under Course 3 → **10 ordered modules**).
+- **8 / 10 Modules (Modules 1–8) are now 12 / 12 COMPLETE!** Honest authored total: **96 / 120 lessons (80.0%)**.
+
 ## [2.4.12-batch14] - 2026-12-30 (Curriculum Batch 14 — Module 6 Complete: 12/12)
 ### Added
 - Authored **Curriculum Batch 14** (`backend/src/curriculum/lessons/batch14.ts`): final 5 Module 6 Security lessons (`crud-fls-enforcement-patterns`, `apex-sharing-execution-context`, `secure-soql-dml-injection`, `salesforce-oauth-external-client-apps`, `enterprise-security-architecture`) and wired into `backend/prisma/seed.ts`.
