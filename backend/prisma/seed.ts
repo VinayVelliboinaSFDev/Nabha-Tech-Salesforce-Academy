@@ -17,6 +17,7 @@ import { BATCH_8_LESSONS } from '../src/curriculum/lessons/batch8';
 import { BATCH_9_LESSONS } from '../src/curriculum/lessons/batch9';
 import { BATCH_10_LESSONS } from '../src/curriculum/lessons/batch10';
 import { BATCH_11_LESSONS } from '../src/curriculum/lessons/batch11';
+import { BATCH_12_LESSONS } from '../src/curriculum/lessons/batch12';
 
 dotenv.config({ path: path.resolve(process.cwd(), '..', '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
@@ -633,6 +634,7 @@ public with sharing class CaseTriggerHandler {
     ...BATCH_9_LESSONS,
     ...BATCH_10_LESSONS,
     ...BATCH_11_LESSONS,
+    ...BATCH_12_LESSONS,
   ];
 
   // Explicit ordered placement across Courses & Modules for a clean learning path.
@@ -692,6 +694,11 @@ public with sharing class CaseTriggerHandler {
     'autolaunched-flows-subflows': { moduleId: moduleFlows.id, sortOrder: 5 },
     'flow-elements-collection-processing': { moduleId: moduleFlows.id, sortOrder: 6 },
     'flow-invocable-apex-integration': { moduleId: moduleFlows.id, sortOrder: 7 },
+    'flow-fault-paths-error-handling': { moduleId: moduleFlows.id, sortOrder: 8 },
+    'flow-security-execution-context': { moduleId: moduleFlows.id, sortOrder: 9 },
+    'flow-testing-debugging': { moduleId: moduleFlows.id, sortOrder: 10 },
+    'record-triggered-flow-vs-apex-trigger': { moduleId: moduleFlows.id, sortOrder: 11 },
+    'end-to-end-automation-architecture': { moduleId: moduleFlows.id, sortOrder: 12 },
     'crud-fls-record-sharing-layers': { moduleId: moduleSecurity.id, sortOrder: 1 },
     'rest-oauth-integration-basics': { moduleId: moduleIntegrations.id, sortOrder: 1 },
   };

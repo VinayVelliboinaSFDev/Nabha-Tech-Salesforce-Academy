@@ -2,6 +2,11 @@
 
 All notable project changes are recorded here.
 
+## [2.4.10-batch12] - 2026-12-30 (Curriculum Batch 12 — Module 5 Complete: 12/12, HALFWAY!)
+### Added
+- Authored **Curriculum Batch 12** (`backend/src/curriculum/lessons/batch12.ts`): final 5 Module 5 Flows lessons (`flow-fault-paths-error-handling`, `flow-security-execution-context`, `flow-testing-debugging`, `record-triggered-flow-vs-apex-trigger`, `end-to-end-automation-architecture`) and wired into `backend/prisma/seed.ts`.
+- **5 / 10 Modules (Modules 1–5) are now 12 / 12 COMPLETE!** Honest authored total: **62 / 120 lessons (51.7%)**.
+
 ## [2.4.9-batch11] - 2026-12-30 (Curriculum Batch 11 — Module 5 Flows Part 1: 7/12)
 ### Added
 - Authored **Curriculum Batch 11** (`backend/src/curriculum/lessons/batch11.ts`): 6 reviewed Module 5 Flows lessons (`salesforce-automation-overview`, `screen-flows-guided-processes`, `scheduled-triggered-flows`, `autolaunched-flows-subflows`, `flow-elements-collection-processing`, `flow-invocable-apex-integration`) and wired into `backend/prisma/seed.ts`.
