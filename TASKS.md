@@ -1,34 +1,28 @@
 # Current Tasks
 
 ## Project status
-Current milestone: V1.1 — UI and Design System
-Status: Complete (verified locally; ready for user review and V1.2 approval)
+Current milestone: V1.2 — Authentication
+Status: Complete (verified locally against PostgreSQL; ready for user review)
 
 ## V1.0 checklist (completed & tagged `v1.0.0`)
-- [x] Inspect repository and local prerequisites
-- [x] Establish frontend and backend workspaces (npm workspaces)
-- [x] Create React + TypeScript + Vite frontend (`frontend/`)
-- [x] Create NestJS backend (`backend/`)
-- [x] Add PostgreSQL Docker Compose service (`postgres:17-alpine`)
-- [x] Configure Prisma (`backend/prisma/schema.prisma`, `PrismaModule`, `PrismaService`)
-- [x] Add `.env.example` and `.gitignore`
-- [x] Add backend health endpoint (`GET /api/v1/health`) and Swagger (`/api/docs`)
-- [x] Verify database connectivity (`status: "ok"`, `database.status: "up"`, HTTP 200)
-- [x] Verify frontend/backend startup and live browser health screen
-- [x] Add setup documentation (`README.md`)
-- [x] Run lint, typecheck, tests (unit + e2e), and production build
+- [x] Repository, npm workspaces, React/Vite frontend, NestJS backend, PostgreSQL Docker, Prisma, health API, docs, checks
 
-## V1.1 checklist
-- [x] Design tokens and typography (`frontend/src/styles/tokens.css`, Tailwind CSS v4, Inter + fallbacks)
-- [x] Dark/light theme provider with `localStorage` persistence and `prefers-color-scheme` fallback + anti-flash script
-- [x] Reusable accessible UI primitives (`Button`, `Badge`, `Card`, `Alert`, `EmptyState`, `Skeleton`, `ThemeToggle`, `BrandMark`)
-- [x] Responsive application shell and navigation (`AppShell` with skip link, desktop nav, keyboard-dismissable mobile drawer)
-- [x] Landing page (`/`), Dashboard shell (`/dashboard`), Roadmap filter view (`/roadmap`), and System Status (`/status`)
-- [x] Zero dead navigation controls; honest empty states and live health data
-- [x] Reduced-motion support and visible keyboard focus indicators
-- [x] Run typecheck, lint, unit tests, and production builds
+## V1.1 checklist (completed & tagged `v1.1.0`)
+- [x] Design tokens, dark/light themes, reusable accessible UI primitives, responsive shell, landing/dashboard/roadmap/status views
+
+## V1.2 checklist
+- [x] Prisma auth schema (`User`, `RefreshToken`, `PasswordResetToken`, `Role`) and migration `20261230061224_init_auth`
+- [x] Argon2id password hashing and strict `class-validator` DTOs (self-registration cannot assign `ADMIN`)
+- [x] Short-lived JWT access tokens (in memory on frontend) + hashed rotating `HttpOnly` refresh cookies with reuse detection
+- [x] Password recovery endpoints (`forgot-password`, `reset-password`) without leaking raw tokens
+- [x] Server-side RBAC guards (`JwtAuthGuard`, `RolesGuard`, `@Roles`) and `GET /api/v1/admin/overview`
+- [x] Rate limiting via `@nestjs/throttler` on global and sensitive auth routes
+- [x] Frontend `AuthContext`, `ProtectedRoute`, `/login`, `/register`, `/forgot-password`, `/reset-password`, and `/admin`
+- [x] Unit tests (`RolesGuard`) and PostgreSQL-backed e2e tests (`auth.e2e-spec.ts` proving student `403` on admin API)
+- [x] Security documentation (`docs/AUTH_SECURITY.md`)
+- [x] Verify `typecheck`, `lint`, unit tests, e2e tests, and production builds
 
 ## Notes / follow-ups
-- Next milestone: V1.2 — Authentication (do not start until explicitly requested).
-- Domain Prisma models and migrations begin in V1.2/V1.3.
-- `npm audit` advisories from V1.0 dependencies remain tracked for V2.3 review.
+- Next milestone: V1.3 — Academy engine (do not start until explicitly requested).
+- Outbound email provider for password reset delivery is not yet configured in local development.
+- `AuthProvider` emits a minor React `act(...)` warning in `frontend/src/App.test.tsx` (tests pass; clean up if desired).

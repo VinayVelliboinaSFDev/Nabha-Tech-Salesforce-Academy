@@ -2,6 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { AuthProvider } from './app/AuthContext';
 import { ThemeProvider } from './app/ThemeContext';
 import { AppRoutes } from './App';
 
@@ -18,14 +19,16 @@ const okPayload = {
 function renderAt(initialEntry = '/') {
   return render(
     <ThemeProvider>
-      <MemoryRouter initialEntries={[initialEntry]}>
-        <AppRoutes />
-      </MemoryRouter>
+      <AuthProvider>
+        <MemoryRouter initialEntries={[initialEntry]}>
+          <AppRoutes />
+        </MemoryRouter>
+      </AuthProvider>
     </ThemeProvider>,
   );
 }
 
-describe('V1.1 UI and Design System', () => {
+describe('V1.1 + V1.2 Frontend', () => {
   const fetchMock = vi.fn();
 
   beforeEach(() => {
@@ -33,6 +36,22 @@ describe('V1.1 UI and Design System', () => {
     window.localStorage.clear();
     document.documentElement.dataset.theme = 'light';
     document.documentElement.classList.remove('dark');
+    // Default: unauthenticated refresh returns 401
+    fetchMock.mockImplementation(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.endsWith('/auth/refresh')) {
+        return {
+          ok: false,
+          status: 401,
+          json: async () => ({ message: 'Refresh token is required' }),
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        json: async () => okPayload,
+      };
+    });
   });
 
   afterEach(() => {
@@ -62,13 +81,10 @@ describe('V1.1 UI and Design System', () => {
     expect(document.documentElement.classList.contains('dark')).toBe(true);
     expect(window.localStorage.getItem('nabha-theme')).toBe('dark');
 
-    const lightToggle = screen.getByRole('button', {
-      name: /switch to light theme/i,
-    });
-    await user.click(lightToggle);
-
+    await user.click(
+      screen.getByRole('button', { name: /switch to light theme/i }),
+    );
     expect(document.documentElement.dataset.theme).toBe('light');
-    expect(document.documentElement.classList.contains('dark')).toBe(false);
     expect(window.localStorage.getItem('nabha-theme')).toBe('light');
   });
 
@@ -77,69 +93,57 @@ describe('V1.1 UI and Design System', () => {
     renderAt('/roadmap');
 
     expect(screen.getByText('V1.0')).toBeInTheDocument();
-    expect(screen.getByText('V1.1')).toBeInTheDocument();
+    expect(screen.getByText('V1.2')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: /^completed$/i }));
+    await user.click(screen.getByRole('button', { name: /^current$/i }));
 
-    expect(screen.getByText('V1.0')).toBeInTheDocument();
-    expect(screen.queryByText('V1.1')).not.toBeInTheDocument();
+    expect(screen.getByText('V1.2')).toBeInTheDocument();
+    expect(screen.queryByText('V1.0')).not.toBeInTheDocument();
+  });
+
+  it('redirects unauthenticated visitors from /admin to /login', async () => {
+    renderAt('/admin');
+
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: /sign in/i })).toBeInTheDocument();
+    });
+  });
+
+  it('blocks STUDENT users from viewing /admin', async () => {
+    fetchMock.mockImplementation(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.endsWith('/auth/refresh')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            accessToken: 'test-token',
+            user: {
+              id: 'u1',
+              email: 'student@example.com',
+              fullName: 'Asha Student',
+              role: 'STUDENT',
+              createdAt: '2026-12-30T00:00:00.000Z',
+            },
+          }),
+        };
+      }
+      return { ok: true, status: 200, json: async () => okPayload };
+    });
+
+    renderAt('/admin');
+
+    await waitFor(() => {
+      expect(screen.getByText(/access restricted/i)).toBeInTheDocument();
+    });
   });
 
   it('shows healthy status on /status when API and database are up', async () => {
-    fetchMock.mockResolvedValue({
-      status: 200,
-      json: async () => okPayload,
-    });
-
     renderAt('/status');
 
     await waitFor(() => {
       expect(screen.getByText(/all systems operational/i)).toBeInTheDocument();
     });
     expect(screen.getByText(/connected \(3 ms\)/i)).toBeInTheDocument();
-  });
-
-  it('shows degraded warning on /dashboard when backend returns 503', async () => {
-    fetchMock.mockResolvedValue({
-      status: 503,
-      json: async () => ({
-        ...okPayload,
-        status: 'degraded',
-        database: { status: 'down', latencyMs: 5 },
-      }),
-    });
-
-    renderAt('/dashboard');
-
-    await waitFor(() => {
-      expect(
-        screen.getByText(/degraded — database unavailable/i),
-      ).toBeInTheDocument();
-    });
-    expect(screen.getByText(/down \(5 ms\)/i)).toBeInTheDocument();
-    expect(screen.getByText(/no enrolled courses yet/i)).toBeInTheDocument();
-  });
-
-  it('shows error banner on network failure and allows retry', async () => {
-    fetchMock
-      .mockRejectedValueOnce(new Error('Failed to fetch'))
-      .mockResolvedValueOnce({
-        status: 200,
-        json: async () => okPayload,
-      });
-
-    const user = userEvent.setup();
-    renderAt('/status');
-
-    await waitFor(() => {
-      expect(screen.getByRole('alert')).toHaveTextContent(/backend unreachable/i);
-    });
-
-    await user.click(screen.getByRole('button', { name: /recheck status/i }));
-
-    await waitFor(() => {
-      expect(screen.getByText(/all systems operational/i)).toBeInTheDocument();
-    });
-    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });

@@ -1,14 +1,17 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   Activity,
   Compass,
   LayoutDashboard,
+  LogOut,
   Map,
   Menu,
+  Shield,
   X,
 } from 'lucide-react';
-import { BrandMark, Button, ThemeToggle } from '../ui';
+import { useAuth } from '../../app/AuthContext';
+import { Badge, BrandMark, Button, ThemeToggle } from '../ui';
 import { cn } from '../../utils/cn';
 
 const NAV_ITEMS = [
@@ -21,6 +24,8 @@ const NAV_ITEMS = [
 export function AppShell({ children }: { children: ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const { user, logout } = useAuth();
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -36,6 +41,11 @@ export function AppShell({ children }: { children: ReactNode }) {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileMenuOpen]);
+
+  const handleLogout = async () => {
+    await logout();
+    navigate('/', { replace: true });
+  };
 
   return (
     <div className="flex min-h-screen flex-col bg-bg text-fg">
@@ -82,9 +92,47 @@ export function AppShell({ children }: { children: ReactNode }) {
                 {label}
               </NavLink>
             ))}
+            {user?.role === 'ADMIN' && (
+              <NavLink
+                to="/admin"
+                className={({ isActive }) =>
+                  cn(
+                    'inline-flex items-center gap-2 rounded-[var(--radius-control)] px-3 py-2 text-sm font-medium transition-colors',
+                    isActive
+                      ? 'bg-accent-soft text-nabha-navy dark:text-nabha-cyan'
+                      : 'text-fg-secondary hover:bg-surface-subtle hover:text-fg',
+                  )
+                }
+              >
+                <Shield className="h-4 w-4" aria-hidden="true" />
+                Admin
+              </NavLink>
+            )}
           </nav>
 
           <div className="flex items-center gap-2">
+            {user ? (
+              <div className="hidden items-center gap-2 md:flex">
+                <Badge variant={user.role === 'ADMIN' ? 'info' : 'neutral'}>
+                  {user.fullName}
+                </Badge>
+                <Button variant="ghost" size="sm" onClick={() => void handleLogout()}>
+                  <LogOut className="h-4 w-4" aria-hidden="true" />
+                  Sign out
+                </Button>
+              </div>
+            ) : (
+              <div className="hidden items-center gap-2 md:flex">
+                <NavLink to="/login" className="no-underline">
+                  <Button variant="ghost" size="sm">
+                    Sign in
+                  </Button>
+                </NavLink>
+                <NavLink to="/register" className="no-underline">
+                  <Button size="sm">Register</Button>
+                </NavLink>
+              </div>
+            )}
             <ThemeToggle />
             <Button
               variant="secondary"
@@ -131,6 +179,51 @@ export function AppShell({ children }: { children: ReactNode }) {
                   {label}
                 </NavLink>
               ))}
+              {user?.role === 'ADMIN' && (
+                <NavLink
+                  to="/admin"
+                  className={({ isActive }) =>
+                    cn(
+                      'inline-flex items-center gap-2.5 rounded-[var(--radius-control)] px-3 py-2.5 text-sm font-medium transition-colors',
+                      isActive
+                        ? 'bg-accent-soft text-nabha-navy dark:text-nabha-cyan'
+                        : 'text-fg-secondary hover:bg-surface-subtle hover:text-fg',
+                    )
+                  }
+                >
+                  <Shield className="h-4 w-4" aria-hidden="true" />
+                  Admin
+                </NavLink>
+              )}
+              <div className="mt-2 border-t border-border pt-2">
+                {user ? (
+                  <div className="flex items-center justify-between gap-2 px-2">
+                    <span className="text-sm font-medium text-fg">
+                      {user.fullName}
+                    </span>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => void handleLogout()}
+                    >
+                      Sign out
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="flex gap-2">
+                    <NavLink to="/login" className="flex-1 no-underline">
+                      <Button variant="secondary" size="sm" className="w-full">
+                        Sign in
+                      </Button>
+                    </NavLink>
+                    <NavLink to="/register" className="flex-1 no-underline">
+                      <Button size="sm" className="w-full">
+                        Register
+                      </Button>
+                    </NavLink>
+                  </div>
+                )}
+              </div>
             </div>
           </nav>
         )}
@@ -146,7 +239,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <strong className="font-semibold text-fg">
               Nabha Tech – Salesforce Academy
             </strong>{' '}
-            · V1.1 UI &amp; Design System
+            · V1.2 Authentication &amp; RBAC
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <NavLink

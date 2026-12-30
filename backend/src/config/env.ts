@@ -17,6 +17,13 @@ const envSchema = z.object({
       (val) => val.startsWith('postgresql://') || val.startsWith('postgres://'),
       'DATABASE_URL must be a PostgreSQL connection string',
     ),
+  JWT_ACCESS_SECRET: z
+    .string()
+    .min(32, 'JWT_ACCESS_SECRET must be at least 32 characters long'),
+  JWT_ACCESS_TTL: z.string().min(2).default('15m'),
+  REFRESH_TOKEN_TTL_DAYS: z.coerce.number().int().min(1).max(90).default(7),
+  PASSWORD_RESET_TTL_MINUTES: z.coerce.number().int().min(5).max(120).default(30),
+  AUTH_COOKIE_NAME: z.string().min(1).default('nabha_refresh_token'),
 });
 
 export type AppEnv = z.infer<typeof envSchema>;

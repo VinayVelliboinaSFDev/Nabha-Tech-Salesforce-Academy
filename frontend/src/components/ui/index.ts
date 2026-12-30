@@ -10,5 +10,6 @@ export {
   CardTitle,
 } from './Card';
 export { EmptyState, type EmptyStateProps } from './EmptyState';
+export { Input, type InputProps } from './Input';
 export { Skeleton } from './Skeleton';
 export { ThemeToggle } from './ThemeToggle';
