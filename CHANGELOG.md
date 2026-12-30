@@ -2,6 +2,11 @@
 
 All notable project changes are recorded here.
 
+## [2.4.11-batch13] - 2026-12-30 (Curriculum Batch 13 — Module 6 Security Part 1: 7/12)
+### Added
+- Authored **Curriculum Batch 13** (`backend/src/curriculum/lessons/batch13.ts`): 6 reviewed Module 6 Security lessons (`salesforce-security-model`, `profiles-permission-sets-groups`, `organization-wide-defaults-owd`, `role-hierarchy-access`, `sharing-rules-public-groups`, `manual-and-apex-managed-sharing`) and wired into `backend/prisma/seed.ts`.
+- Honest authored total: **68 / 120 lessons (56.7%)**.
+
 ## [2.4.10-batch12] - 2026-12-30 (Curriculum Batch 12 — Module 5 Complete: 12/12, HALFWAY!)
 ### Added
 - Authored **Curriculum Batch 12** (`backend/src/curriculum/lessons/batch12.ts`): final 5 Module 5 Flows lessons (`flow-fault-paths-error-handling`, `flow-security-execution-context`, `flow-testing-debugging`, `record-triggered-flow-vs-apex-trigger`, `end-to-end-automation-architecture`) and wired into `backend/prisma/seed.ts`.

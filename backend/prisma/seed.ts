@@ -18,6 +18,7 @@ import { BATCH_9_LESSONS } from '../src/curriculum/lessons/batch9';
 import { BATCH_10_LESSONS } from '../src/curriculum/lessons/batch10';
 import { BATCH_11_LESSONS } from '../src/curriculum/lessons/batch11';
 import { BATCH_12_LESSONS } from '../src/curriculum/lessons/batch12';
+import { BATCH_13_LESSONS } from '../src/curriculum/lessons/batch13';
 
 dotenv.config({ path: path.resolve(process.cwd(), '..', '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
@@ -635,6 +636,7 @@ public with sharing class CaseTriggerHandler {
     ...BATCH_10_LESSONS,
     ...BATCH_11_LESSONS,
     ...BATCH_12_LESSONS,
+    ...BATCH_13_LESSONS,
   ];
 
   // Explicit ordered placement across Courses & Modules for a clean learning path.
@@ -699,7 +701,13 @@ public with sharing class CaseTriggerHandler {
     'flow-testing-debugging': { moduleId: moduleFlows.id, sortOrder: 10 },
     'record-triggered-flow-vs-apex-trigger': { moduleId: moduleFlows.id, sortOrder: 11 },
     'end-to-end-automation-architecture': { moduleId: moduleFlows.id, sortOrder: 12 },
-    'crud-fls-record-sharing-layers': { moduleId: moduleSecurity.id, sortOrder: 1 },
+    'salesforce-security-model': { moduleId: moduleSecurity.id, sortOrder: 1 },
+    'profiles-permission-sets-groups': { moduleId: moduleSecurity.id, sortOrder: 2 },
+    'organization-wide-defaults-owd': { moduleId: moduleSecurity.id, sortOrder: 3 },
+    'role-hierarchy-access': { moduleId: moduleSecurity.id, sortOrder: 4 },
+    'sharing-rules-public-groups': { moduleId: moduleSecurity.id, sortOrder: 5 },
+    'manual-and-apex-managed-sharing': { moduleId: moduleSecurity.id, sortOrder: 6 },
+    'crud-fls-record-sharing-layers': { moduleId: moduleSecurity.id, sortOrder: 7 },
     'rest-oauth-integration-basics': { moduleId: moduleIntegrations.id, sortOrder: 1 },
   };
 
