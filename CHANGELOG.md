@@ -2,6 +2,11 @@
 
 All notable project changes are recorded here.
 
+## [2.5.1-render-fix] - 2026-12-30 (V2.5 Render Staging Prep)
+### Fixed
+- Updated `render.yaml` to use `npm ci --include=dev` on both backend and frontend services so `prisma`, `@nestjs/cli`, `typescript`, and `vite` install properly when `NODE_ENV=production` is set.
+- Updated `docs/DEPLOYMENT_CHECKLIST.md` to reflect completed V2.4 pre-deployment fixes and the 120-lesson seed step.
+
 ## [2.5.0-content-complete] - 2026-12-30 (Interview Question Bank 300/300 — Master Curriculum 100% COMPLETE!)
 ### Added
 - Authored **250 new unique Salesforce interview questions** across 5 modular files (`questions-apex-triggers.ts`, `questions-async-lwc.ts`, `questions-flows-security.ts`, `questions-integrations-data.ts`, `questions-arch-devops.ts`) and wired into `question-bank.ts` (**30 questions × 10 categories = 300 / 300+**).

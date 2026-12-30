@@ -14,7 +14,8 @@ services:
     name: nabha-academy-api-staging
     runtime: node
     plan: free
-    buildCommand: npm ci && npm run prisma:generate --workspace=backend && npm run build --workspace=backend
+    # --include=dev ensures prisma, @nestjs/cli, and typescript install even when NODE_ENV=production
+    buildCommand: npm ci --include=dev && npm run prisma:generate --workspace=backend && npm run build --workspace=backend
     # Running migrate deploy inside startCommand works on Render Free tier too
     # (preDeployCommand requires a paid Render Web Service plan).
     startCommand: cd backend && npx prisma migrate deploy && node dist/main.js
@@ -50,7 +51,7 @@ services:
   - type: web
     name: nabha-academy-web-staging
     runtime: static
-    buildCommand: npm ci && npm run build --workspace=frontend
+    buildCommand: npm ci --include=dev && npm run build --workspace=frontend
     staticPublishPath: frontend/dist
     envVars:
       - key: VITE_API_URL

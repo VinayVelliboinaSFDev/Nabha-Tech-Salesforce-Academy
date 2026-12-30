@@ -1,12 +1,12 @@
 # Render Staging Deployment Checklist — V2.4
 
-## Pre-Deployment (Code Fixes — Awaiting Approval)
-- [ ] Bind NestJS server to `0.0.0.0` in `backend/src/main.ts`
-- [ ] Add `trust proxy` (`1`) in `backend/src/main.ts`
-- [ ] Gate Swagger `/api/docs` behind `ENABLE_SWAGGER` and update API version metadata
-- [ ] Replace hardcoded `http://localhost:4000/api/docs` links in `AppShell.tsx` and `StatusPage.tsx`
-- [ ] Add `render.yaml` Blueprint (optional, makes staging reproducible)
-- [ ] Add `.github/workflows/ci.yml` (`typecheck`, `lint`, `test`, `build`)
+## Pre-Deployment (Code Fixes — Complete at V2.4)
+- [x] Bind NestJS server to `0.0.0.0` in `backend/src/main.ts`
+- [x] Add `trust proxy` (`1`) in `backend/src/main.ts`
+- [x] Gate Swagger `/api/docs` behind `ENABLE_SWAGGER` and update API version metadata
+- [x] Replace hardcoded `http://localhost:4000/api/docs` links in `AppShell.tsx` and `StatusPage.tsx`
+- [x] Add `render.yaml` Blueprint (with `npm ci --include=dev` and `migrate deploy` in `startCommand` for Free-tier support)
+- [x] Add `.github/workflows/ci.yml` (`typecheck`, `lint`, `test`, `build`)
 
 ## Render Provisioning (V2.5 — After Approval)
 - [ ] Create Render Managed PostgreSQL 17 database (staging)
@@ -22,5 +22,5 @@
 - [ ] Register → Login → Reload page → Silent `/auth/refresh` succeeds (cookie working!)
 - [ ] Student receives `403 Forbidden` on `/api/v1/admin/overview`
 - [ ] Quiz/challenge grading works and never leaks answers/hidden tests before submission
-- [ ] Optional: Run `prisma/seed.ts` once manually to load sample curriculum
-- [ ] Confirm automated backups are enabled on Render Postgres
+- [ ] Run `npm run prisma:seed --workspace=backend` once (against staging External Database URL locally, or via Render Shell) to load all **4 courses, 12 modules, 120 published lessons**
+- [ ] Confirm automated backups are enabled on Render Postgres (note: Free tier Postgres expires after 30 days)
