@@ -1,0 +1,41 @@
+import { fullLessonContentSchema, moduleOutlineSchema } from './curriculum.schema';
+import { BATCH_1_NEW_LESSONS } from './lessons/batch1';
+import { BATCH_2_LESSONS } from './lessons/batch2';
+import { CURRICULUM_OUTLINES } from './modules.outline';
+
+describe('V1.5 Curriculum Structure & Content Quality', () => {
+  it('defines all 10 curriculum modules with 120 planned lesson slots and unique slugs', () => {
+    expect(CURRICULUM_OUTLINES).toHaveLength(10);
+
+    const seenLessonSlugs = new Set<string>();
+    let totalPlanned = 0;
+
+    for (const outline of CURRICULUM_OUTLINES) {
+      const parsed = moduleOutlineSchema.safeParse(outline);
+      expect(parsed.success).toBe(true);
+      totalPlanned += outline.plannedLessons.length;
+      for (const lesson of outline.plannedLessons) {
+        expect(seenLessonSlugs.has(lesson.slug)).toBe(false);
+        seenLessonSlugs.add(lesson.slug);
+      }
+    }
+
+    expect(totalPlanned).toBe(120);
+  });
+
+  it('validates every authored Batch 1 & Batch 2 lesson against the mandatory structure and official references', () => {
+    const allLessons = [...BATCH_1_NEW_LESSONS, ...BATCH_2_LESSONS];
+    expect(allLessons.length).toBeGreaterThanOrEqual(6);
+
+    for (const lesson of allLessons) {
+      const parsed = fullLessonContentSchema.safeParse(lesson);
+      expect(parsed.success).toBe(true);
+      expect(lesson.reviewMeta.status).toBe('REVIEWED');
+      expect(lesson.reviewMeta.officialReferences.length).toBeGreaterThanOrEqual(1);
+      expect(lesson.knowledgeCheck.correctIndex).toBeGreaterThanOrEqual(0);
+      expect(lesson.knowledgeCheck.correctIndex).toBeLessThan(
+        lesson.knowledgeCheck.options.length,
+      );
+    }
+  });
+});

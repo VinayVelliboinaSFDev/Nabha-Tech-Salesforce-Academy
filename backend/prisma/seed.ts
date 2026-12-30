@@ -6,6 +6,8 @@ import {
   PrismaClient,
   PublishStatus,
 } from '@prisma/client';
+import { BATCH_1_NEW_LESSONS } from '../src/curriculum/lessons/batch1';
+import { BATCH_2_LESSONS } from '../src/curriculum/lessons/batch2';
 
 dotenv.config({ path: path.resolve(process.cwd(), '..', '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
@@ -412,7 +414,171 @@ public with sharing class CaseTriggerHandler {
     },
   });
 
-  console.log('Seed completed cleanly: 1 course, 2 modules, 4 lessons (2 public samples, 1 student-only, 1 draft).');
+  // V1.5 Batch 1: Core Architecture Path (Batch Apex, Security CRUD/FLS/Sharing, REST/OAuth)
+  const coreCourse = await prisma.course.upsert({
+    where: { slug: 'salesforce-architecture-core-path' },
+    update: {
+      title: 'Salesforce Core Architecture Path (V1.5 Batch 1)',
+      summary:
+        'Deep dives into Async Batch Apex, separated CRUD/FLS/Sharing security, and OAuth 2.0 REST integrations.',
+      description:
+        'Quality-reviewed lessons mapped to interactive 2D/3D simulations, governor-limit rules, interview Q&A, and hands-on exercises.',
+      level: DifficultyLevel.INTERMEDIATE,
+      estimatedHours: 6,
+      status: PublishStatus.PUBLISHED,
+      isPublicSample: true,
+      sortOrder: 2,
+    },
+    create: {
+      slug: 'salesforce-architecture-core-path',
+      title: 'Salesforce Core Architecture Path (V1.5 Batch 1)',
+      summary:
+        'Deep dives into Async Batch Apex, separated CRUD/FLS/Sharing security, and OAuth 2.0 REST integrations.',
+      description:
+        'Quality-reviewed lessons mapped to interactive 2D/3D simulations, governor-limit rules, interview Q&A, and hands-on exercises.',
+      level: DifficultyLevel.INTERMEDIATE,
+      estimatedHours: 6,
+      status: PublishStatus.PUBLISHED,
+      isPublicSample: true,
+      sortOrder: 2,
+    },
+  });
+
+  const coreModule = await prisma.module.upsert({
+    where: { courseId_slug: { courseId: coreCourse.id, slug: 'core-patterns-batch-1' } },
+    update: {
+      title: 'Core Patterns — Batch 1',
+      summary: 'Reviewed lessons across Async Apex, Security, and Integrations.',
+      status: PublishStatus.PUBLISHED,
+      sortOrder: 1,
+    },
+    create: {
+      courseId: coreCourse.id,
+      slug: 'core-patterns-batch-1',
+      title: 'Core Patterns — Batch 1',
+      summary: 'Reviewed lessons across Async Apex, Security, and Integrations.',
+      status: PublishStatus.PUBLISHED,
+      sortOrder: 1,
+    },
+  });
+
+  const ALL_CURRICULUM_LESSONS = [...BATCH_1_NEW_LESSONS, ...BATCH_2_LESSONS];
+  for (let idx = 0; idx < ALL_CURRICULUM_LESSONS.length; idx++) {
+    const item = ALL_CURRICULUM_LESSONS[idx];
+    const lessonRecord = await prisma.lesson.upsert({
+      where: { slug: item.slug },
+      update: {
+        moduleId: coreModule.id,
+        title: item.title,
+        summary: item.summary,
+        level: DifficultyLevel[item.level],
+        estimatedMinutes: item.estimatedMinutes,
+        status: PublishStatus.PUBLISHED,
+        isPublicSample: item.isPublicSample,
+        sortOrder: idx + 1,
+      },
+      create: {
+        moduleId: coreModule.id,
+        slug: item.slug,
+        title: item.title,
+        summary: item.summary,
+        level: DifficultyLevel[item.level],
+        estimatedMinutes: item.estimatedMinutes,
+        status: PublishStatus.PUBLISHED,
+        isPublicSample: item.isPublicSample,
+        sortOrder: idx + 1,
+      },
+    });
+
+    await prisma.lessonStep.deleteMany({ where: { lessonId: lessonRecord.id } });
+    await prisma.lessonStep.createMany({
+      data: item.executionSteps.map((step) => ({
+        lessonId: lessonRecord.id,
+        stepNumber: step.stepNumber,
+        title: step.title,
+        explanation: step.explanation,
+        highlight: step.highlight,
+      })),
+    });
+
+    await prisma.contentBlock.deleteMany({ where: { lessonId: lessonRecord.id } });
+    const blocks: Array<{
+      lessonId: string;
+      type: ContentBlockType;
+      title: string;
+      body: string;
+      codeLanguage?: string;
+      sortOrder: number;
+    }> = [
+      {
+        lessonId: lessonRecord.id,
+        type: ContentBlockType.OVERVIEW,
+        title: 'Concept in simple language',
+        body: `${item.conceptDefinition}\n\nWhy it is needed: ${item.whyNeeded}`,
+        sortOrder: 1,
+      },
+      {
+        lessonId: lessonRecord.id,
+        type: ContentBlockType.CALLOUT,
+        title: 'Real-world business use case',
+        body: `${item.businessUseCase}${item.simulationSceneId ? `\n\nInteractive 2D/3D Simulation ID: ${item.simulationSceneId} (open /simulations).` : ''}`,
+        sortOrder: 2,
+      },
+    ];
+
+    if (item.codeExample) {
+      blocks.push({
+        lessonId: lessonRecord.id,
+        type: ContentBlockType.CODE,
+        title: item.codeExample.title,
+        codeLanguage: item.codeExample.language,
+        body: item.codeExample.source,
+        sortOrder: 3,
+      });
+    }
+
+    blocks.push(
+      {
+        lessonId: lessonRecord.id,
+        type: ContentBlockType.TEXT,
+        title: 'Behind the scenes & Governor limits / Security',
+        body: `${item.behindTheScenes}\n\nLimits & Security: ${item.limitsAndSecurity}`,
+        sortOrder: 4,
+      },
+      {
+        lessonId: lessonRecord.id,
+        type: ContentBlockType.KEY_POINTS,
+        title: 'Common mistakes & production best practices',
+        body: [
+          ...item.commonMistakes.map((m) => `Mistake: ${m}`),
+          ...item.bestPractices.map((b) => `Best Practice: ${b}`),
+        ].join('\n'),
+        sortOrder: 5,
+      },
+      {
+        lessonId: lessonRecord.id,
+        type: ContentBlockType.INTERVIEW_QA,
+        title: 'Interview Questions',
+        body: item.interviewQuestions
+          .map((q) => `[${q.difficulty}] ${q.question}\nAnswer: ${q.answer}`)
+          .join('\n\n'),
+        sortOrder: 6,
+      },
+      {
+        lessonId: lessonRecord.id,
+        type: ContentBlockType.EXERCISE,
+        title: 'Hands-on exercise & Knowledge check',
+        body: `${item.handsOnExercise}\n\nKnowledge check: ${item.knowledgeCheck.question}\nExplanation: ${item.knowledgeCheck.explanation}`,
+        sortOrder: 7,
+      },
+    );
+
+    await prisma.contentBlock.createMany({ data: blocks });
+  }
+
+  console.log(
+    `Seed completed cleanly: 2 courses, 3 modules, ${4 + ALL_CURRICULUM_LESSONS.length} lessons.`,
+  );
 }
 
 seed()
