@@ -19,6 +19,14 @@ export function getApiBaseUrl(): string {
   return 'http://localhost:4000/api/v1';
 }
 
+export function getApiDocsUrl(): string {
+  const base = getApiBaseUrl();
+  if (base.startsWith('/')) {
+    return '/api/docs';
+  }
+  return base.replace(/\/api\/v1$/, '') + '/api/docs';
+}
+
 export async function fetchHealth(signal?: AbortSignal): Promise<{
   httpStatus: number;
   data: HealthResponse;

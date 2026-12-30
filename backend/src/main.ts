@@ -11,8 +11,10 @@ async function bootstrap(): Promise<void> {
   const env = getEnv();
   const app = await NestFactory.create(AppModule);
 
-  // Defensive security headers & framework fingerprint suppression (V2.3)
-  app.getHttpAdapter().getInstance().disable('x-powered-by');
+  // Defensive security headers & proxy/fingerprint config (V2.3 + V2.4)
+  const expressApp = app.getHttpAdapter().getInstance();
+  expressApp.set('trust proxy', 1);
+  expressApp.disable('x-powered-by');
   app.use((_req: unknown, res: { setHeader: (k: string, v: string) => void }, next: () => void) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('X-Frame-Options', 'DENY');
@@ -37,18 +39,24 @@ async function bootstrap(): Promise<void> {
   app.useGlobalFilters(new AllExceptionsFilter());
   app.enableShutdownHooks();
 
-  const swaggerConfig = new DocumentBuilder()
-    .setTitle('Nabha Tech – Salesforce Academy API')
-    .setDescription('REST API for Nabha Tech – Salesforce Academy (V1.2 Authentication)')
-    .setVersion('1.2.0')
-    .addBearerAuth()
-    .build();
-  const document = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup('api/docs', app, document);
+  const shouldEnableSwagger =
+    env.ENABLE_SWAGGER ?? env.NODE_ENV !== 'production';
+  if (shouldEnableSwagger) {
+    const swaggerConfig = new DocumentBuilder()
+      .setTitle('Nabha Tech – Salesforce Academy API')
+      .setDescription(
+        'REST API for Nabha Tech – Salesforce Academy (V1.0–V2.4)',
+      )
+      .setVersion('2.4.0')
+      .addBearerAuth()
+      .build();
+    const document = SwaggerModule.createDocument(app, swaggerConfig);
+    SwaggerModule.setup('api/docs', app, document);
+  }
 
-  await app.listen(env.PORT);
+  await app.listen(env.PORT, '0.0.0.0');
   Logger.log(
-    `Backend listening on http://localhost:${env.PORT}/api/v1 (docs: http://localhost:${env.PORT}/api/docs)`,
+    `Backend listening on http://0.0.0.0:${env.PORT}/api/v1${shouldEnableSwagger ? ` (docs: /api/docs)` : ' (docs disabled)'}`,
     'Bootstrap',
   );
 }

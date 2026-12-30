@@ -12,7 +12,7 @@ describe('HealthService', () => {
 
     expect(result.status).toBe('ok');
     expect(result.service).toBe('nabha-tech-salesforce-academy-api');
-    expect(result.version).toBe('1.0.0');
+    expect(result.version).toBe('2.4.0');
     expect(result.database).toEqual({ status: 'up', latencyMs: 3 });
     expect(typeof result.timestamp).toBe('string');
     expect(typeof result.uptimeSeconds).toBe('number');

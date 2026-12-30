@@ -12,7 +12,7 @@ export class HealthService {
     return {
       status: dbCheck.connected ? 'ok' : 'degraded',
       service: 'nabha-tech-salesforce-academy-api',
-      version: '1.0.0',
+      version: '2.4.0',
       environment: process.env.NODE_ENV ?? 'development',
       timestamp: new Date().toISOString(),
       uptimeSeconds: Number(process.uptime().toFixed(2)),

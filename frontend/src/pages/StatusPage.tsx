@@ -1,5 +1,6 @@
 import { ExternalLink } from 'lucide-react';
 import { HealthStatusCard } from '../components/HealthStatusCard';
+import { getApiDocsUrl } from '../services/health';
 import { Button, Card, CardContent } from '../components/ui';
 
 export function StatusPage() {
@@ -31,7 +32,7 @@ export function StatusPage() {
             </p>
           </div>
           <a
-            href="http://localhost:4000/api/docs"
+            href={getApiDocsUrl()}
             target="_blank"
             rel="noreferrer"
             className="no-underline"

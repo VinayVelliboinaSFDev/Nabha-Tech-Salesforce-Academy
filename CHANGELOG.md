@@ -2,6 +2,15 @@
 
 All notable project changes are recorded here.
 
+## [2.4.0] - 2026-12-30 (V2.4 Deployment Audit & Render Staging Prep)
+### Added
+- Render staging audit and architecture docs under `docs/` (`DEPLOYMENT_AUDIT.md`, `PRODUCTION_ENVIRONMENT.md`, `DEPLOYMENT_ARCHITECTURE.md`, `DEPLOYMENT_CHECKLIST.md`, `V2.4_IMPLEMENTATION_PLAN.md`) plus root audit docs.
+- `render.yaml` Blueprint (Render Static Site with `/api/v1/*` same-origin rewrite + `/*` SPA rewrite, NestJS Web Service, Managed PostgreSQL 17).
+- `.github/workflows/ci.yml` running `prisma generate`, `typecheck`, `lint`, `test`, and `build` on PRs & pushes to `main`.
+### Changed
+- Bound NestJS server to `0.0.0.0`, enabled `trust proxy` (`1`) for accurate client IPs behind Render, gated Swagger behind `ENABLE_SWAGGER`, and bumped reported API/health version to `2.4.0`.
+- Replaced hardcoded `http://localhost:4000/api/docs` links in `AppShell.tsx` and `StatusPage.tsx` with `getApiDocsUrl()`.
+
 ## [2.3.0] - 2026-12-30 (V2.3 Production Readiness)
 ### Added
 - Defensive HTTP security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) and `x-powered-by` suppression in `backend/src/main.ts`.

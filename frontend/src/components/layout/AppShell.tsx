@@ -20,6 +20,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../../app/AuthContext';
+import { getApiDocsUrl } from '../../services/health';
 import { Badge, BrandMark, Button, ThemeToggle } from '../ui';
 import { cn } from '../../utils/cn';
 
@@ -350,7 +351,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               System Status
             </NavLink>
             <a
-              href="http://localhost:4000/api/docs"
+              href={getApiDocsUrl()}
               target="_blank"
               rel="noreferrer"
               className="text-nabha-blue underline-offset-4 hover:underline dark:text-nabha-cyan"
