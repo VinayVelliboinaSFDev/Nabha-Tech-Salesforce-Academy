@@ -5,7 +5,7 @@ import { projectScenarioSchema } from './schema';
 describe('V1.6 Real-World Projects Catalogue', () => {
   it('validates all authored project scenarios against the mandatory blueprint schema', () => {
     expect(PLANNED_PROJECT_COUNT).toBe(30);
-    expect(REAL_WORLD_PROJECTS.length).toBeGreaterThanOrEqual(4);
+    expect(REAL_WORLD_PROJECTS.length).toBeGreaterThanOrEqual(10);
 
     const slugs = new Set<string>();
     for (const project of REAL_WORLD_PROJECTS) {

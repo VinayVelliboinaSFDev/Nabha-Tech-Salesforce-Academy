@@ -1,4 +1,5 @@
 import type { ProjectScenario } from './schema';
+import { PROJECTS_BATCH_2 } from './projectsBatch2';
 
 export const REAL_WORLD_PROJECTS: ReadonlyArray<ProjectScenario> = [
   {
@@ -228,6 +229,7 @@ private class CaseAssignmentTest {
       'How does `System.Finalizer` differ from a regular `try/catch` block?',
     ],
   },
+  ...PROJECTS_BATCH_2,
 ];
 
 export const PLANNED_PROJECT_COUNT = 30;

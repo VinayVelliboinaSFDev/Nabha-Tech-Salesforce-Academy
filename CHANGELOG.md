@@ -2,6 +2,11 @@
 
 All notable project changes are recorded here.
 
+## [2.4.15-projects-batch2] - 2026-12-30 (Real-World Projects Batch 2 — 10 / 30)
+### Added
+- Authored **Real-World Projects Batch 2** (`frontend/src/projects/projectsBatch2.ts`): 6 production-grade blueprints (`bulk-case-processing`, `erp-order-integration`, `case-escalation-sla-system`, `opportunity-approval-automation`, `account-team-access-automation`, `dynamic-lwc-data-table`).
+- Wired into `frontend/src/projects/data.ts` and validated via `projects.test.ts` (**10 / 30 projects, 33.3%**).
+
 ## [2.4.14-curriculum-120] - 2026-12-30 (Curriculum Batches 19–22 — ALL 10 Modules / 120 Lessons COMPLETE!)
 ### Added
 - Authored **Curriculum Batch 19 & Batch 20** (`backend/src/curriculum/lessons/batch19.ts`, `batch20.ts`): all 12 Module 9 Salesforce Architecture lessons (`salesforce-application-architecture`, `apex-design-patterns`, `trigger-framework-architecture`, `separation-of-concerns-modularity`, `governor-limits-architecture`, `transaction-boundaries-savepoints`, `multi-org-strategy-governance`, `integration-architecture-patterns`, `event-driven-architecture-cdc`, `scalability-performance-caching`, `technical-debt-refactoring`, `end-to-end-solution-design`).

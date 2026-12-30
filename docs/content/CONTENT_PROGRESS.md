@@ -10,7 +10,7 @@
 |---|---|---|---|---|
 | **Curriculum Modules** | 10 | 10 outlined *(all 120 lesson titles named; zero placeholders)* | 0 outline gaps | Complete |
 | **Curriculum Lessons** | 120 | **120** *(Batches 1–22; ALL 10 Modules COMPLETE!)* | **0** | **100.0%** |
-| **Real-World Projects** | 30 | **4** *(Batch 1 in `frontend/src/projects/data.ts`)* | **26** | **13.3%** |
+| **Real-World Projects** | 30 | **10** *(Batches 1–2 in `frontend/src/projects/`)* | **20** | **33.3%** |
 | **Interview Questions** | 300+ | **50** *(5 per category across all 10 domains)* | **250+** | **16.7%** |
 | **Standalone Quizzes** | — | **3** (`challenges.data.ts`) | Expand per batch | Active |
 | **Coding Challenges** | — | **2** (`challenges.data.ts`) | Expand per batch | Active |
@@ -33,5 +33,5 @@
 
 ## Audit Findings (Quality & Gaps)
 1. **All 120 / 120 Master Curriculum lessons are authored & schema-validated** (`curriculum.spec.ts` checks uniqueness across all 120 slugs, mandatory lesson structure, `REVIEWED` status, valid `knowledgeCheck.correctIndex`, and official Salesforce doc URLs).
-2. **Remaining Master Curriculum deliverables:** Real-World Projects (**4 / 30**, 26 remaining) and Interview Questions (**50 / 300+**, 250+ remaining).
+2. **Remaining Master Curriculum deliverables:** Real-World Projects (**10 / 30**, 20 remaining) and Interview Questions (**50 / 300+**, 250+ remaining).
 3. **Zero duplicates detected** in the 50 interview questions (`interviews.service.spec.ts` enforces uniqueness of IDs and lowercased prompts).
