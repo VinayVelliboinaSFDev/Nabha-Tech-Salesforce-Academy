@@ -19,7 +19,7 @@ export function ProjectsPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
           <p className="m-0 text-xs font-bold uppercase tracking-wider text-nabha-blue dark:text-nabha-cyan">
-            Real-World Projects · V1.6
+            Real-World Projects
           </p>
           <h1 className="m-0 text-2xl font-bold tracking-tight text-fg sm:text-3xl">
             Salesforce Project Scenarios

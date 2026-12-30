@@ -82,7 +82,7 @@ export function AssistantPage() {
           <div className="mb-2 flex flex-wrap items-center gap-2">
             <Badge variant="info">
               <Bot className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
-              V2.2 · AI Learning Assistant
+              AI Learning Assistant
             </Badge>
             <Badge variant="neutral">
               Provider: {config?.activeProvider ?? 'grounded-local'}

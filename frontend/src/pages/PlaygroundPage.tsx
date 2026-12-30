@@ -60,7 +60,7 @@ export function PlaygroundPage() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <p className="m-0 text-xs font-bold uppercase tracking-wider text-nabha-blue dark:text-nabha-cyan">
-            Apex Playground · V1.7
+            Apex Playground
           </p>
           <h1 className="m-0 text-2xl font-bold tracking-tight text-fg sm:text-3xl">
             Simulated Apex Sandbox
@@ -84,7 +84,8 @@ export function PlaygroundPage() {
         <code>Account</code>/<code>Contact</code>/<code>Case</code>), and mock
         DML (<code>insert</code>/<code>update</code>/<code>delete</code>). Never
         runs arbitrary code or host <code>eval()</code>. Live Developer Org
-        execution arrives separately in <strong>V1.8</strong>.
+        execution is available separately under{' '}
+        <strong>Org Integration</strong>.
       </Alert>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">

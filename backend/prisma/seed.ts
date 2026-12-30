@@ -8,6 +8,9 @@ import {
 } from '@prisma/client';
 import { BATCH_1_NEW_LESSONS } from '../src/curriculum/lessons/batch1';
 import { BATCH_2_LESSONS } from '../src/curriculum/lessons/batch2';
+import { BATCH_3_LESSONS } from '../src/curriculum/lessons/batch3';
+import { BATCH_4_LESSONS } from '../src/curriculum/lessons/batch4';
+import { BATCH_5_LESSONS } from '../src/curriculum/lessons/batch5';
 
 dotenv.config({ path: path.resolve(process.cwd(), '..', '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
@@ -18,26 +21,26 @@ async function seed() {
   const course = await prisma.course.upsert({
     where: { slug: 'salesforce-fundamentals-apex-essentials' },
     update: {
-      title: 'Salesforce Fundamentals & Apex Essentials',
+      title: 'Salesforce Fundamentals',
       summary:
-        'Understand multi-tenant architecture, core data modeling, and bulk-safe Apex triggers.',
+        'Complete Admin & Platform foundation covering org basics, data modeling, UI, security, reports, and Service Cloud.',
       description:
-        'A foundational course combining clear platform concepts, real-world business scenarios, governor-limit awareness, and clean Apex code examples.',
+        'A structured beginner learning path organized into ordered modules covering every core Salesforce Admin and platform concept.',
       level: DifficultyLevel.BEGINNER,
-      estimatedHours: 4,
+      estimatedHours: 6,
       status: PublishStatus.PUBLISHED,
       isPublicSample: true,
       sortOrder: 1,
     },
     create: {
       slug: 'salesforce-fundamentals-apex-essentials',
-      title: 'Salesforce Fundamentals & Apex Essentials',
+      title: 'Salesforce Fundamentals',
       summary:
-        'Understand multi-tenant architecture, core data modeling, and bulk-safe Apex triggers.',
+        'Complete Admin & Platform foundation covering org basics, data modeling, UI, security, reports, and Service Cloud.',
       description:
-        'A foundational course combining clear platform concepts, real-world business scenarios, governor-limit awareness, and clean Apex code examples.',
+        'A structured beginner learning path organized into ordered modules covering every core Salesforce Admin and platform concept.',
       level: DifficultyLevel.BEGINNER,
-      estimatedHours: 4,
+      estimatedHours: 6,
       status: PublishStatus.PUBLISHED,
       isPublicSample: true,
       sortOrder: 1,
@@ -47,36 +50,220 @@ async function seed() {
   const module1 = await prisma.module.upsert({
     where: { courseId_slug: { courseId: course.id, slug: 'platform-foundations' } },
     update: {
-      title: 'Platform Foundations',
-      summary: 'Multi-tenancy, metadata-driven architecture, and core data modeling.',
+      title: '1. Platform & Org Basics',
+      summary: 'Multi-tenant architecture, sandboxes, releases, and Salesforce Record IDs.',
       status: PublishStatus.PUBLISHED,
       sortOrder: 1,
     },
     create: {
       courseId: course.id,
       slug: 'platform-foundations',
-      title: 'Platform Foundations',
-      summary: 'Multi-tenancy, metadata-driven architecture, and core data modeling.',
+      title: '1. Platform & Org Basics',
+      summary: 'Multi-tenant architecture, sandboxes, releases, and Salesforce Record IDs.',
       status: PublishStatus.PUBLISHED,
       sortOrder: 1,
     },
   });
 
-  const module2 = await prisma.module.upsert({
-    where: { courseId_slug: { courseId: course.id, slug: 'apex-execution-essentials' } },
+  const module1DataUi = await prisma.module.upsert({
+    where: { courseId_slug: { courseId: course.id, slug: 'data-modeling-ui' } },
     update: {
-      title: 'Apex Execution Essentials',
-      summary: 'Bulk-safe triggers, transaction boundaries, and governor limits.',
+      title: '2. Data Modeling & UI',
+      summary: 'Objects, relationships, formulas, roll-ups, validation rules, and Lightning Pages.',
       status: PublishStatus.PUBLISHED,
       sortOrder: 2,
     },
     create: {
       courseId: course.id,
-      slug: 'apex-execution-essentials',
-      title: 'Apex Execution Essentials',
-      summary: 'Bulk-safe triggers, transaction boundaries, and governor limits.',
+      slug: 'data-modeling-ui',
+      title: '2. Data Modeling & UI',
+      summary: 'Objects, relationships, formulas, roll-ups, validation rules, and Lightning Pages.',
       status: PublishStatus.PUBLISHED,
       sortOrder: 2,
+    },
+  });
+
+  const module1Admin = await prisma.module.upsert({
+    where: { courseId_slug: { courseId: course.id, slug: 'admin-tools-service' } },
+    update: {
+      title: '3. Admin Tools, Security & Service',
+      summary: 'Permission Sets, reports, dashboards, Case management, AppExchange, and config vs. code.',
+      status: PublishStatus.PUBLISHED,
+      sortOrder: 3,
+    },
+    create: {
+      courseId: course.id,
+      slug: 'admin-tools-service',
+      title: '3. Admin Tools, Security & Service',
+      summary: 'Permission Sets, reports, dashboards, Case management, AppExchange, and config vs. code.',
+      status: PublishStatus.PUBLISHED,
+      sortOrder: 3,
+    },
+  });
+
+  const apexCourse = await prisma.course.upsert({
+    where: { slug: 'salesforce-architecture-core-path' },
+    update: {
+      title: 'Apex & Asynchronous Development',
+      summary:
+        'Master collections, SOQL/SOSL, DML, bulk-safe triggers, order of execution, Batch Apex, and Queueable jobs.',
+      description:
+        'Step-by-step developer path from core Apex fundamentals through production triggers and isolated asynchronous transactions.',
+      level: DifficultyLevel.INTERMEDIATE,
+      estimatedHours: 8,
+      status: PublishStatus.PUBLISHED,
+      isPublicSample: true,
+      sortOrder: 2,
+    },
+    create: {
+      slug: 'salesforce-architecture-core-path',
+      title: 'Apex & Asynchronous Development',
+      summary:
+        'Master collections, SOQL/SOSL, DML, bulk-safe triggers, order of execution, Batch Apex, and Queueable jobs.',
+      description:
+        'Step-by-step developer path from core Apex fundamentals through production triggers and isolated asynchronous transactions.',
+      level: DifficultyLevel.INTERMEDIATE,
+      estimatedHours: 8,
+      status: PublishStatus.PUBLISHED,
+      isPublicSample: true,
+      sortOrder: 2,
+    },
+  });
+
+  const module2 = await prisma.module.upsert({
+    where: { courseId_slug: { courseId: apexCourse.id, slug: 'core-apex-triggers' } },
+    update: {
+      title: '1. Core Apex & Triggers',
+      summary: 'Collections, SOQL, SOSL, partial-success DML, bulk-safe triggers, and Order of Execution.',
+      status: PublishStatus.PUBLISHED,
+      sortOrder: 1,
+    },
+    create: {
+      courseId: apexCourse.id,
+      slug: 'core-apex-triggers',
+      title: '1. Core Apex & Triggers',
+      summary: 'Collections, SOQL, SOSL, partial-success DML, bulk-safe triggers, and Order of Execution.',
+      status: PublishStatus.PUBLISHED,
+      sortOrder: 1,
+    },
+  });
+
+  const moduleAsyncApex = await prisma.module.upsert({
+    where: { courseId_slug: { courseId: apexCourse.id, slug: 'async-apex' } },
+    update: {
+      title: '2. Asynchronous Apex',
+      summary: 'Batch Apex isolated transactions, Queueable Apex, and resilient job chaining.',
+      status: PublishStatus.PUBLISHED,
+      sortOrder: 2,
+    },
+    create: {
+      courseId: apexCourse.id,
+      slug: 'async-apex',
+      title: '2. Asynchronous Apex',
+      summary: 'Batch Apex isolated transactions, Queueable Apex, and resilient job chaining.',
+      status: PublishStatus.PUBLISHED,
+      sortOrder: 2,
+    },
+  });
+
+  const platformCourse = await prisma.course.upsert({
+    where: { slug: 'ui-automation-security-integrations' },
+    update: {
+      title: 'UI, Automation, Security & Integrations',
+      summary:
+        'Build modern Lightning Web Components, Flows, layered security models, and OAuth 2.0 REST integrations.',
+      description:
+        'Cross-functional Salesforce engineering path covering frontend LWCs, declarative Flows, CRUD/FLS/Sharing, and external integrations.',
+      level: DifficultyLevel.INTERMEDIATE,
+      estimatedHours: 6,
+      status: PublishStatus.PUBLISHED,
+      isPublicSample: true,
+      sortOrder: 3,
+    },
+    create: {
+      slug: 'ui-automation-security-integrations',
+      title: 'UI, Automation, Security & Integrations',
+      summary:
+        'Build modern Lightning Web Components, Flows, layered security models, and OAuth 2.0 REST integrations.',
+      description:
+        'Cross-functional Salesforce engineering path covering frontend LWCs, declarative Flows, CRUD/FLS/Sharing, and external integrations.',
+      level: DifficultyLevel.INTERMEDIATE,
+      estimatedHours: 6,
+      status: PublishStatus.PUBLISHED,
+      isPublicSample: true,
+      sortOrder: 3,
+    },
+  });
+
+  const moduleLwc = await prisma.module.upsert({
+    where: { courseId_slug: { courseId: platformCourse.id, slug: 'lwc-development' } },
+    update: {
+      title: '1. Lightning Web Components',
+      summary: 'LWC lifecycle hooks, reactivity, and component architecture.',
+      status: PublishStatus.PUBLISHED,
+      sortOrder: 1,
+    },
+    create: {
+      courseId: platformCourse.id,
+      slug: 'lwc-development',
+      title: '1. Lightning Web Components',
+      summary: 'LWC lifecycle hooks, reactivity, and component architecture.',
+      status: PublishStatus.PUBLISHED,
+      sortOrder: 1,
+    },
+  });
+
+  const moduleFlows = await prisma.module.upsert({
+    where: { courseId_slug: { courseId: platformCourse.id, slug: 'flows-automation' } },
+    update: {
+      title: '2. Flows & Automation',
+      summary: 'Before-Save vs. After-Save Record-Triggered Flows and bulkification.',
+      status: PublishStatus.PUBLISHED,
+      sortOrder: 2,
+    },
+    create: {
+      courseId: platformCourse.id,
+      slug: 'flows-automation',
+      title: '2. Flows & Automation',
+      summary: 'Before-Save vs. After-Save Record-Triggered Flows and bulkification.',
+      status: PublishStatus.PUBLISHED,
+      sortOrder: 2,
+    },
+  });
+
+  const moduleSecurity = await prisma.module.upsert({
+    where: { courseId_slug: { courseId: platformCourse.id, slug: 'salesforce-security' } },
+    update: {
+      title: '3. Salesforce Security',
+      summary: 'Strictly separated CRUD, FLS, and Record-Level Sharing layers.',
+      status: PublishStatus.PUBLISHED,
+      sortOrder: 3,
+    },
+    create: {
+      courseId: platformCourse.id,
+      slug: 'salesforce-security',
+      title: '3. Salesforce Security',
+      summary: 'Strictly separated CRUD, FLS, and Record-Level Sharing layers.',
+      status: PublishStatus.PUBLISHED,
+      sortOrder: 3,
+    },
+  });
+
+  const moduleIntegrations = await prisma.module.upsert({
+    where: { courseId_slug: { courseId: platformCourse.id, slug: 'salesforce-integrations' } },
+    update: {
+      title: '4. Salesforce Integrations',
+      summary: 'REST APIs, OAuth 2.0 flows, and secure callout architecture.',
+      status: PublishStatus.PUBLISHED,
+      sortOrder: 4,
+    },
+    create: {
+      courseId: platformCourse.id,
+      slug: 'salesforce-integrations',
+      title: '4. Salesforce Integrations',
+      summary: 'REST APIs, OAuth 2.0 flows, and secure callout architecture.',
+      status: PublishStatus.PUBLISHED,
+      sortOrder: 4,
     },
   });
 
@@ -414,71 +601,76 @@ public with sharing class CaseTriggerHandler {
     },
   });
 
-  // V1.5 Batch 1: Core Architecture Path (Batch Apex, Security CRUD/FLS/Sharing, REST/OAuth)
-  const coreCourse = await prisma.course.upsert({
-    where: { slug: 'salesforce-architecture-core-path' },
-    update: {
-      title: 'Salesforce Core Architecture Path (V1.5 Batch 1)',
-      summary:
-        'Deep dives into Async Batch Apex, separated CRUD/FLS/Sharing security, and OAuth 2.0 REST integrations.',
-      description:
-        'Quality-reviewed lessons mapped to interactive 2D/3D simulations, governor-limit rules, interview Q&A, and hands-on exercises.',
-      level: DifficultyLevel.INTERMEDIATE,
-      estimatedHours: 6,
-      status: PublishStatus.PUBLISHED,
-      isPublicSample: true,
-      sortOrder: 2,
-    },
-    create: {
-      slug: 'salesforce-architecture-core-path',
-      title: 'Salesforce Core Architecture Path (V1.5 Batch 1)',
-      summary:
-        'Deep dives into Async Batch Apex, separated CRUD/FLS/Sharing security, and OAuth 2.0 REST integrations.',
-      description:
-        'Quality-reviewed lessons mapped to interactive 2D/3D simulations, governor-limit rules, interview Q&A, and hands-on exercises.',
-      level: DifficultyLevel.INTERMEDIATE,
-      estimatedHours: 6,
-      status: PublishStatus.PUBLISHED,
-      isPublicSample: true,
-      sortOrder: 2,
-    },
+  // Route existing inline lessons into their ordered course modules
+  await prisma.lesson.update({
+    where: { slug: 'standard-custom-objects-relationships' },
+    data: { moduleId: module1DataUi.id, sortOrder: 1 },
+  });
+  await prisma.lesson.update({
+    where: { slug: 'apex-triggers-bulkification-basics' },
+    data: { moduleId: module2.id, sortOrder: 5 },
+  });
+  await prisma.lesson.update({
+    where: { slug: 'draft-trigger-recursion-control' },
+    data: { moduleId: module2.id, sortOrder: 7 },
   });
 
-  const coreModule = await prisma.module.upsert({
-    where: { courseId_slug: { courseId: coreCourse.id, slug: 'core-patterns-batch-1' } },
-    update: {
-      title: 'Core Patterns — Batch 1',
-      summary: 'Reviewed lessons across Async Apex, Security, and Integrations.',
-      status: PublishStatus.PUBLISHED,
-      sortOrder: 1,
-    },
-    create: {
-      courseId: coreCourse.id,
-      slug: 'core-patterns-batch-1',
-      title: 'Core Patterns — Batch 1',
-      summary: 'Reviewed lessons across Async Apex, Security, and Integrations.',
-      status: PublishStatus.PUBLISHED,
-      sortOrder: 1,
-    },
-  });
+  const ALL_CURRICULUM_LESSONS = [
+    ...BATCH_1_NEW_LESSONS,
+    ...BATCH_2_LESSONS,
+    ...BATCH_3_LESSONS,
+    ...BATCH_4_LESSONS,
+    ...BATCH_5_LESSONS,
+  ];
 
-  const ALL_CURRICULUM_LESSONS = [...BATCH_1_NEW_LESSONS, ...BATCH_2_LESSONS];
+  // Explicit ordered placement across Courses & Modules for a clean learning path.
+  const lessonPlacement: Record<string, { moduleId: string; sortOrder: number }> = {
+    // Course 1 — Salesforce Fundamentals (Complete Admin Path: 12/12)
+    'sandboxes-release-cycles': { moduleId: module1.id, sortOrder: 2 },
+    'salesforce-record-ids': { moduleId: module1.id, sortOrder: 3 },
+    'fields-formulas-rollups': { moduleId: module1DataUi.id, sortOrder: 2 },
+    'validation-rules-duplicate-rules': { moduleId: module1DataUi.id, sortOrder: 3 },
+    'page-layouts-lightning-pages': { moduleId: module1DataUi.id, sortOrder: 4 },
+    'profiles-permission-sets-intro': { moduleId: module1Admin.id, sortOrder: 1 },
+    'reports-dashboards-basics': { moduleId: module1Admin.id, sortOrder: 2 },
+    'case-management-service-cloud': { moduleId: module1Admin.id, sortOrder: 3 },
+    'appexchange-managed-packages': { moduleId: module1Admin.id, sortOrder: 4 },
+    'declarative-vs-code-framework': { moduleId: module1Admin.id, sortOrder: 5 },
+    // Course 2 — Apex & Asynchronous Development
+    'apex-collections-lists-sets-maps': { moduleId: module2.id, sortOrder: 1 },
+    'soql-relationships-aggregates': { moduleId: module2.id, sortOrder: 2 },
+    'sosl-full-text-search': { moduleId: module2.id, sortOrder: 3 },
+    'dml-statements-vs-database-methods': { moduleId: module2.id, sortOrder: 4 },
+    'order-of-execution-deep-dive': { moduleId: module2.id, sortOrder: 6 },
+    'batch-apex-isolated-transactions': { moduleId: moduleAsyncApex.id, sortOrder: 1 },
+    'queueable-apex-chaining': { moduleId: moduleAsyncApex.id, sortOrder: 2 },
+    // Course 3 — UI, Automation, Security & Integrations
+    'lwc-lifecycle-hooks': { moduleId: moduleLwc.id, sortOrder: 1 },
+    'record-triggered-flow-before-vs-after': { moduleId: moduleFlows.id, sortOrder: 1 },
+    'crud-fls-record-sharing-layers': { moduleId: moduleSecurity.id, sortOrder: 1 },
+    'rest-oauth-integration-basics': { moduleId: moduleIntegrations.id, sortOrder: 1 },
+  };
+
   for (let idx = 0; idx < ALL_CURRICULUM_LESSONS.length; idx++) {
     const item = ALL_CURRICULUM_LESSONS[idx];
+    const target = lessonPlacement[item.slug] ?? {
+      moduleId: module2.id,
+      sortOrder: idx + 1,
+    };
     const lessonRecord = await prisma.lesson.upsert({
       where: { slug: item.slug },
       update: {
-        moduleId: coreModule.id,
+        moduleId: target.moduleId,
         title: item.title,
         summary: item.summary,
         level: DifficultyLevel[item.level],
         estimatedMinutes: item.estimatedMinutes,
         status: PublishStatus.PUBLISHED,
         isPublicSample: item.isPublicSample,
-        sortOrder: idx + 1,
+        sortOrder: target.sortOrder,
       },
       create: {
-        moduleId: coreModule.id,
+        moduleId: target.moduleId,
         slug: item.slug,
         title: item.title,
         summary: item.summary,
@@ -486,7 +678,7 @@ public with sharing class CaseTriggerHandler {
         estimatedMinutes: item.estimatedMinutes,
         status: PublishStatus.PUBLISHED,
         isPublicSample: item.isPublicSample,
-        sortOrder: idx + 1,
+        sortOrder: target.sortOrder,
       },
     });
 
@@ -576,8 +768,16 @@ public with sharing class CaseTriggerHandler {
     await prisma.contentBlock.createMany({ data: blocks });
   }
 
+  // Safely remove empty legacy modules left over after reorganizing lessons
+  await prisma.module.deleteMany({
+    where: {
+      slug: { in: ['apex-execution-essentials', 'core-patterns-batch-1'] },
+      lessons: { none: {} },
+    },
+  });
+
   console.log(
-    `Seed completed cleanly: 2 courses, 3 modules, ${4 + ALL_CURRICULUM_LESSONS.length} lessons.`,
+    `Seed completed cleanly: 3 courses, 9 ordered modules, ${4 + ALL_CURRICULUM_LESSONS.length} lessons.`,
   );
 }
 

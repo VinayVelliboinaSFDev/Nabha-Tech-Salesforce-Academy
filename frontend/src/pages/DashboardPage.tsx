@@ -52,7 +52,7 @@ export function DashboardPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="m-0 text-xs font-bold uppercase tracking-wider text-nabha-blue dark:text-nabha-cyan">
-            Dashboard · V1.3
+            Dashboard
           </p>
           <h1 className="m-0 mt-1 text-2xl font-bold tracking-tight text-fg sm:text-3xl">
             {user ? `Welcome, ${user.fullName}` : 'Workspace Dashboard'}

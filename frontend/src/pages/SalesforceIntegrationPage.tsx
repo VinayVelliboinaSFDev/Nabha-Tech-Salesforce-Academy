@@ -229,7 +229,7 @@ export function SalesforceIntegrationPage() {
           <div className="mb-2 flex flex-wrap items-center gap-2">
             <Badge variant="info">
               <Cloud className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
-              V1.8 · Live Salesforce Developer Org
+              Live Salesforce Developer Org
             </Badge>
             <Badge variant="warning">OAuth 2.0 + PKCE (S256)</Badge>
           </div>

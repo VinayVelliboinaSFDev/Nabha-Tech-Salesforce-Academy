@@ -16,19 +16,19 @@ const PILLARS = [
     icon: GitBranch,
     title: 'Animated Architecture Explorer',
     description:
-      'Step-by-step data-driven diagrams for order of execution, async Apex, Flows, security, and integrations (planned in V1.4).',
+      'Step-by-step data-driven diagrams for order of execution, async Apex, Flows, security, and integrations.',
   },
   {
     icon: Briefcase,
     title: 'Real-World Projects',
     description:
-      'Target of 30 realistic Salesforce implementation scenarios with architecture, failure handling, and deployment notes (planned in V1.6).',
+      'Target of 30 realistic Salesforce implementation scenarios with architecture, failure handling, and deployment notes.',
   },
   {
     icon: Code2,
     title: 'Apex Playground & Org Connect',
     description:
-      'Scoped Apex simulator for fast practice (V1.7) plus optional, server-secured Developer Org OAuth integration (V1.8).',
+      'Scoped Apex simulator for fast practice plus optional, server-secured Developer Org OAuth integration.',
   },
   {
     icon: ShieldCheck,
@@ -43,7 +43,7 @@ export function LandingPage() {
     <div className="mx-auto max-w-7xl space-y-16 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <section className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-7">
-          <Badge variant="info">V1.1 · UI &amp; Design System</Badge>
+          <Badge variant="info">Nabha Tech · Salesforce Academy</Badge>
           <h1 className="m-0 text-3xl font-extrabold leading-tight tracking-tight text-fg sm:text-5xl">
             Master Salesforce architecture{' '}
             <span className="text-nabha-blue dark:text-nabha-cyan">
@@ -185,7 +185,7 @@ export function LandingPage() {
               </svg>
               <p className="mt-3 mb-0 text-xs text-fg-muted">
                 Schematic preview only. Interactive diagrams and lessons arrive
-                in V1.3–V1.5.
+                inside the Academy.
               </p>
             </CardContent>
           </Card>
@@ -226,7 +226,7 @@ export function LandingPage() {
               10-Module Curriculum Outline
             </h2>
             <p className="m-0 text-sm text-fg-secondary">
-              Content authoring begins in V1.5. Below is the planned module
+              Explore the 10-module Salesforce engineering path. Below is the module
               structure from our product specification.
             </p>
           </div>

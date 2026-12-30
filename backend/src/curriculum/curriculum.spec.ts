@@ -3,6 +3,7 @@ import { BATCH_1_NEW_LESSONS } from './lessons/batch1';
 import { BATCH_2_LESSONS } from './lessons/batch2';
 import { BATCH_3_LESSONS } from './lessons/batch3';
 import { BATCH_4_LESSONS } from './lessons/batch4';
+import { BATCH_5_LESSONS } from './lessons/batch5';
 import { CURRICULUM_OUTLINES } from './modules.outline';
 
 describe('V1.5 Curriculum Structure & Content Quality', () => {
@@ -25,14 +26,15 @@ describe('V1.5 Curriculum Structure & Content Quality', () => {
     expect(totalPlanned).toBe(120);
   });
 
-  it('validates every authored Batch 1–4 lesson against the mandatory structure and official references', () => {
+  it('validates every authored Batch 1–5 lesson against the mandatory structure and official references', () => {
     const allLessons = [
       ...BATCH_1_NEW_LESSONS,
       ...BATCH_2_LESSONS,
       ...BATCH_3_LESSONS,
       ...BATCH_4_LESSONS,
+      ...BATCH_5_LESSONS,
     ];
-    expect(allLessons.length).toBe(16);
+    expect(allLessons.length).toBe(21);
 
     for (const lesson of allLessons) {
       const parsed = fullLessonContentSchema.safeParse(lesson);

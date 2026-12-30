@@ -20,7 +20,7 @@ export function DiagramsPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
           <p className="m-0 text-xs font-bold uppercase tracking-wider text-nabha-blue dark:text-nabha-cyan">
-            Interactive 2D Simulation &amp; Animation Engine · V1.4 (v2.0 Schema)
+            Interactive Simulations
           </p>
           <h1 className="m-0 text-2xl font-bold tracking-tight text-fg sm:text-3xl">
             Interactive 2D Simulations

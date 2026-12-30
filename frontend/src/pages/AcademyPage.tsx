@@ -57,7 +57,7 @@ export function AcademyPage() {
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
       <div className="space-y-1">
         <p className="m-0 text-xs font-bold uppercase tracking-wider text-nabha-blue dark:text-nabha-cyan">
-          Academy Catalogue · V1.3
+          Academy Courses
         </p>
         <h1 className="m-0 text-2xl font-bold tracking-tight text-fg sm:text-3xl">
           Salesforce Courses

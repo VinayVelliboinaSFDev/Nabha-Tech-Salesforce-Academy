@@ -168,7 +168,7 @@ export function ChallengesPage() {
           <div className="mb-2 flex flex-wrap items-center gap-2">
             <Badge variant="info">
               <Trophy className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
-              V2.0 · Challenges &amp; Analytics
+              Challenges &amp; Analytics
             </Badge>
             <Badge variant="success">
               <ShieldCheck className="mr-1 h-3.5 w-3.5" aria-hidden="true" />

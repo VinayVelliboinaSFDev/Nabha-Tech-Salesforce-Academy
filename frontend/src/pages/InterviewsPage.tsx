@@ -209,7 +209,7 @@ export function InterviewsPage() {
           <div className="mb-2 flex flex-wrap items-center gap-2">
             <Badge variant="info">
               <MessageSquareText className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
-              V1.9 · Interview Preparation
+              Interview Preparation
             </Badge>
             <Badge variant="neutral">
               {meta?.totalQuestions ?? 50} / {meta?.targetQuestions ?? 300}+ curated questions

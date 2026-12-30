@@ -2,6 +2,11 @@
 
 All notable project changes are recorded here.
 
+## [2.4.3-batch5] - 2026-12-30 (Curriculum Batch 5 — Module 2 Apex Part 1: 6/12)
+### Added
+- Authored **Curriculum Batch 5** (`backend/src/curriculum/lessons/batch5.ts`): 5 reviewed Module 2 Apex lessons (`apex-collections-lists-sets-maps`, `soql-relationships-aggregates`, `sosl-full-text-search`, `dml-statements-vs-database-methods`, `order-of-execution-deep-dive`).
+- Honest authored total: **24 / 120 lessons (20.0%)**.
+
 ## [2.4.2-batch4] - 2026-12-30 (Curriculum Batch 4 — Module 1 Complete: 12/12)
 ### Added
 - Authored **Curriculum Batch 4** (`backend/src/curriculum/lessons/batch4.ts`): final 5 Module 1 lessons (`reports-dashboards-basics`, `profiles-permission-sets-intro`, `case-management-service-cloud`, `appexchange-managed-packages`, `declarative-vs-code-framework`).
