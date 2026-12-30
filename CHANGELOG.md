@@ -2,6 +2,11 @@
 
 All notable project changes are recorded here.
 
+## [2.4.8-batch10] - 2026-12-30 (Curriculum Batch 10 — Module 4 Complete: 12/12)
+### Added
+- Authored **Curriculum Batch 10** (`backend/src/curriculum/lessons/batch10.ts`): final 5 Module 4 LWC lessons (`lwc-datatable-inline-edit`, `lwc-reusable-components-slots`, `lwc-error-handling-toasts`, `lwc-jest-testing`, `lwc-performance-accessibility`) and wired into `backend/prisma/seed.ts`.
+- **Module 4 (Lightning Web Components) is now 12 / 12 COMPLETE!** Honest authored total: **51 / 120 lessons (42.5%)**.
+
 ## [2.4.7-batch9] - 2026-12-30 (Curriculum Batch 9 — Module 4 LWC Part 1: 7/12)
 ### Added
 - Authored **Curriculum Batch 9** (`backend/src/curriculum/lessons/batch9.ts`): 6 reviewed Module 4 LWC lessons (`lwc-architecture-shadow-dom`, `lwc-reactivity-decorators`, `lwc-parent-child-events`, `lwc-lightning-message-service`, `lwc-lightning-data-service`, `lwc-calling-apex-cacheable`) and wired into `backend/prisma/seed.ts`.

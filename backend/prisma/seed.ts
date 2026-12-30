@@ -15,6 +15,7 @@ import { BATCH_6_LESSONS } from '../src/curriculum/lessons/batch6';
 import { BATCH_7_LESSONS } from '../src/curriculum/lessons/batch7';
 import { BATCH_8_LESSONS } from '../src/curriculum/lessons/batch8';
 import { BATCH_9_LESSONS } from '../src/curriculum/lessons/batch9';
+import { BATCH_10_LESSONS } from '../src/curriculum/lessons/batch10';
 
 dotenv.config({ path: path.resolve(process.cwd(), '..', '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
@@ -629,6 +630,7 @@ public with sharing class CaseTriggerHandler {
     ...BATCH_7_LESSONS,
     ...BATCH_8_LESSONS,
     ...BATCH_9_LESSONS,
+    ...BATCH_10_LESSONS,
   ];
 
   // Explicit ordered placement across Courses & Modules for a clean learning path.
@@ -676,6 +678,11 @@ public with sharing class CaseTriggerHandler {
     'lwc-lightning-message-service': { moduleId: moduleLwc.id, sortOrder: 5 },
     'lwc-lightning-data-service': { moduleId: moduleLwc.id, sortOrder: 6 },
     'lwc-calling-apex-cacheable': { moduleId: moduleLwc.id, sortOrder: 7 },
+    'lwc-datatable-inline-edit': { moduleId: moduleLwc.id, sortOrder: 8 },
+    'lwc-reusable-components-slots': { moduleId: moduleLwc.id, sortOrder: 9 },
+    'lwc-error-handling-toasts': { moduleId: moduleLwc.id, sortOrder: 10 },
+    'lwc-jest-testing': { moduleId: moduleLwc.id, sortOrder: 11 },
+    'lwc-performance-accessibility': { moduleId: moduleLwc.id, sortOrder: 12 },
     'record-triggered-flow-before-vs-after': { moduleId: moduleFlows.id, sortOrder: 1 },
     'crud-fls-record-sharing-layers': { moduleId: moduleSecurity.id, sortOrder: 1 },
     'rest-oauth-integration-basics': { moduleId: moduleIntegrations.id, sortOrder: 1 },
