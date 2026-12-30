@@ -334,7 +334,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <strong className="font-semibold text-fg">
               Nabha Tech – Salesforce Academy
             </strong>{' '}
-            · V2.2 AI Learning Assistant
+            · V2.3 Production Readiness
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <NavLink

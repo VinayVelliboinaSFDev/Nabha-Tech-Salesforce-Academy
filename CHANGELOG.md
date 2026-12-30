@@ -2,6 +2,14 @@
 
 All notable project changes are recorded here.
 
+## [2.3.0] - 2026-12-30 (V2.3 Production Readiness)
+### Added
+- Defensive HTTP security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) and `x-powered-by` suppression in `backend/src/main.ts`.
+- STRIDE threat model (`docs/threat-model.md`).
+- Deployment, migration, PostgreSQL backup/restore, observability, and rollback runbook (`docs/deployment-rollback.md`).
+- Honest evidence-based production readiness report (`docs/production-readiness-report.md`).
+- Verified zero `.env` / secret files tracked in Git and updated roadmap status.
+
 ## [2.2.0] - 2026-12-30 (V2.2 AI Learning Assistant)
 ### Added
 - Prisma model & migration (`20261230134800_ai_assistant`) for `AiUsageLog` (token/cost observability without persisting raw user prompts or code).

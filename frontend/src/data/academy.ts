@@ -37,6 +37,6 @@ export const DELIVERY_MILESTONES: ReadonlyArray<MilestoneItem> = [
   { version: 'V1.9', title: 'Interview Preparation', summary: 'Categorized question bank (50 / 300+ Batch 1) and mock interviews', status: 'completed' },
   { version: 'V2.0', title: 'Challenges & Analytics', summary: 'Server-graded quizzes, coding challenges, and learning insights', status: 'completed' },
   { version: 'V2.1', title: 'Admin CMS', summary: 'Content editor, diagram versioning, review and publish workflow', status: 'completed' },
-  { version: 'V2.2', title: 'AI Learning Assistant', summary: 'Context-aware lesson explanations with privacy and quota controls', status: 'current' },
-  { version: 'V2.3', title: 'Production Readiness', summary: 'Security review, load testing, accessibility audit, and deployment', status: 'planned' },
+  { version: 'V2.2', title: 'AI Learning Assistant', summary: 'Context-aware lesson explanations with privacy and quota controls', status: 'completed' },
+  { version: 'V2.3', title: 'Production Readiness', summary: 'Security review, load testing, accessibility audit, and deployment', status: 'current' },
 ];
