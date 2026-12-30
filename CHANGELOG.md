@@ -2,6 +2,11 @@
 
 All notable project changes are recorded here.
 
+## [2.4.7-batch9] - 2026-12-30 (Curriculum Batch 9 — Module 4 LWC Part 1: 7/12)
+### Added
+- Authored **Curriculum Batch 9** (`backend/src/curriculum/lessons/batch9.ts`): 6 reviewed Module 4 LWC lessons (`lwc-architecture-shadow-dom`, `lwc-reactivity-decorators`, `lwc-parent-child-events`, `lwc-lightning-message-service`, `lwc-lightning-data-service`, `lwc-calling-apex-cacheable`) and wired into `backend/prisma/seed.ts`.
+- Honest authored total: **46 / 120 lessons (38.3%)**.
+
 ## [2.4.6-batch8] - 2026-12-30 (Curriculum Batch 8 — Module 3 Complete: 12/12)
 ### Added
 - Authored **Curriculum Batch 8** (`backend/src/curriculum/lessons/batch8.ts`): final 5 Module 3 Async Apex lessons (`flex-queue-async-limits`, `callouts-from-async-apex`, `batch-error-logging-partial-success`, `testing-async-apex`, `async-design-anti-patterns`) and wired into `backend/prisma/seed.ts`.

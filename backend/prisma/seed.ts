@@ -14,6 +14,7 @@ import { BATCH_5_LESSONS } from '../src/curriculum/lessons/batch5';
 import { BATCH_6_LESSONS } from '../src/curriculum/lessons/batch6';
 import { BATCH_7_LESSONS } from '../src/curriculum/lessons/batch7';
 import { BATCH_8_LESSONS } from '../src/curriculum/lessons/batch8';
+import { BATCH_9_LESSONS } from '../src/curriculum/lessons/batch9';
 
 dotenv.config({ path: path.resolve(process.cwd(), '..', '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
@@ -627,6 +628,7 @@ public with sharing class CaseTriggerHandler {
     ...BATCH_6_LESSONS,
     ...BATCH_7_LESSONS,
     ...BATCH_8_LESSONS,
+    ...BATCH_9_LESSONS,
   ];
 
   // Explicit ordered placement across Courses & Modules for a clean learning path.
@@ -667,7 +669,13 @@ public with sharing class CaseTriggerHandler {
     'testing-async-apex': { moduleId: moduleAsyncApex.id, sortOrder: 11 },
     'async-design-anti-patterns': { moduleId: moduleAsyncApex.id, sortOrder: 12 },
     // Course 3 — UI, Automation, Security & Integrations
-    'lwc-lifecycle-hooks': { moduleId: moduleLwc.id, sortOrder: 1 },
+    'lwc-architecture-shadow-dom': { moduleId: moduleLwc.id, sortOrder: 1 },
+    'lwc-reactivity-decorators': { moduleId: moduleLwc.id, sortOrder: 2 },
+    'lwc-lifecycle-hooks': { moduleId: moduleLwc.id, sortOrder: 3 },
+    'lwc-parent-child-events': { moduleId: moduleLwc.id, sortOrder: 4 },
+    'lwc-lightning-message-service': { moduleId: moduleLwc.id, sortOrder: 5 },
+    'lwc-lightning-data-service': { moduleId: moduleLwc.id, sortOrder: 6 },
+    'lwc-calling-apex-cacheable': { moduleId: moduleLwc.id, sortOrder: 7 },
     'record-triggered-flow-before-vs-after': { moduleId: moduleFlows.id, sortOrder: 1 },
     'crud-fls-record-sharing-layers': { moduleId: moduleSecurity.id, sortOrder: 1 },
     'rest-oauth-integration-basics': { moduleId: moduleIntegrations.id, sortOrder: 1 },
