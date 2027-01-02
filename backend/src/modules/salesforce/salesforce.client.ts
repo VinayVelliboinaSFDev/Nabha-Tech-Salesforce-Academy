@@ -237,6 +237,76 @@ export class SalesforceClient {
     return { data, durationMs };
   }
 
+  async postJson<T = unknown>(params: {
+    instanceUrl: string;
+    path: string;
+    accessToken: string;
+    body: unknown;
+    timeoutMs: number;
+  }): Promise<SalesforceRestResult<T>> {
+    const safeInstanceUrl = validateSalesforceUrl(params.instanceUrl);
+    if (!params.path.startsWith('/services/data/')) {
+      throw new BadGatewayException('Disallowed Salesforce REST path.');
+    }
+
+    const startedAt = Date.now();
+    const response = await this.fetchWithTimeout(
+      `${safeInstanceUrl}${params.path}`,
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${params.accessToken}`,
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(params.body),
+      },
+      params.timeoutMs,
+    );
+    const durationMs = Date.now() - startedAt;
+
+    if (response.status === 401) {
+      throw new UnauthorizedException('SALESFORCE_SESSION_EXPIRED');
+    }
+
+    if (!response.ok) {
+      const text = await response.text().catch(() => '');
+      throw new BadGatewayException(
+        this.extractRestError(
+          text,
+          `Salesforce API returned status ${response.status}.`,
+        ),
+      );
+    }
+
+    const data = (await response.json()) as T;
+    return { data, durationMs };
+  }
+
+  async deletePath(params: {
+    instanceUrl: string;
+    path: string;
+    accessToken: string;
+    timeoutMs: number;
+  }): Promise<void> {
+    const safeInstanceUrl = validateSalesforceUrl(params.instanceUrl);
+    if (!params.path.startsWith('/services/data/')) {
+      return;
+    }
+    try {
+      await this.fetchWithTimeout(
+        `${safeInstanceUrl}${params.path}`,
+        {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${params.accessToken}` },
+        },
+        params.timeoutMs,
+      );
+    } catch {
+      // Best-effort cleanup of temporary Tooling MetadataContainers.
+    }
+  }
+
   private extractOAuthError(rawText: string, fallback: string): string {
     try {
       const parsed = JSON.parse(rawText) as { error_description?: string };

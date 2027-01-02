@@ -50,6 +50,19 @@ describe('SalesforceIntegrationPage', () => {
           json: async () => ({ message: 'Unauthenticated' }),
         };
       }
+      if (url.endsWith('/integrations/salesforce/guest/status')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            configured: false,
+            connected: false,
+            connection: null,
+            mode: 'guest',
+            sessionExpiresAt: null,
+          }),
+        };
+      }
       if (url.endsWith('/integrations/salesforce/config')) {
         return {
           ok: true,
@@ -82,5 +95,43 @@ describe('SalesforceIntegrationPage', () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/\/services\/data\/v62\.0\/limits/i)).toBeInTheDocument();
     expect(screen.getByText(/server setup required/i)).toBeInTheDocument();
+  });
+
+  it('shows Workbench-style direct Salesforce login and Sandbox selector when configured for guests', async () => {
+    fetchMock.mockImplementation(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.endsWith('/auth/refresh')) {
+        return { ok: false, status: 401, json: async () => ({ message: 'Unauthenticated' }) };
+      }
+      if (url.endsWith('/integrations/salesforce/config')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({ ...mockConfig, configured: true, missingEnvVars: [] }),
+        };
+      }
+      if (url.endsWith('/integrations/salesforce/guest/status')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            configured: true,
+            connected: false,
+            connection: null,
+            mode: 'guest',
+            sessionExpiresAt: null,
+          }),
+        };
+      }
+      return { ok: true, status: 200, json: async () => ({}) };
+    });
+
+    renderPage();
+
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: /login with salesforce/i })).toBeInTheDocument();
+    });
+    expect(screen.getByLabelText(/environment/i)).toBeInTheDocument();
+    expect(screen.getByText(/no nabha tech account required/i)).toBeInTheDocument();
   });
 });

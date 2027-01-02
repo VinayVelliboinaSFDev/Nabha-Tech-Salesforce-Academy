@@ -21,6 +21,7 @@ import {
   salesforceApi,
   type SalesforceAuditLogItem,
   type SalesforceConfig,
+  type SalesforceEnvironment,
   type SalesforceStatus,
   type SObjectDescribeResult,
   type SObjectSummary,
@@ -45,6 +46,8 @@ export function SalesforceIntegrationPage() {
   } | null>(null);
 
   const [activeTab, setActiveTab] = useState<ActiveOpTab>('limits');
+  const [environment, setEnvironment] =
+    useState<SalesforceEnvironment>('production');
   const [limitsResult, setLimitsResult] = useState<Record<string, unknown> | null>(null);
   const [sobjectsResult, setSobjectsResult] = useState<SObjectSummary[] | null>(null);
   const [describeTarget, setDescribeTarget] = useState('Account');
@@ -71,7 +74,8 @@ export function SalesforceIntegrationPage() {
         setStatus(st);
         setAuditLogs(logs.items);
       } else {
-        setStatus(null);
+        const guestStatus = await salesforceApi.getGuestStatus();
+        setStatus(guestStatus);
         setAuditLogs([]);
       }
     } catch (err) {
@@ -92,12 +96,16 @@ export function SalesforceIntegrationPage() {
   useEffect(() => {
     const callbackStatus = searchParams.get('status');
     const reason = searchParams.get('reason');
+    const mode = searchParams.get('mode');
     if (!callbackStatus) return;
 
     if (callbackStatus === 'connected') {
       setBanner({
         kind: 'success',
-        text: 'Salesforce Developer Org connected successfully. OAuth tokens are encrypted server-side and never sent to your browser.',
+        text:
+          mode === 'guest'
+            ? 'Salesforce Org connected via a temporary server-encrypted session (expires automatically in 2 hours). OAuth tokens are never sent to your browser.'
+            : 'Salesforce Developer Org connected successfully. OAuth tokens are encrypted server-side and never sent to your browser.',
       });
     } else if (callbackStatus === 'error') {
       setBanner({
@@ -109,11 +117,12 @@ export function SalesforceIntegrationPage() {
   }, [searchParams, setSearchParams]);
 
   const handleConnect = async () => {
-    if (!accessToken) return;
     setActionLoading(true);
     setBanner(null);
     try {
-      const res = await salesforceApi.connect(accessToken);
+      const res = accessToken
+        ? await salesforceApi.connect(accessToken)
+        : await salesforceApi.connectGuest(environment);
       window.location.assign(res.authorizationUrl);
     } catch (err) {
       setBanner({
@@ -125,11 +134,12 @@ export function SalesforceIntegrationPage() {
   };
 
   const handleDisconnect = async () => {
-    if (!accessToken) return;
     setActionLoading(true);
     setBanner(null);
     try {
-      const res = await salesforceApi.disconnect(accessToken);
+      const res = accessToken
+        ? await salesforceApi.disconnect(accessToken)
+        : await salesforceApi.disconnectGuest();
       setBanner({ kind: 'success', text: res.message });
       setLimitsResult(null);
       setSobjectsResult(null);
@@ -157,11 +167,12 @@ export function SalesforceIntegrationPage() {
   };
 
   const handleRunLimits = async () => {
-    if (!accessToken) return;
     setOpLoading(true);
     setOpError(null);
     try {
-      const data = await salesforceApi.getLimits(accessToken);
+      const data = accessToken
+        ? await salesforceApi.getLimits(accessToken)
+        : await salesforceApi.getGuestLimits();
       setLimitsResult(data);
       await refreshAuditLogs();
     } catch (err) {
@@ -172,11 +183,12 @@ export function SalesforceIntegrationPage() {
   };
 
   const handleListSObjects = async () => {
-    if (!accessToken) return;
     setOpLoading(true);
     setOpError(null);
     try {
-      const data = await salesforceApi.listSObjects(accessToken);
+      const data = accessToken
+        ? await salesforceApi.listSObjects(accessToken)
+        : await salesforceApi.listGuestSObjects();
       setSobjectsResult(data.sobjects);
       await refreshAuditLogs();
     } catch (err) {
@@ -187,14 +199,12 @@ export function SalesforceIntegrationPage() {
   };
 
   const handleDescribe = async () => {
-    if (!accessToken) return;
     setOpLoading(true);
     setOpError(null);
     try {
-      const data = await salesforceApi.describeSObject(
-        accessToken,
-        describeTarget,
-      );
+      const data = accessToken
+        ? await salesforceApi.describeSObject(accessToken, describeTarget)
+        : await salesforceApi.describeGuestSObject(describeTarget);
       setDescribeResult(data);
       await refreshAuditLogs();
     } catch (err) {
@@ -207,11 +217,12 @@ export function SalesforceIntegrationPage() {
   };
 
   const handleRunQuery = async () => {
-    if (!accessToken) return;
     setOpLoading(true);
     setOpError(null);
     try {
-      const data = await salesforceApi.runQuery(accessToken, soqlInput);
+      const data = accessToken
+        ? await salesforceApi.runQuery(accessToken, soqlInput)
+        : await salesforceApi.runGuestQuery(soqlInput);
       setQueryResult(data);
       await refreshAuditLogs();
     } catch (err) {
@@ -329,17 +340,7 @@ export function SalesforceIntegrationPage() {
                 )}
               </div>
 
-              {!user ? (
-                <div className="space-y-3 text-sm text-fg-secondary">
-                  <p className="m-0">
-                    Sign in to connect your Salesforce Developer Edition org and
-                    view your audit trail.
-                  </p>
-                  <Link to="/login" className="inline-block no-underline">
-                    <Button size="sm">Sign in to connect</Button>
-                  </Link>
-                </div>
-              ) : !config?.configured ? (
+              {!config?.configured ? (
                 <div className="space-y-3 text-sm text-fg-secondary">
                   <p className="m-0">
                     Salesforce OAuth is not configured on this backend yet. Add
@@ -353,11 +354,26 @@ export function SalesforceIntegrationPage() {
                   </ul>
                   <p className="m-0 text-xs text-fg-muted">
                     See <code>docs/salesforce-oauth-setup.md</code> for Connected
-                    App and External Client App setup steps.
+                    App and External Client App setup steps. Once configured,
+                    visitors can connect directly via Salesforce consent (like
+                    Workbench) without creating an account first.
                   </p>
                 </div>
               ) : status?.connected && status.connection ? (
                 <div className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge variant={status.mode === 'guest' ? 'warning' : 'info'}>
+                      {status.mode === 'guest'
+                        ? 'Temporary Session (Server-Encrypted)'
+                        : 'Saved to Your Account'}
+                    </Badge>
+                    {status.sessionExpiresAt && (
+                      <span className="text-xs text-fg-muted">
+                        Expires{' '}
+                        {new Date(status.sessionExpiresAt).toLocaleTimeString()}
+                      </span>
+                    )}
+                  </div>
                   <dl className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
                     <div>
                       <dt className="text-xs font-medium text-fg-muted">
@@ -399,7 +415,7 @@ export function SalesforceIntegrationPage() {
                       </Badge>
                     ))}
                   </div>
-                  <div className="flex items-center gap-2 pt-1">
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
                     <Button
                       variant="secondary"
                       size="sm"
@@ -413,28 +429,76 @@ export function SalesforceIntegrationPage() {
                       )}
                       Disconnect &amp; Revoke
                     </Button>
+                    {!user && (
+                      <Link to="/login" className="text-xs font-medium text-nabha-blue underline dark:text-nabha-cyan">
+                        Sign in to save connections &amp; audit trail
+                      </Link>
+                    )}
                   </div>
                 </div>
               ) : (
                 <div className="space-y-4 text-sm text-fg-secondary">
                   <p className="m-0">
-                    Connect a personal Developer Edition org. Authorization uses
-                    OAuth 2.0 Web Server Flow with PKCE (S256). Tokens are
-                    encrypted with AES-256-GCM on the server and never sent to
-                    the browser.
+                    Connect straight from Salesforce consent (just like
+                    Workbench or dataloader.io). OAuth 2.0 + PKCE tokens are
+                    encrypted with AES-256-GCM strictly on the server and never
+                    sent to your browser.
                   </p>
-                  <Button
-                    size="sm"
-                    onClick={() => void handleConnect()}
-                    disabled={actionLoading}
-                  >
-                    {actionLoading ? (
-                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                    ) : (
-                      <KeyRound className="h-4 w-4" aria-hidden="true" />
+                  {!user && (
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="sf-env-select"
+                        className="block text-xs font-medium text-fg"
+                      >
+                        Environment
+                      </label>
+                      <select
+                        id="sf-env-select"
+                        value={environment}
+                        onChange={(e) =>
+                          setEnvironment(
+                            e.target.value === 'sandbox'
+                              ? 'sandbox'
+                              : 'production',
+                          )
+                        }
+                        className="w-full rounded-[var(--radius-control)] border border-border bg-surface px-3 py-2 text-sm text-fg"
+                      >
+                        <option value="production">
+                          Production / Developer Edition (login.salesforce.com)
+                        </option>
+                        <option value="sandbox">
+                          Sandbox (test.salesforce.com)
+                        </option>
+                      </select>
+                      <p className="m-0 text-xs text-fg-muted">
+                        No Nabha Tech account required — uses a temporary
+                        2-hour HttpOnly server session.
+                      </p>
+                    </div>
+                  )}
+                  <div className="flex flex-wrap items-center gap-3">
+                    <Button
+                      size="sm"
+                      onClick={() => void handleConnect()}
+                      disabled={actionLoading}
+                    >
+                      {actionLoading ? (
+                        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      ) : (
+                        <KeyRound className="h-4 w-4" aria-hidden="true" />
+                      )}
+                      {user ? 'Connect Developer Org' : 'Login with Salesforce'}
+                    </Button>
+                    {!user && (
+                      <Link
+                        to="/login"
+                        className="text-xs font-medium text-fg-secondary underline hover:text-fg"
+                      >
+                        Or sign in to your account
+                      </Link>
                     )}
-                    Connect Developer Org
-                  </Button>
+                  </div>
                 </div>
               )}
             </Card>
@@ -488,8 +552,8 @@ export function SalesforceIntegrationPage() {
             </Card>
           </div>
 
-          {/* Approved Read-Only Operations Runner */}
-          {user && status?.connected && (
+          {/* Approved Read-Only Operations Runner (Account or Guest session) */}
+          {status?.connected && (
             <Card className="space-y-4 p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="flex items-center gap-2 text-lg font-semibold text-fg">

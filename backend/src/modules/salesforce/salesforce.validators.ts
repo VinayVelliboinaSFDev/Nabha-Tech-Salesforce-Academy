@@ -35,6 +35,53 @@ const FORBIDDEN_SOQL_PATTERNS: ReadonlyArray<{ pattern: RegExp; reason: string }
 
 export const MAX_SOQL_QUERY_LENGTH = 1000;
 export const DEFAULT_SOQL_LIMIT = 50;
+export const MAX_APEX_SOURCE_LENGTH = 100_000;
+export const MAX_ANON_APEX_LENGTH = 20_000;
+
+const SALESFORCE_ID_PATTERN = /^[A-Za-z0-9]{15}(?:[A-Za-z0-9]{3})?$/;
+const APEX_CLASS_NAME_PATTERN = /^[A-Za-z][A-Za-z0-9_]{0,39}$/;
+
+export function validateSalesforceRecordId(id: string): string {
+  const trimmed = id.trim();
+  if (!SALESFORCE_ID_PATTERN.test(trimmed)) {
+    throw new BadRequestException('Invalid Salesforce record ID format.');
+  }
+  return trimmed;
+}
+
+export function validateApexClassName(name: string): string {
+  const trimmed = name.trim();
+  if (!APEX_CLASS_NAME_PATTERN.test(trimmed)) {
+    throw new BadRequestException(
+      'Invalid Apex class name. Start with a letter and use up to 40 letters, numbers, or underscores.',
+    );
+  }
+  return trimmed;
+}
+
+export function validateApexSource(body: string): string {
+  if (typeof body !== 'string' || body.trim().length === 0) {
+    throw new BadRequestException('Apex class body cannot be empty.');
+  }
+  if (body.length > MAX_APEX_SOURCE_LENGTH) {
+    throw new BadRequestException(
+      `Apex class body exceeds the ${MAX_APEX_SOURCE_LENGTH} character limit.`,
+    );
+  }
+  return body;
+}
+
+export function validateAnonymousApex(code: string): string {
+  if (typeof code !== 'string' || code.trim().length === 0) {
+    throw new BadRequestException('Anonymous Apex code cannot be empty.');
+  }
+  if (code.length > MAX_ANON_APEX_LENGTH) {
+    throw new BadRequestException(
+      `Anonymous Apex exceeds the ${MAX_ANON_APEX_LENGTH} character limit.`,
+    );
+  }
+  return code;
+}
 
 export function parseAndValidateScopes(rawScopes: string): string[] {
   const requested = rawScopes

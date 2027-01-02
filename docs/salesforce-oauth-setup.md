@@ -3,6 +3,10 @@
 This guide walks through configuring a **Connected App** or **External Client App** in a Salesforce Developer Edition org for Nabha Tech – Salesforce Academy.
 
 > **Security notice:** OAuth tokens are encrypted server-side with AES-256-GCM and are never sent to the browser. Only approved read-only REST operations are exposed. Ordinary Salesforce REST APIs do **not** execute arbitrary Apex source.
+>
+> **Two connection modes:**
+> - **Direct / Guest ("Login with Salesforce")** — Workbench/dataloader.io-style: no Nabha Tech account required. Uses a temporary 2-hour server-encrypted session keyed by an `HttpOnly` cookie (`nabha_sf_session`) and supports both Production/Developer (`login.salesforce.com`) and Sandbox (`test.salesforce.com`).
+> - **Account mode** — Signed-in students persist their encrypted connection and audit trail in PostgreSQL.
 
 ## Official Salesforce references
 - [OAuth 2.0 Web Server Flow](https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_web_server_flow.htm)
