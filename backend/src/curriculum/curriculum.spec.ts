@@ -1,84 +1,85 @@
-import { fullLessonContentSchema, moduleOutlineSchema } from './curriculum.schema';
-import { BATCH_1_NEW_LESSONS } from './lessons/batch1';
-import { BATCH_2_LESSONS } from './lessons/batch2';
-import { BATCH_3_LESSONS } from './lessons/batch3';
-import { BATCH_4_LESSONS } from './lessons/batch4';
-import { BATCH_5_LESSONS } from './lessons/batch5';
-import { BATCH_6_LESSONS } from './lessons/batch6';
-import { BATCH_7_LESSONS } from './lessons/batch7';
-import { BATCH_8_LESSONS } from './lessons/batch8';
-import { BATCH_9_LESSONS } from './lessons/batch9';
-import { BATCH_10_LESSONS } from './lessons/batch10';
-import { BATCH_11_LESSONS } from './lessons/batch11';
-import { BATCH_12_LESSONS } from './lessons/batch12';
-import { BATCH_13_LESSONS } from './lessons/batch13';
-import { BATCH_14_LESSONS } from './lessons/batch14';
-import { BATCH_15_LESSONS } from './lessons/batch15';
-import { BATCH_16_LESSONS } from './lessons/batch16';
-import { BATCH_17_LESSONS } from './lessons/batch17';
-import { BATCH_18_LESSONS } from './lessons/batch18';
-import { BATCH_19_LESSONS } from './lessons/batch19';
-import { BATCH_20_LESSONS } from './lessons/batch20';
-import { BATCH_21_LESSONS } from './lessons/batch21';
-import { BATCH_22_LESSONS } from './lessons/batch22';
-import { CURRICULUM_OUTLINES } from './modules.outline';
+import { ACADEMY_TRACKS, computeEstimatedHours } from './tracks';
 
-describe('V1.5 Curriculum Structure & Content Quality', () => {
-  it('defines all 10 curriculum modules with 120 planned lesson slots and unique slugs', () => {
-    expect(CURRICULUM_OUTLINES).toHaveLength(10);
+describe('Approved 3-Course Academy Catalog & Formatting', () => {
+  it('defines strictly 3 published courses, 13 modules, and 51 unique lessons', () => {
+    expect(ACADEMY_TRACKS).toHaveLength(3);
+    expect(ACADEMY_TRACKS.map((c) => c.title)).toEqual([
+      'Salesforce Fundamentals',
+      'Core Apex',
+      'Advanced Apex',
+    ]);
 
-    const seenLessonSlugs = new Set<string>();
-    let totalPlanned = 0;
+    const [fundamentals, coreApex, advancedApex] = ACADEMY_TRACKS;
+    expect(fundamentals.modules).toHaveLength(3);
+    expect(
+      fundamentals.modules.reduce((sum, m) => sum + m.lessons.length, 0),
+    ).toBe(10);
 
-    for (const outline of CURRICULUM_OUTLINES) {
-      const parsed = moduleOutlineSchema.safeParse(outline);
-      expect(parsed.success).toBe(true);
-      totalPlanned += outline.plannedLessons.length;
-      for (const lesson of outline.plannedLessons) {
-        expect(seenLessonSlugs.has(lesson.slug)).toBe(false);
-        seenLessonSlugs.add(lesson.slug);
+    expect(coreApex.modules).toHaveLength(7);
+    expect(
+      coreApex.modules.reduce((sum, m) => sum + m.lessons.length, 0),
+    ).toBe(30);
+
+    expect(advancedApex.modules).toHaveLength(3);
+    expect(
+      advancedApex.modules.reduce((sum, m) => sum + m.lessons.length, 0),
+    ).toBe(11);
+
+    // Module 2 of Fundamentals is renamed to "2. Data Modeling"
+    expect(fundamentals.modules[1].title).toBe('2. Data Modeling');
+
+    // Verify computed estimatedHours stays positive and consistent
+    for (const course of ACADEMY_TRACKS) {
+      expect(computeEstimatedHours(course)).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it('enforces clean lesson template, unique slugs, concrete exercises, and zero level tags', () => {
+    const seenSlugs = new Set<string>();
+    const forbiddenPrefix = /\[(BASIC|BEGINNER|INTERMEDIATE|ADVANCED)\]/i;
+
+    for (const course of ACADEMY_TRACKS) {
+      for (const mod of course.modules) {
+        for (const lesson of mod.lessons) {
+          expect(seenSlugs.has(lesson.slug)).toBe(false);
+          seenSlugs.add(lesson.slug);
+
+          expect(lesson.definition.length).toBeGreaterThanOrEqual(40);
+          expect(lesson.simpleConcept.length).toBeGreaterThanOrEqual(40);
+          expect(lesson.businessUseCase.length).toBeGreaterThanOrEqual(30);
+          expect(lesson.officialReferences.length).toBeGreaterThanOrEqual(1);
+          expect(lesson.interviewQuestions.length).toBeGreaterThanOrEqual(2);
+
+          // Every Hands-on exercise must present one concrete business requirement
+          expect(lesson.handsOnExercise.toLowerCase()).toContain(
+            'business requirement:',
+          );
+
+          // Zero [BASIC]/[INTERMEDIATE]/[ADVANCED] tags inside interview Q&A
+          for (const qa of lesson.interviewQuestions) {
+            expect(forbiddenPrefix.test(qa.question)).toBe(false);
+            expect(forbiddenPrefix.test(qa.answer)).toBe(false);
+          }
+
+          // Fundamentals cleanup verification
+          if (course.title === 'Salesforce Fundamentals') {
+            const combined = [
+              lesson.title,
+              lesson.summary,
+              lesson.definition,
+              lesson.simpleConcept,
+              lesson.businessUseCase,
+              lesson.handsOnExercise,
+            ]
+              .join(' ')
+              .toLowerCase();
+            expect(combined).not.toContain('declarative vs programmatic');
+            expect(combined).not.toContain('appexchange');
+          }
+        }
       }
     }
 
-    expect(totalPlanned).toBe(120);
-  });
-
-  it('validates every authored Batch 1–22 lesson (all 120 curriculum lessons) against the mandatory structure and official references', () => {
-    const allLessons = [
-      ...BATCH_1_NEW_LESSONS,
-      ...BATCH_2_LESSONS,
-      ...BATCH_3_LESSONS,
-      ...BATCH_4_LESSONS,
-      ...BATCH_5_LESSONS,
-      ...BATCH_6_LESSONS,
-      ...BATCH_7_LESSONS,
-      ...BATCH_8_LESSONS,
-      ...BATCH_9_LESSONS,
-      ...BATCH_10_LESSONS,
-      ...BATCH_11_LESSONS,
-      ...BATCH_12_LESSONS,
-      ...BATCH_13_LESSONS,
-      ...BATCH_14_LESSONS,
-      ...BATCH_15_LESSONS,
-      ...BATCH_16_LESSONS,
-      ...BATCH_17_LESSONS,
-      ...BATCH_18_LESSONS,
-      ...BATCH_19_LESSONS,
-      ...BATCH_20_LESSONS,
-      ...BATCH_21_LESSONS,
-      ...BATCH_22_LESSONS,
-    ];
-    expect(allLessons.length).toBe(117);
-
-    for (const lesson of allLessons) {
-      const parsed = fullLessonContentSchema.safeParse(lesson);
-      expect(parsed.success).toBe(true);
-      expect(lesson.reviewMeta.status).toBe('REVIEWED');
-      expect(lesson.reviewMeta.officialReferences.length).toBeGreaterThanOrEqual(1);
-      expect(lesson.knowledgeCheck.correctIndex).toBeGreaterThanOrEqual(0);
-      expect(lesson.knowledgeCheck.correctIndex).toBeLessThan(
-        lesson.knowledgeCheck.options.length,
-      );
-    }
+    expect(seenSlugs.size).toBe(51);
   });
 });

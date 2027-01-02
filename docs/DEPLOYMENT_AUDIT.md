@@ -1,9 +1,9 @@
 # V2.4 Deployment Audit — Render Staging Target
 
-**Project:** Nabha Tech – Salesforce Academy (`v2.3.0`)
+**Project:** Nabha Tech – Salesforce Academy (`v2.4.0+`, 3-course catalog)
 **Target Platform:** Render (Static Site + Web Service + Managed PostgreSQL)
 **Environment:** **STAGING** (no custom domain yet — `*.onrender.com`)
-**Status:** Audit complete — **No deployment performed; awaiting review & approval.**
+**Status:** Pre-deployment code fixes complete (V2.4) — deployment paused until domain & hosting are purchased.
 
 ---
 

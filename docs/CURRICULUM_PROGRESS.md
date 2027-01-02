@@ -1,33 +1,16 @@
-# Curriculum Progress (V1.5)
+# Curriculum Progress (Approved 3-Course Catalog)
 
-Honest status tracking toward the **120-lesson target** (10 modules × 12 planned lessons). Zero placeholder or filler lessons are counted as authored.
+Honest status tracking for the **3-course, 13-module, 51-lesson** approved academy catalog (`backend/src/curriculum/tracks/`).
 
-| # | Module | Authored | Planned Total | Status |
-|---|---|---|---|---|
-| 01 | Salesforce Fundamentals | 2 | 12 | In progress (Batch 1) |
-| 02 | Apex Development | 1 | 12 | In progress (Batch 1) |
-| 03 | Async Apex | 2 | 12 | In progress (Batches 1–2) |
-| 04 | Lightning Web Components | 1 | 12 | In progress (Batch 2) |
-| 05 | Salesforce Flows & Automation | 1 | 12 | In progress (Batch 2) |
-| 06 | Salesforce Security | 1 | 12 | In progress (Batch 1) |
-| 07 | Salesforce Integrations | 1 | 12 | In progress (Batch 1) |
-| 08 | Data Management & Large Data Volumes | 0 | 12 | Outline defined |
-| 09 | Salesforce Architecture | 0 | 12 | Outline defined |
-| 10 | Salesforce DevOps & Advanced Salesforce | 0 | 12 | Outline defined |
-| **Total** | **10 Modules** | **9 / 120** | **120** | **7.5% complete (honest count)** |
+| Course | Modules | Authored Lessons | Status |
+|---|---|---|---|
+| **Salesforce Fundamentals** | 3 | **10** *(3 Platform & Org Basics, 4 Data Modeling, 3 Admin Tools, Security & Service)* | `COMPLETE` |
+| **Core Apex** | 7 | **30** *(Orientation 3, Fundamentals 4, OOP 5, DB & Errors 6, Triggers 5, Security/Config 3, Testing/Deploy 4)* | `COMPLETE` |
+| **Advanced Apex** | 3 | **11** *(Advanced OOP 1, Async Apex 6, Integration & Frontend 4)* | `COMPLETE` |
+| **Total** | **13 Modules** | **51 / 51** | **100% authored & seeded** |
 
-## Authored Lessons (seeded in PostgreSQL)
-### Batch 1
-1. `multi-tenant-architecture-basics` (Module 1, Public Sample)
-2. `standard-custom-objects-relationships` (Module 1, Student-only)
-3. `apex-triggers-bulkification-basics` (Module 2, Public Sample)
-4. `batch-apex-isolated-transactions` (Module 3, Public Sample)
-5. `crud-fls-record-sharing-layers` (Module 6, Public Sample)
-6. `rest-oauth-integration-basics` (Module 7, Student-only)
+*(Plus 1 unpublished `DRAFT` test lesson `draft-trigger-recursion-control` placed at `sortOrder: 99` inside Core Apex Module 5 for access-control testing.)*
 
-### Batch 2
-7. `queueable-apex-chaining` (Module 3, Public Sample)
-8. `lwc-lifecycle-hooks` (Module 4, Student-only)
-9. `record-triggered-flow-before-vs-after` (Module 5, Public Sample)
-
-*(Plus 1 unpublished `DRAFT` lesson `draft-trigger-recursion-control` retained for access-control testing.)*
+## Additional Content Inventories
+- **Real-World Projects:** **30 / 30** authored (`frontend/src/projects/`)
+- **Interview Question Bank:** **300 / 300+** unique questions (`backend/src/modules/interviews/`, 30 per category × 10 domains)

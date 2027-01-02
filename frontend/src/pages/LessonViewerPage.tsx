@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -30,6 +30,39 @@ import {
   Skeleton,
 } from '../components/ui';
 import { cn } from '../utils/cn';
+
+/**
+ * Safely renders inline `**bold**` and `` `code` `` markdown markers
+ * into React nodes without dangerouslySetInnerHTML.
+ */
+function renderInlineMarkdown(text: string): ReactNode[] {
+  const cleaned = text.replace(
+    /^\s*\[(BASIC|BEGINNER|INTERMEDIATE|ADVANCED)\]\s*/gim,
+    '',
+  );
+  const pattern = /(\*\*[^*]+\*\*|`[^`]+`)/g;
+  const parts = cleaned.split(pattern);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={idx} className="font-semibold text-fg">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+      return (
+        <code
+          key={idx}
+          className="rounded bg-surface-subtle px-1 py-0.5 font-mono text-[0.9em] text-fg"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return <Fragment key={idx}>{part}</Fragment>;
+  });
+}
 
 function CodeBlock({
   title,
@@ -321,40 +354,9 @@ export function LessonViewerPage() {
               {lesson.title}
             </h1>
             <p className="m-0 text-sm leading-relaxed text-fg-secondary sm:text-base">
-              {lesson.summary}
+              {renderInlineMarkdown(lesson.summary)}
             </p>
           </header>
-
-          {lesson.steps.length > 0 && (
-            <Card>
-              <CardHeader className="py-3">
-                <CardTitle className="text-base">Step-by-step execution</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                {lesson.steps.map((step) => (
-                  <div
-                    key={step.id}
-                    className="flex gap-3 rounded-[var(--radius-control)] border border-border bg-surface-subtle/30 p-3"
-                  >
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-nabha-blue text-xs font-bold text-white dark:bg-nabha-cyan dark:text-nabha-navy">
-                      {step.stepNumber}
-                    </span>
-                    <div className="space-y-1">
-                      <p className="m-0 text-sm font-semibold text-fg">
-                        {step.title}
-                      </p>
-                      <p className="m-0 text-sm text-fg-secondary">
-                        {step.explanation}
-                      </p>
-                      {step.highlight && (
-                        <Badge variant="neutral">{step.highlight}</Badge>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </CardContent>
-            </Card>
-          )}
 
           {lesson.contentBlocks.map((block) => {
             if (block.type === 'CODE') {
@@ -372,7 +374,9 @@ export function LessonViewerPage() {
               return (
                 <Alert key={block.id} variant="info" className="space-y-1">
                   <p className="m-0 font-semibold">{block.title}</p>
-                  <p className="m-0 whitespace-pre-line">{block.body}</p>
+                  <p className="m-0 whitespace-pre-line">
+                    {renderInlineMarkdown(block.body)}
+                  </p>
                 </Alert>
               );
             }
@@ -385,9 +389,12 @@ export function LessonViewerPage() {
                   </CardHeader>
                   <CardContent>
                     <ul className="m-0 list-disc space-y-2 pl-5 text-sm text-fg-secondary">
-                      {block.body.split('\n').map((line, i) => (
-                        <li key={i}>{line}</li>
-                      ))}
+                      {block.body
+                        .split('\n')
+                        .filter((line) => line.trim().length > 0)
+                        .map((line, i) => (
+                          <li key={i}>{renderInlineMarkdown(line)}</li>
+                        ))}
                     </ul>
                   </CardContent>
                 </Card>
@@ -409,7 +416,7 @@ export function LessonViewerPage() {
                 </CardHeader>
                 <CardContent>
                   <p className="m-0 whitespace-pre-line text-sm leading-relaxed text-fg-secondary">
-                    {block.body}
+                    {renderInlineMarkdown(block.body)}
                   </p>
                 </CardContent>
               </Card>

@@ -25,7 +25,7 @@ import { Badge, BrandMark, Button, ThemeToggle } from '../ui';
 import { cn } from '../../utils/cn';
 
 const PRIMARY_NAV_ITEMS = [
-  { to: '/', label: 'Overview', icon: Compass, end: true },
+  { to: '/', label: 'Home', icon: Compass, end: true },
   { to: '/academy', label: 'Academy', icon: BookOpen, end: false },
   { to: '/projects', label: 'Projects', icon: Briefcase, end: false },
   { to: '/diagrams', label: 'Simulations', icon: GitBranch, end: false },
@@ -338,12 +338,6 @@ export function AppShell({ children }: { children: ReactNode }) {
             · Learn Salesforce. Understand the Execution.
           </p>
           <div className="flex flex-wrap items-center gap-4">
-            <NavLink
-              to="/roadmap"
-              className="text-fg-secondary underline-offset-4 hover:text-fg hover:underline"
-            >
-              Roadmap
-            </NavLink>
             <NavLink
               to="/status"
               className="text-fg-secondary underline-offset-4 hover:text-fg hover:underline"

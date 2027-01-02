@@ -1,14 +1,18 @@
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  BookOpen,
   Briefcase,
   Code2,
   GitBranch,
   Layers,
   ShieldCheck,
 } from 'lucide-react';
-import { CURRICULUM_MODULES } from '../data/academy';
+import {
+  ACADEMY_TOTAL_COURSES,
+  ACADEMY_TOTAL_LESSONS,
+  ACADEMY_TOTAL_MODULES,
+  LEARNING_TRACKS,
+} from '../data/academy';
 import { Badge, Button, Card, CardContent } from '../components/ui';
 
 const PILLARS = [
@@ -45,16 +49,12 @@ export function LandingPage() {
         <div className="space-y-6 lg:col-span-7">
           <Badge variant="info">Nabha Tech · Salesforce Academy</Badge>
           <h1 className="m-0 text-3xl font-extrabold leading-tight tracking-tight text-fg sm:text-5xl">
-            Master Salesforce architecture{' '}
-            <span className="text-nabha-blue dark:text-nabha-cyan">
-              visually
-            </span>
-            , step by step.
+            Salesforce Systems Mastery
           </h1>
           <p className="m-0 max-w-2xl text-base leading-relaxed text-fg-secondary sm:text-lg">
-            Nabha Tech – Salesforce Academy is built for deep understanding:
-            clear concepts, interactive execution diagrams, real-world project
-            blueprints, scoped Apex practice, and structured interview prep.
+            Learn Salesforce from core fundamentals to production Apex with clear
+            definitions, practical business requirements, hands-on practice, and
+            interview preparation.
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <Link to="/dashboard" className="no-underline">
@@ -63,30 +63,31 @@ export function LandingPage() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
             </Link>
-            <Link to="/roadmap" className="no-underline">
-              <Button variant="secondary" size="lg">
-                View Roadmap
-              </Button>
-            </Link>
           </div>
           <dl className="m-0 grid max-w-lg grid-cols-3 gap-4 border-t border-border pt-6">
             <div>
               <dt className="text-xs font-semibold uppercase tracking-wide text-fg-muted">
+                Courses
+              </dt>
+              <dd className="mt-1 text-2xl font-bold text-fg">
+                {ACADEMY_TOTAL_COURSES}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-fg-muted">
                 Modules
               </dt>
-              <dd className="mt-1 text-2xl font-bold text-fg">10</dd>
+              <dd className="mt-1 text-2xl font-bold text-fg">
+                {ACADEMY_TOTAL_MODULES}
+              </dd>
             </div>
             <div>
               <dt className="text-xs font-semibold uppercase tracking-wide text-fg-muted">
-                Lesson Goal
+                Lessons
               </dt>
-              <dd className="mt-1 text-2xl font-bold text-fg">120</dd>
-            </div>
-            <div>
-              <dt className="text-xs font-semibold uppercase tracking-wide text-fg-muted">
-                Project Goal
-              </dt>
-              <dd className="mt-1 text-2xl font-bold text-fg">30</dd>
+              <dd className="mt-1 text-2xl font-bold text-fg">
+                {ACADEMY_TOTAL_LESSONS}
+              </dd>
             </div>
           </dl>
         </div>
@@ -220,37 +221,43 @@ export function LandingPage() {
       </section>
 
       <section aria-labelledby="curriculum-heading" className="space-y-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="space-y-1">
-            <h2 id="curriculum-heading" className="m-0 text-2xl font-bold tracking-tight text-fg">
-              10-Module Curriculum Outline
-            </h2>
-            <p className="m-0 text-sm text-fg-secondary">
-              Explore the 10-module Salesforce engineering path. Below is the module
-              structure from our product specification.
-            </p>
-          </div>
-          <Link to="/roadmap" className="no-underline">
-            <Button variant="secondary" size="sm">
-              <BookOpen className="h-4 w-4" aria-hidden="true" />
-              Explore delivery plan
-            </Button>
-          </Link>
+        <div className="space-y-1">
+          <h2 id="curriculum-heading" className="m-0 text-2xl font-bold tracking-tight text-fg">
+            Learning Tracks
+          </h2>
+          <p className="m-0 text-sm text-fg-secondary">
+            Follow a clear 3-course path from Salesforce fundamentals to
+            production Apex engineering.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {CURRICULUM_MODULES.map((mod) => (
-            <Card key={mod.number}>
-              <CardContent className="space-y-2 p-4">
-                <span className="text-xs font-bold tracking-wider text-nabha-blue dark:text-nabha-cyan">
-                  MODULE {mod.number}
-                </span>
-                <h3 className="m-0 text-sm font-semibold text-fg">
-                  {mod.title}
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {LEARNING_TRACKS.map((track) => (
+            <Card key={track.slug} className="flex h-full flex-col">
+              <CardContent className="flex h-full flex-col gap-3 p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <Badge variant="info">{track.levelLabel}</Badge>
+                  <span className="text-xs font-medium text-fg-muted">
+                    {track.modules} modules · {track.lessons} lessons
+                  </span>
+                </div>
+                <h3 className="m-0 text-lg font-bold text-fg">
+                  {track.title}
                 </h3>
-                <p className="m-0 text-xs leading-relaxed text-fg-secondary">
-                  {mod.focus}
+                <p className="m-0 flex-1 text-sm leading-relaxed text-fg-secondary">
+                  {track.summary}
                 </p>
+                <div className="pt-2">
+                  <Link
+                    to={`/academy/courses/${track.slug}`}
+                    className="no-underline"
+                  >
+                    <Button variant="secondary" size="sm" className="w-full">
+                      Open course
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Button>
+                  </Link>
+                </div>
               </CardContent>
             </Card>
           ))}

@@ -2,6 +2,26 @@
 
 All notable project changes are recorded here.
 
+## [2.6.0-redesign] - 2027-01-01 (Home/Nav/Lesson Redesign & 3-Course Catalog)
+### Changed
+- **Navigation & Home (`AppShell.tsx`, `LandingPage.tsx`, `frontend/src/data/academy.ts`):** Renamed `Overview` → `Home`, removed footer `Roadmap` link and Home `View Roadmap` / `Explore delivery plan` buttons, updated hero heading to **Salesforce Systems Mastery** with approved copy, replaced the 10-Module outline with 3-card **Learning Tracks** (*Salesforce Fundamentals*, *Core Apex*, *Advanced Apex*), and derived hero stats dynamically (`3 Courses · 13 Modules · 51 Lessons`).
+- **Lesson Viewer (`LessonViewerPage.tsx`):** Removed the Step-by-step execution card, added a safe React inline Markdown formatter (`**bold**` and `` `code` `` with zero `dangerouslySetInnerHTML`), and defensively strips `[BASIC]`/`[BEGINNER]`/`[INTERMEDIATE]`/`[ADVANCED]` labels on Interview Questions.
+- **3-Course Catalog (`backend/src/curriculum/tracks/`, `backend/prisma/seed.ts`):** Seed now outputs strictly **Salesforce Fundamentals** (3 modules, 10 lessons — `Multi-Tenant Architecture` stripped of Declarative vs Programmatic, `2. Data Modeling`, `Sales Cloud & Service Cloud Overview`, removed `AppExchange` and `declarative-vs-code-framework`), **Core Apex** (7 modules, 30 lessons), and **Advanced Apex** (3 modules, 11 lessons). Programmatically computes `estimatedHours` from lesson minutes, orders every lesson **Definition → Concept in simple language**, requires one concrete business requirement per Hands-on exercise, removes `[LEVEL]` tags from Interview Q&A, clears legacy courses/modules/steps safely, and moves `draft-trigger-recursion-control` to `sortOrder: 99`.
+- **Docs & Tests:** Updated `curriculum.spec.ts`, `App.test.tsx`, `docs/CURRICULUM_PROGRESS.md`, `TASKS.md`, `docs/production-readiness-report.md`, `docs/content/CONTENT_PRODUCTION_PLAN.md`, `docs/DEPLOYMENT_AUDIT.md`, `docs/V2.4_IMPLEMENTATION_PLAN.md`, and deduplicated the 4 root deployment docs to point cleanly to `docs/`.
+
+## [2.5.3-tooling-workbench] - 2026-12-30 (Org Apex Classes Workbench & Live Tooling API)
+### Added
+- Added Salesforce **Tooling API** support across both Account and Guest (`HttpOnly` cookie) modes: list custom `ApexClass`, fetch full source `Body`, execute anonymous Apex live (`executeAnonymous`, requiring explicit `confirmLiveExecution: true`), and create/update Apex classes (`POST ApexClass` / `MetadataContainer` + `ApexClassMember` + `ContainerAsyncRequest` with guaranteed container cleanup, requiring explicit `confirmDeploy: true`).
+- Upgraded `/playground` with 3 explicit modes: **`Simulated Apex`**, **`Org Apex Classes`** (class browser, Monaco editing, Copy to Simulator, live Execute Anonymous, Create/Deploy to Org with explicit confirmation checkbox), and **`Live Org SOQL`**.
+- Added strict validators (`validateSalesforceRecordId`, `validateApexClassName`, `validateApexSource`, `validateAnonymousApex`), throttled endpoints, and unit tests in `salesforce.service.spec.ts`.
+
+## [2.5.2-sf-direct-login] - 2026-12-30 (Workbench-Style Direct Salesforce Login)
+### Added
+- Added ephemeral, bounded, server-side **guest Salesforce OAuth 2.0 + PKCE session store** (`SalesforceGuestSessionStore`, 2-hour TTL, AES-256-GCM encrypted tokens, SHA-256 hashed opaque `HttpOnly` cookie `nabha_sf_session` — zero tokens ever sent to the browser).
+- Added `/api/v1/integrations/salesforce/guest/*` endpoints (`status`, `connect`, `connection`, `ops/limits`, `ops/sobjects`, `ops/describe/:sobject`, `ops/query`) with **Production/Developer (`login.salesforce.com`)** vs **Sandbox (`test.salesforce.com`)** selection.
+- Updated `/integrations/salesforce` UI so unauthenticated visitors can click **Login with Salesforce** directly (just like Workbench / dataloader.io), while logged-in students retain persistent DB-backed connections and audit logs.
+- Added backend and frontend unit test coverage for guest PKCE login, Sandbox selection, read-only SOQL enforcement, token non-exposure, and remote revocation.
+
 ## [2.5.1-render-fix] - 2026-12-30 (V2.5 Render Staging Prep)
 ### Fixed
 - Updated `render.yaml` to use `npm ci --include=dev` on both backend and frontend services so `prisma`, `@nestjs/cli`, `typescript`, and `vite` install properly when `NODE_ENV=production` is set.

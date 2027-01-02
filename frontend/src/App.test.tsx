@@ -59,14 +59,19 @@ describe('V1.1 + V1.2 Frontend', () => {
     fetchMock.mockReset();
   });
 
-  it('renders landing page with curriculum overview and navigation', () => {
+  it('renders landing page with Learning Tracks and updated navigation', () => {
     renderAt('/');
 
     expect(
-      screen.getByRole('heading', { name: /master salesforce architecture/i }),
+      screen.getByRole('heading', { name: /salesforce systems mastery/i }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/10-module curriculum outline/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^home$/i })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /view roadmap/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /explore delivery plan/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /learning tracks/i })).toBeInTheDocument();
     expect(screen.getByText('Salesforce Fundamentals')).toBeInTheDocument();
+    expect(screen.getByText('Core Apex')).toBeInTheDocument();
+    expect(screen.getByText('Advanced Apex')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /open dashboard/i })).toBeInTheDocument();
   });
 

@@ -40,6 +40,6 @@ These items **must** be executed on staging/production before public launch:
 - [ ] Production TLS, HSTS, and CSP headers at reverse proxy / CDN
 
 ## Content completion tracking (honest counts)
-- Curriculum lessons: **9 / 120** authored (Batches 1–2)
-- Real-world projects: **4 / 30** authored (Batch 1)
-- Interview question bank: **50 / 300+** authored (Batch 1)
+- Approved Academy catalog: **3 courses, 13 modules, 51 published lessons** (`backend/src/curriculum/tracks/`)
+- Real-world projects: **30 / 30** authored (`frontend/src/projects/`)
+- Interview question bank: **300 / 300+** unique questions (`backend/src/modules/interviews/`)
